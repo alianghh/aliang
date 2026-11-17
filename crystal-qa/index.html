@@ -1,0 +1,2628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>晶体结构答疑</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+/* 版式：单栏讲义，一题一节；图是可拖动的晶胞（和考前网页笔记同一套颜色和记号） */
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#f8f9fb;
+  --ink:#19202d; --ink2:#485164; --ink3:#788195;
+  --line:#dde1e8; --line2:#c4cad5;
+  --accent:#2c54c4; --accent-soft:#e9eefb;
+  --amber:#b4621a; --amber-soft:#fbeedf;
+  --red:#b8392d; --red-soft:#fbecea;
+  --green:#2c7650; --green-soft:#e6f3eb;
+  --violet:#6a4bb3; --violet-soft:#efeafa;
+  --code:#eef1f5;
+  --font-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --font-head:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10141b; --surface:#171c25; --surface2:#1b212b;
+  --ink:#e3e7ee; --ink2:#aeb6c4; --ink3:#7f8899;
+  --line:#2a313d; --line2:#3b4351;
+  --accent:#86a5ff; --accent-soft:#1e2843;
+  --amber:#f0a65f; --amber-soft:#3a2918;
+  --red:#ff8576; --red-soft:#3b1f1c;
+  --green:#71d09b; --green-soft:#15301f;
+  --violet:#b9a2ff; --violet-soft:#2a2342;
+  --code:#1f2530;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b; --surface:#171c25; --surface2:#1b212b;
+  --ink:#e3e7ee; --ink2:#aeb6c4; --ink3:#7f8899;
+  --line:#2a313d; --line2:#3b4351;
+  --accent:#86a5ff; --accent-soft:#1e2843;
+  --amber:#f0a65f; --amber-soft:#3a2918;
+  --red:#ff8576; --red-soft:#3b1f1c;
+  --green:#71d09b; --green-soft:#15301f;
+  --violet:#b9a2ff; --violet-soft:#2a2342;
+  --code:#1f2530;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px;
+  -webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:820px;margin:0 auto}
+
+/* 页眉 */
+.mast{padding:40px 0 20px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--ink3);margin:0 0 6px}
+.mast h1{font-family:var(--font-head);font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 10px;letter-spacing:.02em;text-wrap:balance}
+.mast p{margin:0;color:var(--ink2)}
+.qlist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.qlist a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.qlist a:hover{border-color:var(--accent)}
+.qlist .qn{font-family:var(--font-mono);font-size:13px;color:var(--accent);flex:none}
+.qlist .qd{color:var(--ink3);font-size:13px;display:block}
+
+/* 正文 */
+h2{font-family:var(--font-head);font-weight:900;font-size:clamp(24px,3.6vw,30px);line-height:1.3;margin:48px 0 6px;text-wrap:balance}
+h2 .qn{font-family:var(--font-mono);font-weight:600;font-size:.6em;color:var(--accent);margin-right:10px;vertical-align:.15em}
+.sub{color:var(--ink2);margin:0 0 8px}
+h3{font-family:var(--font-head);font-weight:700;font-size:21px;line-height:1.4;margin:40px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}
+h4{font-size:17px;font-weight:700;margin:28px 0 8px;text-wrap:balance}
+h4 .bd{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--amber-soft);color:var(--amber);font-size:.85em;margin-right:8px;vertical-align:.05em}
+p{margin:10px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.toc a{display:inline-block;padding:3px 10px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;color:var(--ink2);background:var(--surface)}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+
+.v{display:inline-block;position:relative;line-height:1}
+.v::before{content:"\2192";position:absolute;left:50%;top:-.62em;transform:translateX(-50%);font-size:.66em;line-height:1;font-family:"Noto Sans SC",sans-serif}
+.ob{text-decoration:overline;text-decoration-thickness:1px}
+.co{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:4px;vertical-align:.12em;margin-left:4px;font-weight:500}
+.t-supp{background:var(--violet-soft);color:var(--violet)}
+.t-exam{background:var(--red-soft);color:var(--red)}
+.ca{color:var(--amber);font-weight:600}.cb{color:var(--green);font-weight:600}.cc{color:var(--accent);font-weight:600}.cp{color:var(--violet);font-weight:600}.cr{color:var(--red);font-weight:600}
+
+/* 题目框 */
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+.prob .ph{display:flex;gap:10px;align-items:baseline;padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--line);font-weight:700}
+.prob .ph .lab{font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:500}
+.prob .pb{padding:14px 16px;line-height:2.3}
+a.tm{color:inherit;text-decoration:none;background:var(--amber-soft);border-bottom:2px solid var(--amber);padding:1px 3px;border-radius:3px 3px 0 0}
+a.tm::after{content:attr(data-n);color:var(--amber);font-size:.8em;margin-left:2px;font-weight:700}
+a.tm:hover{background:var(--amber);color:var(--surface)}
+a.tm:hover::after{color:var(--surface)}
+
+.plain{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.plain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.plain li>span:first-child{font-weight:700;color:var(--accent);white-space:nowrap}
+.plain li>span:last-child{min-width:0}
+
+/* 讲解三步：直观 / 定义 / 记法 */
+.steps{display:grid;gap:0;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.step{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .k{font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:.08em;padding-top:2px}
+.step>div{min-width:0}
+.step p:first-child{margin-top:0}.step p:last-child{margin-bottom:0}
+@media (max-width:520px){.step{grid-template-columns:1fr;gap:2px}}
+
+.eq{background:var(--code);border-radius:8px;padding:12px 16px;margin:12px 0;line-height:2.1;font-variant-numeric:tabular-nums;overflow-x:auto;white-space:nowrap}
+.eq .r{display:block}
+.eq .cm{color:var(--ink3);font-size:14px;margin-left:10px}
+
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.note.warn{border-color:var(--amber);background:var(--amber-soft)}
+.note.supp{border-color:var(--violet);background:var(--violet-soft)}
+.note .nt{display:block;font-weight:700;margin-bottom:2px}
+.note p{margin:6px 0}
+.note ul,.note ol{margin:6px 0;padding-left:1.3em}
+
+.solstep{display:grid;grid-template-columns:40px 1fr;gap:14px;margin:26px 0 0}
+.solstep .sn{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono);font-weight:600}
+.solstep>div{min-width:0}
+.solstep h4{margin:3px 0 6px}
+@media (max-width:520px){.solstep{grid-template-columns:1fr;gap:4px}}
+
+/* 图 */
+figure{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+figcaption{font-size:14px;color:var(--ink2);line-height:1.7;margin-top:8px}
+.fig{overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start}
+.figrow>div{min-width:0}
+.subcap{font-size:13px;color:var(--ink2);text-align:center;margin-top:2px}
+svg.d3{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+svg.d3:active{cursor:grabbing}
+.hint{font-size:12.5px;color:var(--ink3);text-align:center;margin:4px 0 0}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 0}
+.ctrls button{font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);cursor:pointer}
+.ctrls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.ctrls button:hover{border-color:var(--accent)}
+
+/* SVG 线条 */
+.s-cell{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round}
+.s-ghost{stroke:var(--ink3);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.s-grid{stroke:var(--line2);stroke-width:1;fill:none}
+.hid{stroke-dasharray:4 4;opacity:.5}
+.s-prim{stroke:var(--violet);stroke-width:2;fill:none;stroke-linejoin:round}
+.f-prim{fill:var(--violet);fill-opacity:.13;stroke:none}
+.f-cell{fill:var(--accent);fill-opacity:.07;stroke:none}
+.f-cface{fill:var(--red);fill-opacity:.12;stroke:none}
+.s-dash{stroke:var(--ink2);stroke-width:1.1;fill:none;stroke-dasharray:4 4}
+.s-arc{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.s-axis2{stroke:var(--red);stroke-width:1.6;stroke-dasharray:8 4 2 4;fill:none}
+.s-axis3{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:8 4 2 4;fill:none}
+line.ar-a{stroke:var(--amber);stroke-width:2.4}polygon.ar-a{fill:var(--amber)}
+line.ar-b{stroke:var(--green);stroke-width:2.4}polygon.ar-b{fill:var(--green)}
+line.ar-c{stroke:var(--accent);stroke-width:2.4}polygon.ar-c{fill:var(--accent)}
+line.ar-p{stroke:var(--violet);stroke-width:2.4}polygon.ar-p{fill:var(--violet)}
+line.ar-k{stroke:var(--ink2);stroke-width:1.3}polygon.ar-k{fill:var(--ink2)}
+line.ar-g{stroke:var(--ink3);stroke-width:1.1}polygon.ar-g{fill:var(--ink3)}
+.pt{fill:var(--ink);stroke:var(--surface);stroke-width:1.2}
+.pt-c{fill:var(--red);stroke:var(--surface);stroke-width:1.2}
+.pt-g{fill:var(--ink3);stroke:var(--surface);stroke-width:1}
+.pt-ring{fill:none;stroke:var(--red);stroke-width:2}
+.lb{font-family:var(--font-body);font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.lb-s{font-size:12px;fill:var(--ink2)}
+.lb-v{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px}
+.lb-n{font-family:var(--font-mono);font-size:12px;fill:var(--ink2)}
+.lb-a{fill:var(--amber)}.lb-b{fill:var(--green)}.lb-c{fill:var(--accent)}.lb-p{fill:var(--violet)}.lb-r{fill:var(--red)}.lb-g{fill:var(--ink3)}
+
+/* 晶系卡片 */
+.sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-rows:auto auto auto 1fr;gap:6px;min-width:0}
+.card h5{margin:0;font-size:17px;font-family:var(--font-head);font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h5 small{font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--ink3)}
+.card .par{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.card .bv{background:var(--code);border-radius:6px;padding:6px 10px;font-size:14.5px;line-height:2;overflow-x:auto;white-space:nowrap}
+.card .tip{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.card svg{display:block;margin:0 auto;max-width:100%;height:auto}
+
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .co{white-space:nowrap}
+
+details.ans{margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details.ans summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--accent)}
+details.ans>div{padding:0 16px 12px}
+.tmpl{background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;padding:14px 18px;margin:16px 0}
+.tmpl .tt{font-weight:700;margin-bottom:4px}
+.tmpl p{margin:6px 0}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+ol.ex{padding-left:1.4em}
+ol.ex>li{margin:10px 0}
+.s-cellq{stroke:var(--accent);stroke-width:2;fill:none}
+.s-walk-a{stroke:var(--amber);stroke-width:5;stroke-linecap:round;opacity:.85}
+.s-walk-b{stroke:var(--green);stroke-width:5;stroke-linecap:round;opacity:.85}
+.s-F{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-F.r{stroke:var(--red)}.s-F.b{stroke:var(--accent)}.s-F.o{stroke:var(--amber)}.s-F.f{stroke:var(--ink3);opacity:.45}
+.pt-b{fill:var(--accent);stroke:var(--surface);stroke-width:1.2}
+.pt-o{fill:var(--amber);stroke:var(--surface);stroke-width:1.2}
+.pt-fade{fill:var(--ink3);opacity:.5}
+line.ar-r{stroke:var(--red);stroke-width:1.4;stroke-dasharray:5 4}polygon.ar-r{fill:var(--red)}
+.f-sym{fill:var(--ink)}
+
+/* Q3 */
+.s-mir{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.s-pgc{fill:none;stroke:var(--ink3);stroke-width:1}
+.f-mA{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.2}
+.f-mB{fill:var(--green);fill-opacity:.14;stroke:var(--green);stroke-width:1.2}
+.s-bond{stroke:var(--ink2);stroke-width:5;stroke-linecap:round}
+.pt-h{fill:var(--ink3);stroke:var(--surface);stroke-width:1.2}
+.stepcap{text-align:center;font-size:15px;margin:8px 0 0;line-height:1.6}
+.pg10{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:760px;margin:0 auto}
+@media (min-width:620px){.pg10{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:repeat(5,1fr)}}
+.pgc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 4px 8px;text-align:center;min-width:0}
+.fig .pgc svg{width:100%;max-width:140px}
+.pgn{font-family:var(--font-mono);font-weight:700;font-size:16px;margin-top:2px}
+.pgo{font-size:12.5px;color:var(--ink3)}
+
+.s-glide{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:9 6;fill:none}
+.s-tick{stroke:var(--ink2);stroke-width:1.3}
+.pt-ringb{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.pg2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:440px;margin:0 auto}
+.fig .pg2 .pgc svg{max-width:190px}
+.pg2 .pgn{font-family:var(--font-body);font-size:15px}
+
+.s-mir.nw,.s-glide.nw{stroke:var(--red)}
+.f-sym.nw{fill:var(--red)}
+
+/* Q6 */
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+@media (max-width:520px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:10px;padding:10px 8px;text-align:center;min-width:0}
+.slot.s0{border-top-color:var(--accent)}.slot.s1{border-top-color:var(--red)}.slot.s2{border-top-color:var(--amber)}.slot.s3{border-top-color:var(--green)}
+.slot .sy{font-family:var(--font-mono);font-size:24px;font-weight:700;line-height:1.3;word-break:break-word}
+.slot .sl{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.slot .sm{font-size:13.5px;color:var(--ink2);line-height:1.55;margin-top:6px}
+.slot .sm small{color:var(--ink3);font-size:12.5px}
+.dec{max-width:720px;margin:0 auto}
+.dech{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:center}
+.dech .co{font-family:var(--font-mono);font-size:26px;font-weight:700}
+.decs{font-size:13.5px;color:var(--ink3)}
+.decsay{margin:6px 0 2px}
+.decpg{margin:0;font-size:14px;color:var(--ink2)}
+.decpg .co{font-family:var(--font-mono)}
+.pg4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
+@media (min-width:620px){.pg4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fig .pg4 .pgc svg{max-width:150px}
+.pg4 .pgn{font-family:var(--font-body);font-size:15px}
+.pg2.pg2w{max-width:560px}
+.fig .pg2w .pgc svg{max-width:250px}
+
+/* 「后面才学」框 */
+.note.ahead{border-color:var(--green);background:var(--green-soft)}
+.note.ahead .nt::before{content:"后面才学 · ";color:var(--green)}
+
+/* 目录：宽屏在左边，窄屏是右下角按钮 + 抽屉 */
+.layout{max-width:1110px;margin:0 auto}
+.side-hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-close{font:inherit;font-size:20px;line-height:1;border:0;background:none;color:var(--ink2);cursor:pointer;padding:4px 8px}
+.side ol{list-style:none;margin:0;padding:0}
+.side a{display:block;text-decoration:none;color:var(--ink2);font-size:14px;line-height:1.5;padding:4px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.side a:hover{color:var(--accent);background:var(--accent-soft)}
+.side a.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.side li.sq{margin-bottom:12px}
+.side li.sq>a{font-weight:700;color:var(--ink);font-size:15px}
+.side li.sq>a .qn{font-family:var(--font-mono);color:var(--accent);margin-right:6px;font-size:13px}
+.side ol ol a{padding-left:20px}
+.side ol ol ol a{padding-left:34px;font-size:13px;color:var(--ink3)}
+.toc-fab{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer}
+@media (min-width:1140px){
+  .layout{display:grid;grid-template-columns:230px minmax(0,820px);gap:44px;justify-content:center}
+  .wrap{margin:0;max-width:none}
+  .side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;padding:44px 4px 24px 0}
+  .toc-fab,.side-close,.scrim{display:none!important}
+}
+@media (max-width:1139.98px){
+  .side{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:30;background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+    transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+  .side.open{transform:none;visibility:visible;transition:transform .2s ease,visibility 0s}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
+  .toc-fab{position:fixed;z-index:20;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.side,.side.open{transition:none}}
+</style>
+</head>
+<body>
+
+
+<div class="layout">
+<nav class="side" id="side" aria-label="目录">
+  <div class="side-hd"><span>目录</span><button class="side-close" type="button" aria-label="关闭目录">×</button></div>
+  <ol id="side-list"></ol>
+</nav>
+<div class="wrap">
+<header class="mast">
+  <p class="kicker">张硕「晶体结构与缺陷」· 考前答疑</p>
+  <h1>晶体结构答疑</h1>
+  <p>看不懂的题拍下来发到讨论串，讲解按题加在这一页。每题从题目里的词讲起，再一步步做，最后给考场上的写法。用到后面章节才学的词时，会放在绿色的「后面才学」框里当场讲清楚。</p>
+  <ul class="qlist">
+    <li><a href="#q1"><span class="qn">Q1</span><span>例 1.1 单斜 C 心胞的基矢和初基胞，附：七大晶系的基矢怎么写<span class="qd">考前网页笔记 1.4 节 · 专硕卷第 1 题题型</span></span></a></li>
+    <li><a href="#q2"><span class="qn">Q2</span><span>例 2.2 正方和六角坐标里的旋转<span class="qd">考前网页笔记 2.3 节 · p4 等效位置、六角 3 次和 6 次、轴不在原点</span></span></a></li>
+    <li><a href="#q3"><span class="qn">Q3</span><span>点群到底是什么<span class="qd">考前网页笔记 2.5 节、第 4 章 · 对称操作、群、二维 10 个、三维 32 个、考试怎么用</span></span></a></li>
+    <li><a href="#q4"><span class="qn">Q4</span><span>滑移 g 到底是什么<span class="qd">考前网页笔记 2.1、2.7 节 · 翻 + 挪半格、坐标、心平移、从哪来、怎么在图里认</span></span></a></li>
+    <li><a href="#q5"><span class="qn">Q5</span><span>2.8 节练习 2、3、4：做题思路<span class="qd">考前网页笔记 2.8 节 · 元素怎么生元素、写点阵全部对称元素、画 5 和 5m、同类题</span></span></a></li>
+    <li><a href="#q6"><span class="qn">Q6</span><span>面群符号（p1m1、p4gm…）和 HM 表怎么读<span class="qd">考前网页笔记 2.5、3.1 节 · 一个字母 + 三个格子、法线、17 个逐个翻译、全称简称、看图写符号</span></span></a></li>
+  </ul>
+</header>
+
+<!-- ======================= Q1 ======================= -->
+<section id="q1">
+<h2><span class="qn">Q1</span>单斜 C 心胞的基矢和初基胞</h2>
+<p class="sub">先把题目读懂，再分五步做，最后讲七大晶系的基矢怎么写。图都可以用鼠标或手指左右拖动来转。</p>
+<ul class="toc">
+  <li><a href="#q1-read">读懂题目</a></li>
+  <li><a href="#q1-terms">五个关键词</a></li>
+  <li><a href="#q1-solve">一步步解题</a></li>
+  <li><a href="#q1-answer">考场写法</a></li>
+  <li><a href="#q1-seven">七大晶系的基矢</a></li>
+  <li><a href="#q1-practice">练一练</a></li>
+</ul>
+
+<div class="prob">
+  <div class="ph"><span class="lab">例 1.1</span><span>单斜 C 心胞的基矢和初基胞（专硕卷第 1 题题型）</span></div>
+  <div class="pb"><a class="tm" href="#t3" data-n="③">单斜晶体</a>，<a class="tm" href="#t2" data-n="②">a = 10.0 Å，b = 6.0 Å，c = 8.0 Å，β = 103°</a>，<a class="tm" href="#t5" data-n="⑤">C 心点阵</a>。(1) 写出<a class="tm" href="#t4" data-n="④">惯用胞</a><a class="tm" href="#t1" data-n="①">基矢</a>；(2) <a class="tm" href="#t5" data-n="⑤">C 心胞不是最小的胞</a>，写出<a class="tm" href="#t4" data-n="④">初基胞</a>基矢，并说说它长什么样。</div>
+</div>
+<p>带圈数字对应下面「五个关键词」里的编号，点一下就跳过去。</p>
+
+<h3 id="q1-read">一、先用大白话把题目说一遍</h3>
+<ul class="plain">
+  <li><span>已知</span><span>有一个晶体，它的重复单元是一个「斜盒子」。盒子三条棱长 10.0、6.0、8.0 Å（1 Å = 0.1 nm）。a 棱和 c 棱之间张开 103°，另外两个角都是直角，这种盒子叫单斜。</span></li>
+  <li><span>已知</span><span>这个盒子不光 8 个角上有阵点，上下两个面（a 棱和 b 棱撑起来的那两个面）的正中心也各有一个阵点，这叫 C 心。</span></li>
+  <li><span>问 (1)</span><span>选一个直角坐标系，把这个大盒子的三条棱写成矢量，也就是写成「几倍的 x̂ + 几倍的 ŷ + 几倍的 ẑ」。</span></li>
+  <li><span>问 (2)</span><span>这个大盒子里装了 2 个阵点，不是最小的重复单元。找一个只装 1 个阵点、体积减半的小盒子，写出它的三条棱矢量；再算出小盒子的三条棱长和三个夹角，用这些数说清它的形状。</span></li>
+</ul>
+
+<h3 id="q1-terms">二、五个关键词</h3>
+
+<h4 id="t1"><span class="bd">①</span>点阵、晶胞和基矢</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>晶体就是同一块「图案」在空间里一模一样地重复。在每块图案的同一个位置点一个点，这些点叫<b>阵点</b>，全部阵点合起来叫<b>点阵</b>。再把点阵切成一个个一模一样的小盒子，一个盒子就是一个<b>晶胞</b>。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>从一个阵点（原点）出发，沿晶胞的三条棱画三个箭头，这三个箭头就是<b>基矢</b> <span class="v ca">a</span>、<span class="v cb">b</span>、<span class="v cc">c</span>。箭头的长度就是棱长 a、b、c。任何一个阵点都能从原点出发走整数步到达：</p>
+  <div class="eq">阵点位置 = n₁<span class="v">a</span> + n₂<span class="v">b</span> + n₃<span class="v">c</span>　<span class="cm">n₁、n₂、n₃ 都是整数</span></div></div></div>
+  <div class="step"><span class="k">写基矢</span><div><p>「写基矢」就是在直角坐标系里写出这三个箭头。x̂、ŷ、ẑ 是沿 x、y、z 方向、长度为 1 的箭头（读作 x hat）。比如边长 4 Å 的立方体，<span class="co"><span class="v">a</span> = 4 x̂</span> 的意思是：<span class="v">a</span> 沿 x 方向，长 4 Å。</p></div></div>
+</div>
+<figure><div class="fig" data-fig="lat2d"></div>
+<figcaption>二维的例子。灰点是阵点，浅蓝的平行四边形是一个晶胞，橙色 a、绿色 b 是基矢。红圈那个阵点从原点出发，沿 <span class="v">a</span> 走 2 步、沿 <span class="v">b</span> 走 1 步就到了，所以它的位置是 2<span class="v">a</span> + <span class="v">b</span>。三维再多一个 <span class="v">c</span>。</figcaption></figure>
+
+<h4 id="t2"><span class="bd">②</span>晶胞参数 a、b、c、α、β、γ（β 是哪个角）</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>一个斜盒子的形状由 6 个数完全确定：3 条棱长，加上 3 个夹角。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>a、b、c 是三条棱的长度。<b>α 是 <span class="v">b</span> 和 <span class="v">c</span> 的夹角，β 是 <span class="v">a</span> 和 <span class="v">c</span> 的夹角，γ 是 <span class="v">a</span> 和 <span class="v">b</span> 的夹角。</b></p></div></div>
+  <div class="step"><span class="k">记法</span><div><p>希腊字母和英文字母一一配对：α 配 a，β 配 b，γ 配 c。每个角都是「另外两根」的夹角，自己那根不碰。所以 β 不碰 b，<b>β 就是 <span class="v">a</span> 和 <span class="v">c</span> 的夹角</b>。本题 β = 103°，意思是 a 棱和 c 棱张开 103°。</p></div></div>
+  <div class="step"><span class="k">公式</span><div><p>夹角和点积的关系（后面自检和算初基胞都靠它）：</p>
+  <div class="eq"><span class="r"><span class="v">a</span>·<span class="v">b</span> = ab cosγ　　<span class="v">a</span>·<span class="v">c</span> = ac cosβ　　<span class="v">b</span>·<span class="v">c</span> = bc cosα</span><span class="r">点积按分量算：(x₁, y₁, z₁)·(x₂, y₂, z₂) = x₁x₂ + y₁y₂ + z₁z₂</span></div></div></div>
+</div>
+<figure><div class="fig" data-fig="params3d"></div>
+<p class="hint">左右拖动可以转</p>
+<figcaption>一个三个角都不是 90° 的盒子（三斜）。α 夹在 <span class="v">b</span>、<span class="v">c</span> 之间，β 夹在 <span class="v">a</span>、<span class="v">c</span> 之间，γ 夹在 <span class="v">a</span>、<span class="v">b</span> 之间。左下角的小坐标架是 x̂、ŷ、ẑ。</figcaption></figure>
+
+<h4 id="t3"><span class="bd">③</span>单斜</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>拿一个长方体盒子，沿一个方向把它推斜。推完以后只有一对棱的夹角不再是直角，其余都还是直角。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>单斜晶系：a ≠ b ≠ c，<b>α = γ = 90°，β ≠ 90°</b>。<span class="v">b</span> 同时垂直于 <span class="v">a</span> 和 <span class="v">c</span>，叫<b>唯一轴</b>；单斜晶体那根 2 次轴（或镜面的法线）就沿着它。</p></div></div>
+  <div class="step"><span class="k">老师提醒</span><div><p>唯一轴不一定是 b，也可能是 a 或 c，要看题目里哪个角不是 90°（第 11 周讲评时说的）。哪个角不是 90°，就说明夹这个角的两根轴不垂直，剩下那根就是唯一轴。</p></div></div>
+</div>
+<div class="note ahead"><span class="nt">2 次轴、镜面（网页笔记第 2 章）</span>
+<p>上面说的「2 次轴」「镜面」叫对称元素，第 2 章才系统讲。这里先知道意思就够：</p>
+<ul>
+<li><b>n 次轴</b>：一根直线。绕它把整个晶体转 360°/n，晶体和原来完全重合。2 次轴就是转 180° 重合，4 次轴是转 90° 重合。<a href="#u2">Q2 的②</a>有二维的例子和图。</li>
+<li><b>镜面</b>：一个平面。像照镜子一样把晶体翻到镜子另一边，和原来完全重合。「镜面的法线」就是垂直于镜面的那个方向。</li>
+</ul>
+<p>单斜晶体只有一个特殊方向，就是唯一轴 b：要么有 2 次轴沿 b，要么有镜面垂直于 b，或者两样都有。做例 1.1 不用算这些，只用到「b 和 a、c 都垂直」。</p></div>
+<figure><div class="figrow">
+  <div><div class="fig" data-fig="ortho-mini"></div><div class="subcap">正交：三个角都是 90°</div></div>
+  <div><div class="fig" data-fig="mono-mini"></div><div class="subcap">单斜：把 <span class="v">a</span> 推斜，只有 β 不是 90°</div></div>
+</div>
+<p class="hint">左右拖动可以转</p>
+<figcaption>为了看清楚，右图的 β 画成 115°。本题的 β = 103°，只比直角大 13°，画出来没这么斜。</figcaption></figure>
+
+<h4 id="t4"><span class="bd">④</span>初基胞和惯用胞</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>同一套阵点可以切成不同的盒子。最小的盒子只装 1 个阵点，但形状往往歪歪扭扭，看不出对称；稍大一点的盒子形状规整（直角多），一眼能看出对称。前者叫初基胞，后者叫惯用胞。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p><b>初基胞</b>（初基原胞）：体积最小、只含 1 个阵点的重复单元，只反映周期性。<b>惯用胞</b>（惯用晶胞，平时说的「晶胞」）：能同时反映周期性和对称性，可以含几个阵点。题目给的 a、b、c、β 就是惯用胞的参数。</p></div></div>
+  <div class="step"><span class="k">数阵点</span><div><p>一个阵点被几个胞共用，就只算几分之一。三维：角上 ⅛，棱上 ¼，面上 ½，胞内 1。二维：角上 ¼，边上 ½，内部 1。</p>
+  <div class="eq">V<sub>惯用</sub> = s · V<sub>初基</sub>　<span class="cm">s = 惯用胞里的阵点数</span></div></div></div>
+</div>
+<figure><div class="fig" data-fig="crect2d"></div>
+<figcaption>二维的有心长方形点阵（黑点在角上，红点在长方形中心）。蓝框是惯用胞：4 个角 × ¼ + 中心 1 = 2 个阵点，方方正正。紫色菱形是初基胞：4 个角 × ¼ = 1 个阵点，面积只有长方形的一半，但没有直角了。</figcaption></figure>
+
+<h4 id="t5"><span class="bd">⑤</span>C 心</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>「C 心」就是在惯用胞的上下两个面（叫 C 面）的正中心，各多放一个阵点。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p><b>C 面</b>是由 <span class="v">a</span>、<span class="v">b</span> 撑起来的那对面，也就是不含 <span class="v">c</span> 的那对面（和 γ 配 c 是一个道理）。C 心点阵的意思是多了心平移 <span class="co">+(½, ½, 0)</span>：任何阵点 (x, y, z) 加上 (½, ½, 0) 还是阵点。</p></div></div>
+  <div class="step"><span class="k">数阵点</span><div><p>8 个角 × ⅛ = 1，2 个面心 × ½ = 1，一共 2 个阵点。所以 C 心胞不是最小的胞，最小的初基胞体积是它的一半。</p></div></div>
+</div>
+<figure><div class="fig" data-fig="ccell3d"></div>
+<p class="hint">左右拖动可以转</p>
+<figcaption>单斜 C 心胞（β 画得夸张一些）。浅红色的是上下两个 C 面，红点是 C 面中心的阵点，黑点是角上的阵点。</figcaption></figure>
+<div class="tw"><table>
+<thead><tr><th>符号</th><th>名字</th><th>多出来的阵点（心平移）</th><th>惯用胞里的阵点数</th></tr></thead>
+<tbody>
+<tr><td>P</td><td>简单（初基）</td><td>没有</td><td>1</td></tr>
+<tr><td>A</td><td>A 心（<span class="v">b</span>、<span class="v">c</span> 撑的面）</td><td class="co">+(0, ½, ½)</td><td>2</td></tr>
+<tr><td>B</td><td>B 心（<span class="v">a</span>、<span class="v">c</span> 撑的面）</td><td class="co">+(½, 0, ½)</td><td>2</td></tr>
+<tr><td><b>C</b></td><td><b>C 心（<span class="v">a</span>、<span class="v">b</span> 撑的面）</b></td><td class="co"><b>+(½, ½, 0)</b></td><td><b>2</b></td></tr>
+<tr><td>I</td><td>体心</td><td class="co">+(½, ½, ½)</td><td>2</td></tr>
+<tr><td>F</td><td>面心（三对面都有）</td><td class="co">+(0, ½, ½)、+(½, 0, ½)、+(½, ½, 0)</td><td>4</td></tr>
+</tbody></table></div>
+
+<h3 id="q1-solve">三、一步步解题</h3>
+
+<div class="solstep"><span class="sn">1</span><div>
+<h4>摆坐标轴：<span class="v">b</span> 沿 ŷ，<span class="v">c</span> 沿 ẑ</h4>
+<p>单斜的 <span class="v">b</span> 同时垂直于 <span class="v">a</span> 和 <span class="v">c</span>，所以先让 <span class="v">b</span> 沿 ŷ。这样 <span class="v">a</span>、<span class="v">c</span> 都落在 xz 平面里。再让 <span class="v">c</span> 沿 ẑ，剩下只有 <span class="v">a</span> 需要动脑筋。</p>
+<figure><div class="fig" data-fig="mono3d"></div>
+<p class="hint">左右拖动可以转</p>
+<figcaption>本题的真实比例（a = 10.0、b = 6.0、c = 8.0 Å，β = 103°）。<span class="v">b</span> 和另外两根各成直角（小方框），只有 <span class="v">a</span> 和 <span class="v">c</span> 之间是 103°。</figcaption></figure>
+</div></div>
+
+<div class="solstep"><span class="sn">2</span><div>
+<h4>把 <span class="v">a</span> 拆成 x̂、ẑ 两个分量，写出 (1)</h4>
+<p><span class="v">a</span> 在 xz 平面里，和 ẑ 夹 β。沿 ẑ 的分量是「长度 × cos 夹角」，垂直方向（x̂）的分量是「长度 × sin 夹角」：</p>
+<div class="eq"><span class="v">a</span> = a(sinβ x̂ + cosβ ẑ)</div>
+<figure><div class="fig" data-fig="decomp2d"></div>
+<figcaption>在 xz 平面里看（ŷ 和 <span class="v">b</span> 垂直纸面朝外）。β 从 ẑ 量到 <span class="v">a</span>，因为 β 比 90° 大 13°，<span class="v">a</span> 稍微往下斜，所以 ẑ 分量是负的。</figcaption></figure>
+<p>代数：sin103° = 0.9744，<b>cos103° = −0.2250（负数）</b>。</p>
+<div class="eq"><span class="r"><span class="v ca">a</span> = 10.0 × (0.9744 x̂ − 0.2250 ẑ) = 9.744 x̂ − 2.250 ẑ　(Å)</span><span class="r"><span class="v cb">b</span> = 6.0 ŷ　(Å)</span><span class="r"><span class="v cc">c</span> = 8.0 ẑ　(Å)</span></div>
+<p>自检：<span class="co">|<span class="v">a</span>| = √(9.744² + 2.250²) = 10.0 ✓</span>；<span class="co"><span class="v">a</span>·<span class="v">c</span> = −2.250 × 8.0 = −18.0 = 10 × 8 × cos103° ✓</span>；<span class="co"><span class="v">a</span>·<span class="v">b</span> = 0</span>、<span class="co"><span class="v">b</span>·<span class="v">c</span> = 0</span>，说明 γ、α 都是 90° ✓。</p>
+</div></div>
+
+<div class="solstep"><span class="sn">3</span><div>
+<h4>找到 C 心点，选一个只含 1 个阵点的小胞</h4>
+<p>C 心点在 ab 面的正中心，坐标 <span class="co">(½, ½, 0)</span>，也就是位置 ½<span class="v">a</span> + ½<span class="v">b</span>。左边那个胞的 C 心点在 <span class="co">(<span class="ob">½</span>, ½, 0)</span>（½ 上面一横表示负号，即 −½），位置 −½<span class="v">a</span> + ½<span class="v">b</span>。</p>
+<p>从原点出发，分别指向这两个 C 心点，就得到初基胞的两条棱；第三条棱照旧用 <span class="v">c</span>：</p>
+<div class="eq"><span class="r"><span class="v cp">a′</span> = ½(<span class="v">a</span> + <span class="v">b</span>)　<span class="cm">指向本胞的 C 心点 (½, ½, 0)</span></span><span class="r"><span class="v cp">b′</span> = ½(−<span class="v">a</span> + <span class="v">b</span>)　<span class="cm">指向左边邻胞的 C 心点 (<span class="ob">½</span>, ½, 0)</span></span><span class="r"><span class="v cp">c′</span> = <span class="v">c</span></span></div>
+<figure><div class="fig" data-fig="abplane2d"></div>
+<figcaption>只看 ab 面（真实比例，这个面里 <span class="v">a</span> ⊥ <span class="v">b</span>）。黑框是本题的惯用胞，虚线框是左边的邻胞，红点是 C 心点。紫色菱形是初基胞的底面：4 个角 × ¼ = 1 个阵点，面积是长方形的一半。</figcaption></figure>
+<p>把第 2 步的数代进去：</p>
+<div class="eq"><span class="r"><span class="v cp">a′</span> = ½(9.744 x̂ + 6.0 ŷ − 2.250 ẑ) = 4.872 x̂ + 3.000 ŷ − 1.125 ẑ　(Å)</span><span class="r"><span class="v cp">b′</span> = ½(−9.744 x̂ + 6.0 ŷ + 2.250 ẑ) = −4.872 x̂ + 3.000 ŷ + 1.125 ẑ　(Å)</span><span class="r"><span class="v cp">c′</span> = 8.0 ẑ　(Å)</span></div>
+</div></div>
+
+<div class="solstep"><span class="sn">4</span><div>
+<h4>算小胞的棱长和夹角</h4>
+<p>题目问「它长什么样」，就是要你用新基矢算出 a′、b′、c′、α′、β′、γ′。先用字母算，最后代数，最省事（利用 <span class="v">a</span>·<span class="v">b</span> = 0、<span class="v">b</span>·<span class="v">c</span> = 0）：</p>
+<div class="eq">
+<span class="r"><b>棱长</b>　a′² = ¼(<span class="v">a</span> + <span class="v">b</span>)·(<span class="v">a</span> + <span class="v">b</span>) = ¼(a² + b²) = ¼(100 + 36) = 34</span>
+<span class="r">　　　a′ = b′ = √34 = 5.831 Å，　c′ = 8.0 Å</span>
+<span class="r"><b>γ′</b>　<span class="v">a′</span>·<span class="v">b′</span> = ¼(b² − a²) = ¼(36 − 100) = −16</span>
+<span class="r">　　　cosγ′ = −16 / 34 = −0.4706　→　γ′ = 118.1°</span>
+<span class="r"><b>β′</b>　<span class="v">a′</span>·<span class="v">c′</span> = ½ <span class="v">a</span>·<span class="v">c</span> = ½ × 10 × 8 × cos103° = −9.00</span>
+<span class="r">　　　cosβ′ = −9.00 / (5.831 × 8.0) = −0.1929　→　β′ = 101.1°</span>
+<span class="r"><b>α′</b>　<span class="v">b′</span>·<span class="v">c′</span> = −½ <span class="v">a</span>·<span class="v">c</span> = +9.00</span>
+<span class="r">　　　cosα′ = +0.1929　→　α′ = 78.9°</span>
+<span class="r"><b>体积</b>　V = abc sinβ = 10 × 6 × 8 × 0.9744 = 467.7 Å³，　V′ = V / 2 = 233.8 Å³</span>
+</div>
+<p>也可以直接按分量算点积来核对，比如 <span class="co"><span class="v">a′</span>·<span class="v">b′</span> = 4.872 × (−4.872) + 3.000 × 3.000 + (−1.125) × 1.125 = −16.0</span>，和上面一样。</p>
+</div></div>
+
+<div class="solstep"><span class="sn">5</span><div>
+<h4>它长什么样，为什么惯用胞还是选大的</h4>
+<figure><div class="fig" data-fig="prim3d"></div>
+<div class="ctrls" id="prim-ctrls">
+  <button type="button" data-layer="conv" aria-pressed="true">惯用胞（黑）</button>
+  <button type="button" data-layer="prim" aria-pressed="true">初基胞（紫）</button>
+  <button type="button" data-layer="axis2" aria-pressed="false">2 次轴</button>
+  <button type="button" data-view="side">斜着看</button>
+  <button type="button" data-view="top">沿 c 往下看</button>
+</div>
+<p class="hint">左右拖动可以转；按钮可以单独显示某个胞</p>
+<figcaption>真实比例。黑框是 C 心惯用胞，虚线是左边的邻胞，红点是 C 心点。紫色斜盒子就是初基胞：底面是菱形，竖着那条棱就是 <span class="v">c</span>。</figcaption></figure>
+<p><b>形状</b>：初基胞是一个斜的平行六面体。底面是边长 5.831 Å、夹角 118.1° 的菱形；侧棱 c′ = 8.0 Å，和底面两条边分别夹 101.1° 和 78.9°。三个角都不是 90°，单看这 6 个数，它像一个三斜胞。体积 233.8 Å³，是惯用胞的一半。</p>
+<p><b>为什么惯用胞选 C 心大胞</b>：小胞虽然最小，但看不出单斜的特征（老师的说法是「初基胞不再具有单斜特征」）。大胞有两个直角，一眼看出 <span class="v">b</span> 是唯一轴，所以惯用胞选 C 心胞，宁可多装一个阵点。</p>
+<div class="note supp"><span class="nt">补充：2 次轴其实还在，只是没沿着小胞的棱 <span class="tag t-supp">补充</span></span>
+<p>单斜的 2 次轴沿 <span class="v">b</span>（ŷ），作用是 (x, y, z) → (<span class="ob">x</span>, y, <span class="ob">z</span>)。把它用在初基胞上：<span class="v">a′</span> = (4.872, 3.000, −1.125) 变成 (−4.872, 3.000, 1.125)，正好是 <span class="v">b′</span>。也就是说 2 次轴把 <span class="v">a′</span> 和 <span class="v">b′</span> 互换，它沿着菱形的对角线 <span class="v">a′</span> + <span class="v">b′</span> = <span class="v">b</span>，不沿任何一条棱。点上面的「2 次轴」按钮能看到它。a′ = b′ 这个巧合就是它留下的痕迹。</p></div>
+</div></div>
+
+<h3 id="q1-answer">考场上这样写</h3>
+<div class="tmpl">
+<div class="tt">(1) 惯用胞基矢</div>
+<p>单斜，唯一轴 b。取 <span class="v">b</span> ∥ ŷ，<span class="v">c</span> ∥ ẑ，<span class="v">a</span> 在 xz 面内与 <span class="v">c</span> 夹 β = 103°：</p>
+<div class="eq"><span class="r"><span class="v">a</span> = a(sinβ x̂ + cosβ ẑ) = 9.744 x̂ − 2.250 ẑ　(Å)</span><span class="r"><span class="v">b</span> = b ŷ = 6.0 ŷ　(Å)</span><span class="r"><span class="v">c</span> = c ẑ = 8.0 ẑ　(Å)</span></div>
+<div class="tt">(2) 初基胞基矢和形状</div>
+<p>C 心平移 +(½, ½, 0)，惯用胞含 2 个阵点。取</p>
+<div class="eq"><span class="r"><span class="v">a′</span> = ½(<span class="v">a</span> + <span class="v">b</span>) = 4.872 x̂ + 3.000 ŷ − 1.125 ẑ　(Å)</span><span class="r"><span class="v">b′</span> = ½(−<span class="v">a</span> + <span class="v">b</span>) = −4.872 x̂ + 3.000 ŷ + 1.125 ẑ　(Å)</span><span class="r"><span class="v">c′</span> = <span class="v">c</span> = 8.0 ẑ　(Å)</span></div>
+<p>a′ = b′ = ½√(a² + b²) = 5.831 Å，c′ = 8.0 Å；α′ = 78.9°，β′ = 101.1°，γ′ = 118.1°；V′ = ½abc sinβ = 233.8 Å³。</p>
+<p>初基胞是底面为菱形的斜平行六面体，三个夹角都不等于 90°，不再具有单斜特征，所以惯用胞取 C 心胞。</p>
+</div>
+
+<div class="note warn"><span class="nt">易错</span>
+<ol>
+<li>β 是 <span class="v">a</span> 和 <span class="v">c</span> 的夹角，不是 <span class="v">a</span> 和 <span class="v">b</span> 的。</li>
+<li>cos103° 是负数，<span class="v">a</span> 的 ẑ 分量是 −2.250，不要丢负号。</li>
+<li>C 心在 ab 面，心平移是 (½, ½, 0)。(½, 0, ½) 是 B 心，(0, ½, ½) 是 A 心。</li>
+<li>初基胞的选法不唯一，只要只含 1 个阵点、体积是一半就对。考场上写 ½(<span class="v">a</span> + <span class="v">b</span>)、½(−<span class="v">a</span> + <span class="v">b</span>)、<span class="v">c</span> 这一组最稳。</li>
+<li>(2) 不能只写基矢。老师讲评时说过，写出初基胞基矢以后，还要据此算出它的棱长和夹角。</li>
+</ol></div>
+
+<!-- ======================= 七大晶系 ======================= -->
+<h3 id="q1-seven">四、七大晶系的基矢怎么写</h3>
+<p>老师第 1 周就说过要会写，立方、四方、正交好写，六方和三方要多费点神。写法不唯一，只要三条棱长和三个夹角都对就算对。所有晶系都用同一套四步：</p>
+<div class="steps">
+  <div class="step"><span class="k">第一步</span><div><p>找出和另外两根<b>都垂直</b>的那根轴，放到一个坐标轴上。单斜是唯一轴 <span class="v">b</span> → ŷ；四方、六方是 <span class="v">c</span> → ẑ。</p></div></div>
+  <div class="step"><span class="k">第二步</span><div><p>再挑一根放到另一个坐标轴上。</p></div></div>
+  <div class="step"><span class="k">第三步</span><div><p>最后一根按夹角拆：沿已经放好的那根轴的分量 = 长度 × cos（夹角），另一个方向的分量 = 长度 × sin（夹角）。</p></div></div>
+  <div class="step"><span class="k">第四步</span><div><p>自检：每根的长度对不对；两两点积是不是等于「长度 × 长度 × cos 夹角」。</p></div></div>
+</div>
+
+<div class="note ahead"><span class="nt">卡片里的 n 次轴、R 点阵（网页笔记第 4 章）</span>
+<p>晶系其实是按晶体有哪些对称轴来分的，边长和夹角只是结果（第 4 章讲点群时会用到）。先记住这张对应关系，n 次轴的意思见上面单斜那一节的绿框：</p>
+<ul>
+<li>立方：4 根 3 次轴（沿立方体的 4 条体对角线）</li>
+<li>四方：1 根 4 次轴（沿 <span class="v">c</span>）；六方：1 根 6 次轴（沿 <span class="v">c</span>）；三方：1 根 3 次轴</li>
+<li>正交：3 个互相垂直的方向上有 2 次轴或镜面；单斜：只有 1 个方向（b）有；三斜：一个都没有</li>
+</ul>
+<p><b>R 点阵</b>：三方晶系里一种带额外阵点的点阵。用六方胞来写时，胞里除了角上的阵点，还在 (⅔, ⅓, ⅓) 和 (⅓, ⅔, ⅔) 各有一个，一共 3 个阵点（第 4 章 14 种布拉维点阵）。</p></div>
+<div class="sys">
+  <div class="card"><h5>立方 <small>cubic</small></h5>
+    <div class="par">a = b = c，α = β = γ = 90°</div>
+    <div class="bv"><span class="v ca">a</span> = a x̂<br><span class="v cb">b</span> = a ŷ<br><span class="v cc">c</span> = a ẑ</div>
+    <div><div data-fig="sys-cub"></div><p class="tip">三根各占一个坐标轴，长度都是 a。</p></div></div>
+  <div class="card"><h5>四方 <small>tetragonal</small></h5>
+    <div class="par">a = b ≠ c，α = β = γ = 90°</div>
+    <div class="bv"><span class="v ca">a</span> = a x̂<br><span class="v cb">b</span> = a ŷ<br><span class="v cc">c</span> = c ẑ</div>
+    <div><div data-fig="sys-tet"></div><p class="tip">4 次轴沿 <span class="v">c</span>，所以 c 单独一个长度，a、b 一样长。</p></div></div>
+  <div class="card"><h5>正交 <small>orthorhombic</small></h5>
+    <div class="par">a ≠ b ≠ c，α = β = γ = 90°</div>
+    <div class="bv"><span class="v ca">a</span> = a x̂<br><span class="v cb">b</span> = b ŷ<br><span class="v cc">c</span> = c ẑ</div>
+    <div><div data-fig="sys-ort"></div><p class="tip">还是三个直角，只是三条棱都不一样长。</p></div></div>
+  <div class="card"><h5>六方 <small>hexagonal</small></h5>
+    <div class="par">a = b ≠ c，α = β = 90°，γ = 120°</div>
+    <div class="bv"><span class="v ca">a</span> = a(√3/2 x̂ − ½ ŷ)<br><span class="v cb">b</span> = a ŷ<br><span class="v cc">c</span> = c ẑ</div>
+    <div><div data-fig="sys-hex"></div><p class="tip">题目常常不写 γ，默认 120°（老师第 11 周说的）。推导见下面。</p></div></div>
+  <div class="card"><h5>三方 <small>trigonal</small></h5>
+    <div class="par">六方轴：a = b ≠ c，γ = 120°<br>菱方轴：a = b = c，α = β = γ ≠ 90°</div>
+    <div class="bv">六方轴：和六方完全一样<br>菱方轴：见下面的推导</div>
+    <div><div data-fig="sys-rho"></div><p class="tip">图是菱方轴的胞，像立方体沿体对角线拉长或压扁，3 次轴（蓝色点划线）沿 ẑ。</p></div></div>
+  <div class="card"><h5>单斜 <small>monoclinic</small></h5>
+    <div class="par">a ≠ b ≠ c，α = γ = 90°，β ≠ 90°</div>
+    <div class="bv"><span class="v ca">a</span> = a(sinβ x̂ + cosβ ẑ)<br><span class="v cb">b</span> = b ŷ<br><span class="v cc">c</span> = c ẑ</div>
+    <div><div data-fig="sys-mon"></div><p class="tip">唯一轴 b。本题就是这一种。唯一轴换成 a 或 c 的写法见下面。</p></div></div>
+  <div class="card"><h5>三斜 <small>triclinic</small></h5>
+    <div class="par">a ≠ b ≠ c，α ≠ β ≠ γ</div>
+    <div class="bv"><span class="v ca">a</span> = a(sinγ x̂ + cosγ ŷ)<br><span class="v cb">b</span> = b ŷ<br><span class="v cc">c</span> = c<sub>x</sub> x̂ + c<sub>y</sub> ŷ + c<sub>z</sub> ẑ</div>
+    <div><div data-fig="sys-tri"></div><p class="tip">c 的三个分量要解方程，见下面。</p></div></div>
+</div>
+<p class="hint">每张小图都可以左右拖动。为了看清形状，小图的边长和角度都是示意，不是真实数据。</p>
+
+<h4>六方：√3/2 和 −½ 是怎么来的</h4>
+<p><span class="v">c</span> 和 <span class="v">a</span>、<span class="v">b</span> 都垂直，先放 ẑ。再把 <span class="v">b</span> 放 ŷ。<span class="v">a</span> 在 xy 平面里，和 <span class="v">b</span> 夹 120°，也就是从 x̂ 往下转 30°：</p>
+<div class="eq"><span class="v">a</span> = a(cos30° x̂ − sin30° ŷ) = a(√3/2 x̂ − ½ ŷ)　<span class="cm">自检：<span class="v">a</span>·<span class="v">b</span> = −½a² = a·a·cos120° ✓</span></div>
+<figure><div class="fig" data-fig="hex2d"></div>
+<figcaption>在 xy 平面里看（<span class="v">c</span> 垂直纸面朝外）。<span class="v">a</span> 和 <span class="v">b</span> 夹 120°，<span class="v">a</span> 在 x̂ 下方 30°，所以 x̂ 分量是 a cos30° = √3/2 a，ŷ 分量是 −a sin30° = −½a。</figcaption></figure>
+
+<h4>单斜：唯一轴不是 b 的时候</h4>
+<p>思路不变：唯一轴（和另外两根都垂直的那根）放到一个坐标轴上，剩下两根在另一个平面里按夹角拆。</p>
+<div class="tw"><table>
+<thead><tr><th>唯一轴</th><th>不是 90° 的角</th><th>一种写法</th></tr></thead>
+<tbody>
+<tr><td>b（最常见）</td><td>β</td><td class="co"><span class="v">a</span> = a(sinβ x̂ + cosβ ẑ)，<span class="v">b</span> = b ŷ，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>c</td><td>γ</td><td class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = b(cosγ x̂ + sinγ ŷ)，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>a</td><td>α</td><td class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = b ŷ，<span class="v">c</span> = c(cosα ŷ + sinα ẑ)</td></tr>
+</tbody></table></div>
+<p>唯一轴是 b 的时候，另一种常见写法是 <span class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = b ŷ，<span class="v">c</span> = c(cosβ x̂ + sinβ ẑ)</span>，也对。</p>
+
+<h4>三方（菱方轴）：三根一样长、两两夹角都是 α</h4>
+<p>三方晶体多数用六方轴来写，基矢和六方一模一样。只有 R 点阵有时用菱方轴（a = b = c，α = β = γ ≠ 90°），写法如下 <span class="tag t-supp">补充</span>。下面这种写法是为了好记推出来的，课件里不一定是这个样子。</p>
+<p>思路：3 次轴把三根轴互相转来转去，所以让 3 次轴沿 ẑ，三根基矢和 ẑ 夹同一个角 θ，在 xy 平面上的投影彼此相差 120°：</p>
+<div class="eq">
+<span class="r"><span class="v ca">a</span> = a(s x̂ + t ẑ)</span>
+<span class="r"><span class="v cb">b</span> = a(−½s x̂ + √3/2 s ŷ + t ẑ)</span>
+<span class="r"><span class="v cc">c</span> = a(−½s x̂ − √3/2 s ŷ + t ẑ)</span>
+<span class="r">t = cosθ = √[(1 + 2cosα)/3]，　s = sinθ = √[2(1 − cosα)/3]</span>
+</div>
+<p>t 和 s 是由 <span class="v">a</span>·<span class="v">b</span> = a²(t² − ½s²) = a² cosα 和 s² + t² = 1 解出来的。验算：α = 90° 时 t = 1/√3，三根基矢正好是立方体的三条棱，3 次轴就是立方体的体对角线。</p>
+
+<h4>三斜：c 的分量要解三个方程</h4>
+<p>先把 <span class="v">b</span> 放 ŷ，<span class="v">a</span> 放 xy 平面、和 <span class="v">b</span> 夹 γ：<span class="co"><span class="v">a</span> = a(sinγ x̂ + cosγ ŷ)</span>。<span class="v">c</span> = (c<sub>x</sub>, c<sub>y</sub>, c<sub>z</sub>) 由三个条件定：</p>
+<div class="eq">
+<span class="r"><span class="v">b</span>·<span class="v">c</span> = bc cosα　→　c<sub>y</sub> = c cosα</span>
+<span class="r"><span class="v">a</span>·<span class="v">c</span> = ac cosβ　→　c<sub>x</sub> = c(cosβ − cosα cosγ) / sinγ</span>
+<span class="r">|<span class="v">c</span>| = c　→　c<sub>z</sub> = √(c² − c<sub>x</sub>² − c<sub>y</sub>²)</span>
+</div>
+<p>其实前六个晶系都是三斜的特例：把对应的角换成 90° 或 120°，这三个式子会自动退化成上面的简单写法。</p>
+
+<h4>速查表</h4>
+<div class="tw"><table>
+<thead><tr><th>晶系</th><th>参数</th><th>基矢</th></tr></thead>
+<tbody>
+<tr><td>立方</td><td>a = b = c，全 90°</td><td class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = a ŷ，<span class="v">c</span> = a ẑ</td></tr>
+<tr><td>四方</td><td>a = b ≠ c，全 90°</td><td class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = a ŷ，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>正交</td><td>a ≠ b ≠ c，全 90°</td><td class="co"><span class="v">a</span> = a x̂，<span class="v">b</span> = b ŷ，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>六方</td><td>a = b ≠ c，γ = 120°</td><td class="co"><span class="v">a</span> = a(√3/2 x̂ − ½ ŷ)，<span class="v">b</span> = a ŷ，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>三方</td><td>六方轴同六方；菱方轴 a = b = c，α = β = γ</td><td class="co">菱方轴见上面的 s、t 写法</td></tr>
+<tr><td>单斜</td><td>α = γ = 90°，β ≠ 90°</td><td class="co"><span class="v">a</span> = a(sinβ x̂ + cosβ ẑ)，<span class="v">b</span> = b ŷ，<span class="v">c</span> = c ẑ</td></tr>
+<tr><td>三斜</td><td>都不相等</td><td class="co"><span class="v">a</span> = a(sinγ x̂ + cosγ ŷ)，<span class="v">b</span> = b ŷ，<span class="v">c</span> = (c<sub>x</sub>, c<sub>y</sub>, c<sub>z</sub>)</td></tr>
+</tbody></table></div>
+
+<h4 id="q1-practice">练一练</h4>
+<p>先自己写，再点开对答案。</p>
+<ol class="ex">
+<li>四方晶体，a = 3.9 Å，c = 12.5 Å。写基矢。
+<details class="ans"><summary>看答案</summary><div><div class="eq"><span class="v">a</span> = 3.9 x̂，<span class="v">b</span> = 3.9 ŷ，<span class="v">c</span> = 12.5 ẑ　(Å)</div></div></details></li>
+<li>六方 Mg，a = 3.21 Å，c = 5.21 Å（题目没写 γ）。写基矢，并验算 γ。
+<details class="ans"><summary>看答案</summary><div>
+<div class="eq"><span class="r"><span class="v">a</span> = 3.21(√3/2 x̂ − ½ ŷ) = 2.780 x̂ − 1.605 ŷ　(Å)</span><span class="r"><span class="v">b</span> = 3.21 ŷ，<span class="v">c</span> = 5.21 ẑ　(Å)</span></div>
+<p>验算：<span class="co"><span class="v">a</span>·<span class="v">b</span> = −1.605 × 3.21 = −5.15</span>，<span class="co">cosγ = −5.15 / 3.21² = −0.5</span>，γ = 120° ✓。</p></div></details></li>
+<li>单斜，唯一轴 c：a = 5.0 Å，b = 7.0 Å，c = 4.0 Å，γ = 98°。写基矢。
+<details class="ans"><summary>看答案</summary><div>
+<p>γ 不是 90°，说明 <span class="v">a</span>、<span class="v">b</span> 不垂直，<span class="v">c</span> 和它俩都垂直，<span class="v">c</span> 放 ẑ。<span class="v">a</span> 放 x̂，<span class="v">b</span> 在 xy 平面里和 x̂ 夹 98°。cos98° = −0.1392，sin98° = 0.9903：</p>
+<div class="eq"><span class="r"><span class="v">a</span> = 5.0 x̂</span><span class="r"><span class="v">b</span> = 7.0(cos98° x̂ + sin98° ŷ) = −0.974 x̂ + 6.932 ŷ</span><span class="r"><span class="v">c</span> = 4.0 ẑ　(Å)</span></div></div></details></li>
+<li>和例 1.1 同一个题型：单斜 C 心，a = 9.0 Å，b = 5.0 Å，c = 7.0 Å，β = 100°。写出初基胞基矢（用 <span class="v">a</span>、<span class="v">b</span>、<span class="v">c</span> 表示即可），并算出它的棱长和夹角。
+<details class="ans"><summary>看答案</summary><div>
+<div class="eq"><span class="r"><span class="v">a′</span> = ½(<span class="v">a</span> + <span class="v">b</span>)，<span class="v">b′</span> = ½(−<span class="v">a</span> + <span class="v">b</span>)，<span class="v">c′</span> = <span class="v">c</span></span>
+<span class="r">a′ = b′ = ½√(81 + 25) = 5.148 Å，c′ = 7.0 Å</span>
+<span class="r">cosγ′ = (b² − a²)/(a² + b²) = (25 − 81)/106 = −0.5283　→　γ′ = 121.9°</span>
+<span class="r"><span class="v">a′</span>·<span class="v">c′</span> = ½ac cosβ = ½ × 9 × 7 × (−0.1736) = −5.470</span>
+<span class="r">cosβ′ = −5.470/(5.148 × 7.0) = −0.1518　→　β′ = 98.7°，　α′ = 81.3°</span>
+<span class="r">V′ = ½abc sinβ = 155.1 Å³</span></div>
+<p>规律：β′ 和 α′ 加起来总是 180°，因为 <span class="v">a′</span>·<span class="v">c′</span> 和 <span class="v">b′</span>·<span class="v">c′</span> 正好差一个负号。</p></div></details></li>
+</ol>
+</section>
+
+<!-- ======================= Q2 ======================= -->
+<section id="q2">
+<h2><span class="qn">Q2</span>正方和六角坐标里的旋转</h2>
+<p class="sub">考前网页笔记例 2.2。先把题目读懂，再讲旋转的坐标公式是怎么来的，然后三问一问一问做。图下面的按钮可以一步一步看点是怎么转过去的。</p>
+<ul class="toc">
+  <li><a href="#q2-read">读懂题目</a></li>
+  <li><a href="#q2-terms">六个关键词</a></li>
+  <li><a href="#q2-key">核心想法</a></li>
+  <li><a href="#q2-a">(a) 正方 4 次</a></li>
+  <li><a href="#q2-b">(b) 六角 3 次、6 次</a></li>
+  <li><a href="#q2-c">(c) 轴不在原点</a></li>
+  <li><a href="#q2-answer">考场写法</a></li>
+</ul>
+
+<div class="prob">
+  <div class="ph"><span class="lab">例 2.2</span><span>正方和六角坐标里的旋转</span></div>
+  <div class="pb">(a) <a class="tm" href="#u4" data-n="④">p4</a> 里点 <a class="tm" href="#u1" data-n="①">(0.15, 0.35)</a> 的 4 个<a class="tm" href="#u3" data-n="③">等效位置</a>（课件例）。(b) <a class="tm" href="#u5" data-n="⑤">六角坐标</a>点 (0.1, 0.3) 绕原点 <a class="tm" href="#u2" data-n="②">3 次、6 次</a>的等效位置。(c) <a class="tm" href="#u2" data-n="②">4⁺ 轴</a><a class="tm" href="#u6" data-n="⑥">放在 (½, ½)</a>，(0.1, 0.3) 变到哪里？</div>
+</div>
+
+<h3 id="q2-read">一、先用大白话把题目说一遍</h3>
+<ul class="plain">
+  <li><span>问 (a)</span><span>一张正方形格子，原点上有一个「转 90° 以后看起来不变」的点。把点 (0.15, 0.35) 绕原点转 90°、180°、270°，连同它自己一共 4 个位置。题目要这 4 个位置的坐标，而且要写成胞里面（0 到 1 之间）的数。</span></li>
+  <li><span>问 (b)</span><span>换成夹角 120° 的六角格子。把点 (0.1, 0.3) 绕原点每次转 120°，得到 3 个位置（3 次）；每次转 60°，得到 6 个位置（6 次）。同样写成胞里面的坐标。</span></li>
+  <li><span>问 (c)</span><span>还是正方格子，但旋转中心不在原点，而在胞的正中心 (½, ½)。把 (0.1, 0.3) 绕这个中心逆时针转 90°，问它到了哪里。</span></li>
+</ul>
+
+<h3 id="q2-terms">二、六个关键词</h3>
+
+<h4 id="u1"><span class="bd">①</span>分数坐标 (x, y)，以及「搬回胞内」</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>(0.15, 0.35) 不是「几厘米」，而是「沿 <span class="v ca">a</span> 走 0.15 个 a 的长度，再沿 <span class="v cb">b</span> 走 0.35 个 b 的长度」。下面「核心想法」里的第一张图就画了这条路线。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>位置 = x<span class="v">a</span> + y<span class="v">b</span>，(x, y) 叫分数坐标。胞里面的点满足 0 ≤ x &lt; 1、0 ≤ y &lt; 1。</p></div></div>
+  <div class="step"><span class="k">搬回胞内</span><div><p>坐标差一个整数，就是同一种点挪了一个胞，算同一个位置。所以负数加 1，大于等于 1 的减 1，每个坐标单独处理：(−0.35, 0.15) → (0.65, 0.15)。老师说加 1 减 1 都可以，但胞里的位置不能重复写，也不要写 1.15 这种胞外的数。</p></div></div>
+</div>
+
+<h4 id="u2"><span class="bd">②</span>旋转、n 次轴、4⁺ 的「+」</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>绕一个点把整个图案转一个角度，转完和原来一模一样。转 180° 就重合叫 2 次，120° 叫 3 次，90° 叫 4 次，60° 叫 6 次。转 n 次正好转满一圈回到原处。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p><b>n 次旋转</b>：每次转 360°/n。二维里旋转中心是一个点，叫旋转点；三维里是一根轴，所以题目也说「4⁺ 轴」。图形符号：2 次实心椭圆，3 次实心三角形 ▲，4 次实心正方形 ■，6 次实心六边形。</p></div></div>
+  <div class="step"><span class="k">记法</span><div><p><b>4⁺ 是逆时针转 90°</b>，4⁻ 是顺时针转 90°（等于逆时针转 270°）。老师说算等效位置时不用纠结顺时针还是逆时针，因为转满一圈 4 个位置都会出现；只有 (c) 这种问「4⁺ 把这个点变到哪」才要分方向。</p>
+  <p>旋转不改变手性：图里用字母 F 当基元，F 转过去还是正的 F，不会变成镜子里那种反写的 F。</p></div></div>
+</div>
+
+<h4 id="u3"><span class="bd">③</span>等效位置</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>晶体里有一个原子在 (0.15, 0.35)，又有一个 4 次旋转点，那么把这个原子转 90°、180°、270° 的地方也一定有同样的原子。这几个位置就是它的等效位置。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>一个点经过所有对称操作得到的那一组点。只有一个 n 次旋转时，一个点有 n 个等效位置（包括它自己）。例外是点正好落在旋转点上：怎么转都还是它自己，只有 1 个。老师的说法是「用局部代替整体」：知道一个原子和对称操作，就能写出全部同类原子。</p></div></div>
+</div>
+
+<h4 id="u4"><span class="bd">④</span>p4：第 3 章「面群」里的一个名字</h4>
+<div class="note ahead"><span class="nt">p4 是从哪来的（网页笔记第 3 章）</span>
+<p>p4 是网页笔记<b>第 3 章「17 个面群」</b>里的名字，对应课件第 3 讲 (2)–(4)、第 6–9 周录播。例 2.2 放在第 2 章，题目提前借用了这个名字。做这道题其实只用到一句话：<b>格子是正方的，原点上有一个 4 次旋转点</b>。下面把第 3 章里跟它有关的部分先讲清楚。</p></div>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>地砖、墙纸这种在平面上无限重复的图案，都有自己的一套对称：都能平移，有的还能转，有的还能像照镜子一样翻。把一种图案的全部对称合在一起，叫这种图案的<b>面群</b>（也叫二维空间群）。平面上的周期图案一共只有 17 种对称，所以面群只有 17 个，每个都有名字。</p></div></div>
+  <div class="step"><span class="k">读名字</span><div><p>名字按位读：</p>
+  <ul>
+  <li><b>第一个字母是点阵</b>：p 是初基（胞里只有角上的阵点），c 是有心（胞中心也有阵点）。</li>
+  <li><b>后面第 1 位是旋转</b>：1、2、3、4、6，表示有几次旋转点。</li>
+  <li><b>第 2、3 位（如果有）是 m 或 g</b>：m 是镜线（二维里的镜子），g 是滑移线（翻过去以后还要沿线挪半格才重合）。这两个在第 2、3 章讲，这道题用不到。</li>
+  </ul>
+  <p>所以 <b>p4 = 初基点阵 + 4 次旋转</b>，后面什么都没写，说明没有镜线，也没有滑移线。4 次旋转只能配正方格子（a = b，γ = 90°，原因见⑤），所以 p4 的格子一定是正方的。正方格子的面群一共 3 个：p4、p4mm、p4gm，p4 是最简单的那个。</p></div></div>
+  <div class="step"><span class="k">一个胞里</span><div><p>原点有 4 次旋转点，再加上平移，会自动「生出」别的旋转点：胞中心 (½, ½) 也是 4 次，边的中点 (½, 0)、(0, ½) 是 2 次。(c) 就是在验证 (½, ½) 那个。</p>
+  <p>课件 Table 3.6 列出 p4 里一个普通的点（不在任何旋转点上）有 4 个等效位置：(x, y)、(<span class="ob">x</span>, <span class="ob">y</span>)、(<span class="ob">y</span>, x)、(y, <span class="ob">x</span>)。这正是 (a) 要你写的。</p></div></div>
+</div>
+<figure><div class="fig" data-fig="p4cell"></div>
+<figcaption>p4 的一个胞。黑色小正方形是 4 次旋转点（四个角和中心），黑色椭圆是 2 次旋转点（四条边的中点）。黑 F 是原来的点 (0.15, 0.35)，三个红 F 是转出来的，也就是 (a) 的答案。图里没有粗线，因为 p4 没有镜线。</figcaption></figure>
+
+<h4 id="u5"><span class="bd">⑤</span>六角坐标</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>基矢一样长，但夹角是 120°。坐标还是「沿 <span class="v">a</span> 走 x，沿 <span class="v">b</span> 走 y」，只是两个方向夹 120°，所以六角坐标 (0.1, 0.3) 画出来不在直角坐标 (0.1, 0.3) 的地方。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>六角点阵：a = b，γ = 120°。3 次、6 次旋转只能配这种格子：正方格子转 120° 对不回自己，六角格子转 120° 或 60° 正好对回自己。所以 (b) 要用六角坐标，正方的公式在这里不能用。</p></div></div>
+</div>
+
+<h4 id="u6"><span class="bd">⑥</span>轴不在原点</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>表里的旋转公式都是「绕原点转」。旋转中心挪到 (½, ½) 以后，不能直接套。</p></div></div>
+  <div class="step"><span class="k">方法</span><div><p>老师强调的平移法：先减去旋转中心（把中心挪到原点），再用原点的公式转，最后加回中心。(c) 专门讲。</p></div></div>
+</div>
+
+<h3 id="q2-key">三、核心想法：转点，等于把基矢一起转</h3>
+<p>一个点的位置是 x<span class="v">a</span> + y<span class="v">b</span>。绕原点转的时候，整个格子连同基矢一起转，x、y 这两个「步数」不变，只是步子的方向变了。所以只要知道 <span class="v">a</span>、<span class="v">b</span> 转到哪里，代进去整理，就得到新坐标。</p>
+<figure><div class="fig" data-fig="q2sqb"></div>
+<figcaption>左：P 是「沿 <span class="v">a</span> 走 0.15、再沿 <span class="v">b</span> 走 0.35」。右：整体逆时针转 90°，<span class="v">a</span> 转到原来 <span class="v">b</span> 的方向，<span class="v">b</span> 转到 −<span class="v">a</span> 的方向。还是走 0.15 和 0.35，但方向变了，终点 P′ 用原来的坐标读出来是 (−0.35, 0.15)。</figcaption></figure>
+<div class="eq"><span class="r">4⁺：<span class="v">a</span> → <span class="v">b</span>，<span class="v">b</span> → −<span class="v">a</span></span><span class="r">x<span class="v">a</span> + y<span class="v">b</span>　→　x<span class="v">b</span> + y(−<span class="v">a</span>) = −y<span class="v">a</span> + x<span class="v">b</span>　⇒　(x, y) → (<span class="ob">y</span>, x)</span></div>
+<p>口诀：<b>4⁺ 是「x、y 对调，新的 x 带负号」</b>。连做 4 次就回到原处：</p>
+<div class="eq">(x, y) —4⁺→ (<span class="ob">y</span>, x) —4⁺→ (<span class="ob">x</span>, <span class="ob">y</span>) —4⁺→ (y, <span class="ob">x</span>) —4⁺→ (x, y)</div>
+<p>第二步是这样算的：把 (<span class="ob">y</span>, x) 当成新的 (x, y) 再套一次 (<span class="ob">y</span>, x)：新 x = −(x) = <span class="ob">x</span>，新 y = <span class="ob">y</span>。后面同理。</p>
+
+<h3 id="q2-a">四、(a) p4 里 (0.15, 0.35) 的 4 个等效位置</h3>
+<div class="solstep"><span class="sn">1</span><div>
+<h4>代公式</h4>
+<p>把 x = 0.15、y = 0.35 代进上面那 4 个式子：</p>
+<div class="tw"><table>
+<thead><tr><th>操作</th><th>公式</th><th>代入</th><th>搬回胞内</th></tr></thead>
+<tbody>
+<tr><td>不动（1）</td><td class="co">(x, y)</td><td class="co">(0.15, 0.35)</td><td class="co"><b>(0.15, 0.35)</b></td></tr>
+<tr><td>转 90°（4⁺）</td><td class="co">(<span class="ob">y</span>, x)</td><td class="co">(−0.35, 0.15)</td><td class="co"><b>(0.65, 0.15)</b>　x 加 1</td></tr>
+<tr><td>转 180°（2）</td><td class="co">(<span class="ob">x</span>, <span class="ob">y</span>)</td><td class="co">(−0.15, −0.35)</td><td class="co"><b>(0.85, 0.65)</b>　都加 1</td></tr>
+<tr><td>转 270°（4⁻）</td><td class="co">(y, <span class="ob">x</span>)</td><td class="co">(0.35, −0.15)</td><td class="co"><b>(0.35, 0.85)</b>　y 加 1</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>画图看一遍</h4>
+<figure><div class="fig" data-step="q2sq"></div>
+<figcaption>原点的黑色小正方形是 4 次旋转点，浅蓝方框是原点右上方那个胞。一步一步点按钮：每转一次 90°，F 跟着转 90°，四个 F 都在同一个圆上。最后一步把胞外的三个点（灰）平移一个胞搬进来（红色虚线箭头）。</figcaption></figure>
+<p>搬进来以后，4 个点在胞里也是转着排的：它们正好绕胞中心 (½, ½) 也成 4 次对称，这就是 (c) 要讲的那根轴。</p>
+</div></div>
+<div class="note"><span class="nt">老师的提示</span><p>现在考试一般不给具体数字，而是给 (x, y) 这种符号，让你写出 (<span class="ob">y</span>, x) 这样的式子。所以公式那一列一定要会写，代数只是最后一步。</p></div>
+
+<h3 id="q2-b">五、(b) 六角坐标里转 120° 和 60°</h3>
+<div class="solstep"><span class="sn">1</span><div>
+<h4>先看基矢转到哪里</h4>
+<figure><div class="fig" data-fig="q2hxb"></div>
+<figcaption>左：<span class="v">a</span>、<span class="v">b</span>、−<span class="v">a</span>−<span class="v">b</span> 三根一样长，两两夹 120°。逆时针转 120°，<span class="v">a</span> 转到 <span class="v">b</span>，<span class="v">b</span> 转到 −<span class="v">a</span>−<span class="v">b</span>。右：转 60° 时，<span class="v">a</span> 转到 <span class="v">a</span>+<span class="v">b</span>（两者正好夹 60°），<span class="v">b</span> 转到 −<span class="v">a</span>。</figcaption></figure>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>代进去得到公式</h4>
+<div class="eq">
+<span class="r"><b>3⁺</b>（转 120°）：x<span class="v">a</span> + y<span class="v">b</span> → x<span class="v">b</span> + y(−<span class="v">a</span> − <span class="v">b</span>) = −y<span class="v">a</span> + (x − y)<span class="v">b</span>　⇒　(x, y) → (<span class="ob">y</span>, x−y)</span>
+<span class="r"><b>6⁺</b>（转 60°）：x<span class="v">a</span> + y<span class="v">b</span> → x(<span class="v">a</span> + <span class="v">b</span>) + y(−<span class="v">a</span>) = (x − y)<span class="v">a</span> + x<span class="v">b</span>　⇒　(x, y) → (x−y, x)</span>
+</div>
+<p>连续做下去：</p>
+<div class="eq">
+<span class="r">3 次：(x, y) —3⁺→ (<span class="ob">y</span>, x−y) —3⁺→ (<span class="ob">x</span>+y, <span class="ob">x</span>)</span>
+<span class="r">6 次：(x, y) —6⁺→ (x−y, x) —6⁺→ (<span class="ob">y</span>, x−y) —6⁺→ (<span class="ob">x</span>, <span class="ob">y</span>) —6⁺→ (<span class="ob">x</span>+y, <span class="ob">x</span>) —6⁺→ (y, <span class="ob">x</span>+y)</span>
+</div>
+<div class="note supp"><span class="nt">省事的办法 <span class="tag t-supp">补充</span></span><p>6 次里转 180° 就是 (<span class="ob">x</span>, <span class="ob">y</span>)，即每个坐标都取负。所以 <b>6 次 = 3 次那 3 个 + 把它们每个都整体取负</b>：(x, y) 配 (<span class="ob">x</span>, <span class="ob">y</span>)，(<span class="ob">y</span>, x−y) 配 (y, <span class="ob">x</span>+y)，(<span class="ob">x</span>+y, <span class="ob">x</span>) 配 (x−y, x)。只要记住 3 次的公式就够了。</p></div>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4>代数，搬回胞内</h4>
+<div class="tw"><table>
+<thead><tr><th>转角</th><th>公式</th><th>代入 (0.1, 0.3)</th><th>搬回胞内</th><th>属于</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td class="co">(x, y)</td><td class="co">(0.1, 0.3)</td><td class="co"><b>(0.1, 0.3)</b></td><td>3 次、6 次</td></tr>
+<tr><td>120°</td><td class="co">(<span class="ob">y</span>, x−y)</td><td class="co">(−0.3, −0.2)</td><td class="co"><b>(0.7, 0.8)</b></td><td>3 次、6 次</td></tr>
+<tr><td>240°</td><td class="co">(<span class="ob">x</span>+y, <span class="ob">x</span>)</td><td class="co">(0.2, −0.1)</td><td class="co"><b>(0.2, 0.9)</b></td><td>3 次、6 次</td></tr>
+<tr><td>180°</td><td class="co">(<span class="ob">x</span>, <span class="ob">y</span>)</td><td class="co">(−0.1, −0.3)</td><td class="co"><b>(0.9, 0.7)</b></td><td>只有 6 次</td></tr>
+<tr><td>300°</td><td class="co">(y, <span class="ob">x</span>+y)</td><td class="co">(0.3, 0.2)</td><td class="co"><b>(0.3, 0.2)</b></td><td>只有 6 次</td></tr>
+<tr><td>60°</td><td class="co">(x−y, x)</td><td class="co">(−0.2, 0.1)</td><td class="co"><b>(0.8, 0.1)</b></td><td>只有 6 次</td></tr>
+</tbody></table></div>
+<p>3 次的答案是前 3 行，6 次是全部 6 行。</p>
+<figure><div class="fig" data-step="q2hx"></div>
+<figcaption>六角格子（<span class="v">a</span>、<span class="v">b</span> 夹 120°）。蓝色是 3 次的 3 个位置，橙色是 6 次多出来的 3 个。最后一步把胞外的点搬进浅蓝的胞里。注意 (0.1, 0.3) 是沿 <span class="v">a</span> 走 0.1、沿 <span class="v">b</span> 走 0.3，所以它在原点左上方一点，不在右上方。</figcaption></figure>
+</div></div>
+
+<h3 id="q2-c">六、(c) 4⁺ 轴放在 (½, ½)</h3>
+<div class="solstep"><span class="sn">1</span><div>
+<h4>平移法三步</h4>
+<div class="eq">
+<span class="r">① 减去中心 (½, ½)：　(0.1 − 0.5, 0.3 − 0.5) = (−0.4, −0.2)　<span class="cm">从中心指向 P 的箭头</span></span>
+<span class="r">② 绕原点 4⁺，(X, Y) → (<span class="ob">Y</span>, X)：　(−0.4, −0.2) → (0.2, −0.4)　<span class="cm">箭头转 90°</span></span>
+<span class="r">③ 加回中心：　(0.2 + 0.5, −0.4 + 0.5) = (0.7, 0.1)</span>
+</div>
+<p>答案：(0.1, 0.3) 变到 <b>(0.7, 0.1)</b>。</p>
+<p>写成一般式：(x, y) —减(½, ½)→ (x−½, y−½) —4⁺→ (½−y, x−½) —加(½, ½)→ <b>(1−y, x)</b>。</p>
+<figure><div class="fig" data-step="q2c"></div>
+<figcaption>紫色箭头从旋转中心 (½, ½) 指向 P，逆时针转 90° 就指向 P′。自检：两根箭头一样长，而且互相垂直（点积 (−0.4)(0.2) + (−0.2)(−0.4) = 0）。点「对比：绕原点转」可以看下面那个结论。</figcaption></figure>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>为什么和 (a) 的结果对得上</h4>
+<p>绕原点做 4⁺ 得到 (<span class="ob">y</span>, x) = (−0.3, 0.1)，x 加 1 也是 (0.7, 0.1)。一般式 (1−y, x) 和 (<span class="ob">y</span>, x) 只差 (1, 0)，正好是一个点阵平移（把整个图案挪整数个胞，晶体不变）。所以绕 (½, ½) 转和绕原点转给出同一套等效位置，p4 里这两根 4 次轴同时存在。</p>
+</div></div>
+<div class="note"><span class="nt">老师的话</span><p>轴不过原点时「先平移、做操作、再加回去」最保险。</p></div>
+
+<h3 id="q2-answer">考场上这样写</h3>
+<div class="tmpl">
+<div class="tt">(a)</div>
+<p>4@(0, 0)：(x, y)、(<span class="ob">y</span>, x)、(<span class="ob">x</span>, <span class="ob">y</span>)、(y, <span class="ob">x</span>)。代入 (0.15, 0.35)，负值加 1：</p>
+<div class="eq">(0.15, 0.35)、(0.65, 0.15)、(0.85, 0.65)、(0.35, 0.85)</div>
+<div class="tt">(b)</div>
+<p>六角坐标，3@(0, 0)：(x, y)、(<span class="ob">y</span>, x−y)、(<span class="ob">x</span>+y, <span class="ob">x</span>) → (0.1, 0.3)、(0.7, 0.8)、(0.2, 0.9)。</p>
+<p>6@(0, 0) 再加上 (<span class="ob">x</span>, <span class="ob">y</span>)、(y, <span class="ob">x</span>+y)、(x−y, x) → (0.9, 0.7)、(0.3, 0.2)、(0.8, 0.1)。</p>
+<div class="tt">(c)</div>
+<div class="eq">(x, y) —减(½, ½)→ (x−½, y−½) —4⁺→ (½−y, x−½) —加(½, ½)→ (1−y, x)</div>
+<p>代入 (0.1, 0.3) 得 (0.7, 0.1)。它与原点 4⁺ 给出的 (<span class="ob">y</span>, x) = (−0.3, 0.1) 只差平移 (1, 0)，是同一个等效位置。</p>
+</div>
+
+<div class="note warn"><span class="nt">易错</span>
+<ol>
+<li>正方的公式不能拿到六角里用。六角里转 90° 根本不是对称操作，转 120° 要用 (<span class="ob">y</span>, x−y)。</li>
+<li>4⁺ 是 (<span class="ob">y</span>, x)，(y, <span class="ob">x</span>) 是反方向的 4⁻。(c) 如果按顺时针转，会得到 (0.3, 0.9)，那是 4⁻ 的结果。</li>
+<li>负数加 1 是每个坐标单独加。胞里的位置不要重复写，也不要写成 1.15 这类胞外的数。</li>
+<li>轴不在原点时，不能直接对 (0.1, 0.3) 套 (<span class="ob">y</span>, x)。要先减中心，转完再加回。</li>
+<li>六角坐标 (0.1, 0.3) 不是直角坐标。画图时沿 <span class="v">a</span>、<span class="v">b</span> 两个夹 120° 的方向走。</li>
+</ol></div>
+</section>
+
+<!-- ======================= Q3 ======================= -->
+<section id="q3">
+<h2><span class="qn">Q3</span>点群到底是什么</h2>
+<p class="sub">网页笔记 2.5 节（二维点群）和第 4 章（三维点群）。先用一张正方形把概念讲透，再看 10 个二维点群，最后讲到三维和考试怎么用。</p>
+
+<h3 id="q3-one">一、一句话版本</h3>
+<div class="note"><span class="nt">点群 = 一个东西所有「转一转、翻一翻还和原来一样」的动作，凑成的一整套</span>
+<p>这些动作有一个共同点：做的时候至少有一个点始终不动（比如正方形的中心）。所以叫「点」群。</p></div>
+<p>比如一张正方形纸片：转 90°、180°、270° 看起来不变，沿 4 条线翻过来也不变，再加上「什么都不做」，一共 8 个动作。这 8 个动作放在一起，就是正方形的点群，名字叫 4mm。后面一步一步讲这句话里的每个词。</p>
+
+<h3 id="q3-words">二、先分清三个词</h3>
+<div class="steps">
+  <div class="step"><span class="k">对称操作</span><div><p>一个<b>动作</b>：转、翻、反演（穿过中心送到对面）。做完以后东西和原来完全重合，这个动作就叫它的一个对称操作。「什么都不做」也算一个，记作 1（恒等）。</p></div></div>
+  <div class="step"><span class="k">对称元素</span><div><p>动作所依据的<b>那个点、那条线、那个面</b>。「绕中心转 90°」是操作，中心那个旋转点是元素；「沿竖线翻过来」是操作，那条竖线（镜线）是元素。一个元素可以对应好几个操作：一个 4 次旋转点对应转 90°、180°、270° 三个操作。</p></div></div>
+  <div class="step"><span class="k">点式</span><div><p>做动作时至少有一个点不动。转（旋转中心不动）、翻（镜线上的点不动）、反演（中心不动）都是点式的。<b>平移</b>（整体挪一格）和<b>滑移</b>（翻过去再挪半格）所有点都会动，不是点式的，所以<b>不算进点群</b>。</p></div></div>
+</div>
+
+<h3 id="q3-square">三、用正方形把点群找一遍</h3>
+<p>正方形本身是对称的，看不出动了没有。所以在里面放一个不对称的小记号 F：动作做完后，F 跑到哪里一看便知。下面点按钮，每次只做一个动作。</p>
+<figure><div class="fig" data-step="q3sq"></div>
+<figcaption>黑 F 是原来的。红 F 是转出来的，还是正着的 F；橙 F 是翻出来的，变成了反写的 F（手性反了）。每个动作做完，正方形都和原来重合，所以都是对称操作。点「全部 8 个」能看到 8 个 F。</figcaption></figure>
+
+<div class="tw"><table>
+<thead><tr><th>动作</th><th>对称元素</th><th>(x, y) 变到</th></tr></thead>
+<tbody>
+<tr><td>不动</td><td>恒等 1</td><td class="co">(x, y)</td></tr>
+<tr><td>逆时针转 90°</td><td>中心的 4 次旋转点</td><td class="co">(<span class="ob">y</span>, x)</td></tr>
+<tr><td>转 180°</td><td>同一个旋转点（4 次里包含 2 次）</td><td class="co">(<span class="ob">x</span>, <span class="ob">y</span>)</td></tr>
+<tr><td>顺时针转 90°</td><td>同一个旋转点</td><td class="co">(y, <span class="ob">x</span>)</td></tr>
+<tr><td>沿竖线翻</td><td>镜线 x = 0（法线沿 <span class="v">a</span>）</td><td class="co">(<span class="ob">x</span>, y)</td></tr>
+<tr><td>沿横线翻</td><td>镜线 y = 0（法线沿 <span class="v">b</span>）</td><td class="co">(x, <span class="ob">y</span>)</td></tr>
+<tr><td>沿对角线 y = x 翻</td><td>对角镜线</td><td class="co">(y, x)</td></tr>
+<tr><td>沿对角线 y = −x 翻</td><td>另一条对角镜线</td><td class="co">(<span class="ob">y</span>, <span class="ob">x</span>)</td></tr>
+</tbody></table></div>
+<p>旋转的三行就是 Q2 讲过的 4 次公式；镜线的四行是网页笔记 2.2 节的镜像表。</p>
+
+<div class="solstep"><span class="sn">1</span><div>
+<h4>数一数：8 个，叫「阶」</h4>
+<p>正方形一共 8 个对称操作，再找不出第 9 个。操作的个数叫点群的<b>阶</b>。一个普通位置的 F 被这 8 个操作变出 8 个 F，所以<b>阶 = 一个普通点的等效位置数</b>。</p>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>它们是「一套」：连做两个，还在这 8 个里</h4>
+<p>先沿竖线翻，再沿对角线 y = x 翻：(x, y) —m@x=0→ (<span class="ob">x</span>, y) —m@y=x→ (y, <span class="ob">x</span>)。结果是顺时针转 90°，还是那 8 个之一。任意两个连做都是这样，跑不出这 8 个。这种「自己内部封闭」的一套操作，数学上叫<b>群</b>。</p>
+<p>群要满足四条（课件的定义）：<b>封闭</b>（连做两个还在里面）、<b>有单位元</b>（什么都不做的 1）、<b>有逆元</b>（每个动作都能被另一个撤销，比如转 90° 被转 270° 撤销）、<b>结合律</b>。考试不会让你证明，知道这四条是什么意思就行。</p>
+<p>上面这个例子还说明一件事：<b>两条镜线交叉，会自动「生出」旋转</b>。两条镜线夹 45°，连翻两次等于转 90°；夹 90°，等于转 180°。所以点群里的元素是互相牵连的，不能随便凑。</p>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4>起名字：4mm</h4>
+<p>二维点群的名字最多三位（课件 Table 3.2，考试随卷发）：</p>
+<ul>
+<li><b>第 I 位</b>：旋转点是几次。正方形是 <b>4</b>。</li>
+<li><b>第 II 位</b>：法线沿 <span class="v">a</span>、<span class="v">b</span> 的那组镜线（竖线、横线）。有，写 <b>m</b>。</li>
+<li><b>第 III 位</b>：法线沿对角线的那组镜线。有，写 <b>m</b>。</li>
+</ul>
+<p>合起来就是 <b>4mm</b>。注意名字只写「最少要说的」，4 次里包含的 2 次、镜线交出来的旋转都不另写。</p>
+</div></div>
+
+<h3 id="q3-ten">四、改一改图案，点群就变了：10 个二维点群</h3>
+<p>把正方形换成别的图形，能让它重合的动作就会变少或变多，点群就换了一个。平面上晶体能有的点群只有 10 个，下图用课件 Fig 3.6 的画法：圆里每个 F 是一个等效位置，粗线是镜线，中心是旋转点符号。</p>
+<figure><div class="fig" data-fig="q3pg10"></div>
+<figcaption>数 F 的个数就是阶。只有旋转的 5 个（1、2、3、4、6）里 F 全是正写的；有镜线的 5 个（m、2mm、3m、4mm、6mm）里，一半 F 是翻出来的反写 F（橙色）。</figcaption></figure>
+<div class="tw"><table>
+<thead><tr><th>点群</th><th>有什么</th><th>阶</th><th>日常例子</th></tr></thead>
+<tbody>
+<tr><td class="co">1</td><td>什么都没有（只有不动）</td><td>1</td><td>字母 F、不规则的一块</td></tr>
+<tr><td class="co">2</td><td>2 次旋转点</td><td>2</td><td>平行四边形、字母 S、N</td></tr>
+<tr><td class="co">m</td><td>一条镜线</td><td>2</td><td>等腰三角形、字母 A、V 形的 SO₂</td></tr>
+<tr><td class="co">2mm</td><td>2 次 + 两条互相垂直的镜线</td><td>4</td><td>长方形、字母 H、直线形 CS₂</td></tr>
+<tr><td class="co">3</td><td>3 次旋转点</td><td>3</td><td>三叶风车</td></tr>
+<tr><td class="co">3m</td><td>3 次 + 三条镜线</td><td>6</td><td>正三角形</td></tr>
+<tr><td class="co">4</td><td>4 次旋转点</td><td>4</td><td>四叶风车</td></tr>
+<tr><td class="co">4mm</td><td>4 次 + 四条镜线</td><td>8</td><td>正方形、平面的 XeF₄</td></tr>
+<tr><td class="co">6</td><td>6 次旋转点</td><td>6</td><td>六叶风车</td></tr>
+<tr><td class="co">6mm</td><td>6 次 + 六条镜线</td><td>12</td><td>正六边形、雪花</td></tr>
+</tbody></table></div>
+<div class="note"><span class="nt">为什么只有 10 个</span>
+<p>晶体里的旋转只能是 1、2、3、4、6 次（网页笔记 2.3 节证明过，没有 5 次）。把这几种旋转和镜线 m 能合法凑出来的组合全部列出来，就只有这 10 个。正五边形的 C₅H₅ 是 5m，作为分子可以，但不是晶体的点群。</p></div>
+
+<h3 id="q3-why">五、点群和面群、空间群是什么关系</h3>
+<p>点群只管「朝向上的对称」：绕着一个点转、翻。晶体还要能平移，所以晶体全部的对称比点群多：</p>
+<div class="eq"><span class="r">点群　= 不动一个点的操作（转、翻、反演）</span><span class="r">面群 / 空间群　= 点群 + 点阵平移 + 带平移的操作（滑移、螺旋）</span></div>
+<p>反过来，把面群里的平移部分都去掉，剩下的就是它的点群：p4 的点群是 4，p4mm 的点群是 4mm，p2mg 去掉滑移后是 2mm。<b>晶体的外形</b>（晶面怎么排）看不出平移，只反映点群，所以判「晶体外形的点群」就是在判点群。</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>包含什么</th><th>二维有几个</th><th>三维有几个</th></tr></thead>
+<tbody>
+<tr><td>点群</td><td>不动一个点的操作</td><td>10</td><td>32</td></tr>
+<tr><td>布拉维点阵</td><td>平移</td><td>5</td><td>14</td></tr>
+<tr><td>面群 / 空间群</td><td>全部对称</td><td>17</td><td>230</td></tr>
+</tbody></table></div>
+
+<h3 id="q3-3d">六、到了三维：多了什么</h3>
+<div class="note ahead"><span class="nt">三维点群（网页笔记第 4 章）</span>
+<p>这一节是第 4 章的内容，考试范围里有。概念和二维完全一样，只是元素从「点、线」变成「线、面」，再多两种动作。</p></div>
+<div class="steps">
+  <div class="step"><span class="k">变成立体</span><div><p>二维的旋转点 → 三维的<b>旋转轴</b>（一根线）；二维的镜线 → 三维的<b>镜面</b>（一个平面）。</p></div></div>
+  <div class="step"><span class="k">多了反演</span><div><p><b>对称中心 <span class="ob">1</span></b>：每个点穿过中心走到对面同样远的地方，(x, y, z) → (<span class="ob">x</span>, <span class="ob">y</span>, <span class="ob">z</span>)。二维里它和转 180° 一模一样，所以二维不单独用；三维里它是新东西。</p></div></div>
+  <div class="step"><span class="k">多了旋转反演</span><div><p><b><span class="ob">n</span></b>：先转 360°/n，再反演，两步合成<b>一个</b>动作。老师反复强调它不能拆：<span class="ob">4</span> 里既没有 4 次轴，也没有对称中心，只是两步合起来才重合。</p></div></div>
+  <div class="step"><span class="k">方向更多</span><div><p>镜面可以包含旋转轴（写 mm2 这种），也可以垂直于旋转轴（写 2/m，「/」读作「垂直于」）。所以三维点群一共 32 个。</p></div></div>
+</div>
+
+<h4 id="q3-h2o">例：水分子 H₂O 的点群</h4>
+<figure><div class="fig" data-fig="q3h2o"></div>
+<p class="hint">左右拖动可以转</p>
+<figcaption>红球是 O，灰球是 H，三个原子都在 xz 平面里。红色点划线是 2 次轴（沿 ẑ，平分 H–O–H 角）。蓝色的面是分子平面本身，绿色的面垂直于分子平面、包含 2 次轴。</figcaption></figure>
+<p>逐个检查：</p>
+<ul>
+<li>绕竖直的轴转 180°：两个 H 互换，O 不动，重合 → 有 <b>2 次轴</b>。转 90° 不行，所以只是 2 次。</li>
+<li>分子平面（蓝）：三个原子都在面上，翻过去不变 → 一个<b>镜面</b>。</li>
+<li>垂直分子平面、包含 2 次轴的面（绿）：把左 H 翻到右 H → 又一个<b>镜面</b>。</li>
+<li>对称中心：O 穿过中心还是 O，但 H 会跑到上面去，那里没有 H → <b>没有</b>。</li>
+</ul>
+<p>所以 H₂O 有 1 根 2 次轴和 2 个包含它的镜面，加上恒等，一共 4 个操作。名字是 <b>mm2</b>（化学里的 Schoenflies 写法是 C<sub>2v</sub>）。名字里的位置按正交晶系的方向读：第 I、II 位是法线沿 x、y 的两个镜面，第 III 位是沿 z 的 2 次轴。</p>
+
+<h4 id="q3-sym3d">三维点群的名字怎么读</h4>
+<p>和二维一样是三位，每一位对应一个方向，哪三个方向由晶系决定（课件 Table 4.2，考试随卷发）。一位上写的东西：</p>
+<ul>
+<li>写 <b>2、3、4、6</b>：有旋转轴<b>平行</b>于这个方向。</li>
+<li>写 <b>m</b>：有镜面，它的<b>法线</b>平行于这个方向（镜面本身垂直于这个方向）。</li>
+<li>写 <b>2/m、4/m</b>：这个方向上两样都有，轴和垂直于它的镜面。</li>
+<li>写 <b><span class="ob">1</span>、<span class="ob">3</span>、<span class="ob">4</span>、<span class="ob">6</span></b>：旋转反演。</li>
+</ul>
+<p>几个最常见的：</p>
+<div class="tw"><table>
+<thead><tr><th>东西</th><th>点群</th><th>读法</th><th>阶</th></tr></thead>
+<tbody>
+<tr><td>单斜柱（单斜胞的形状）</td><td class="co">2/m</td><td>沿 b 一根 2 次轴 + 垂直于它的镜面</td><td>4</td></tr>
+<tr><td>长方体（火柴盒）</td><td class="co">mmm</td><td>全称 2/m 2/m 2/m：x、y、z 三个方向都有 2 次轴和垂直镜面</td><td>8</td></tr>
+<tr><td>H₂O</td><td class="co">mm2</td><td>两个镜面 + 它们交线上的 2 次轴</td><td>4</td></tr>
+<tr><td>正方柱（四方胞的形状）</td><td class="co">4/mmm</td><td>沿 c 的 4 次轴带垂直镜面，再加两组竖直镜面</td><td>16</td></tr>
+<tr><td>立方体、正八面体（SF₆）</td><td class="co">m<span class="ob">3</span>m</td><td>全称 4/m <span class="ob">3</span> 2/m：3 根 4 次轴、4 根 3 次轴、6 根 2 次轴、9 个镜面、1 个对称中心</td><td>48</td></tr>
+<tr><td>正四面体（CH₄）</td><td class="co"><span class="ob">4</span>3m</td><td>没有真正的 4 次轴，只有 <span class="ob">4</span>；没有对称中心</td><td>24</td></tr>
+</tbody></table></div>
+
+<h4 id="q3-32">32 个三维点群一览</h4>
+<p>按晶系分。每行最后一个（加粗）是这个晶系里对称最高的，就是这个晶系的点阵本身的对称。</p>
+<div class="tw"><table>
+<thead><tr><th>晶系</th><th>点群（HM 写法，括号里是 Schoenflies）</th></tr></thead>
+<tbody>
+<tr><td>三斜</td><td class="co">1 (C₁)、<b><span class="ob">1</span> (C<sub>i</sub>)</b></td></tr>
+<tr><td>单斜</td><td class="co">2 (C₂)、m (C<sub>s</sub>)、<b>2/m (C<sub>2h</sub>)</b></td></tr>
+<tr><td>正交</td><td class="co">222 (D₂)、mm2 (C<sub>2v</sub>)、<b>mmm (D<sub>2h</sub>)</b></td></tr>
+<tr><td>四方</td><td class="co">4、<span class="ob">4</span>、4/m、422、4mm、<span class="ob">4</span>2m、<b>4/mmm (D<sub>4h</sub>)</b></td></tr>
+<tr><td>三方</td><td class="co">3、<span class="ob">3</span>、32、3m、<b><span class="ob">3</span>m (D<sub>3d</sub>)</b></td></tr>
+<tr><td>六方</td><td class="co">6、<span class="ob">6</span>、6/m、622、6mm、<span class="ob">6</span>m2、<b>6/mmm (D<sub>6h</sub>)</b></td></tr>
+<tr><td>立方</td><td class="co">23、m<span class="ob">3</span>、432、<span class="ob">4</span>3m、<b>m<span class="ob">3</span>m (O<sub>h</sub>)</b></td></tr>
+</tbody></table></div>
+<p>2 + 3 + 3 + 7 + 5 + 7 + 5 = 32（从三斜到立方依次数）。不用背，考试会给符号表；要会的是<b>读懂</b>和<b>判出来</b>。</p>
+
+<h3 id="q3-exam">七、考试里点群怎么考</h3>
+<div class="solstep"><span class="sn">1</span><div>
+<h4>判一个东西的点群（分子、晶体外形）</h4>
+<p>方法就是上面 H₂O 那样<b>逐个检查</b>：可能有哪些轴、哪些镜面、有没有对称中心，一个一个试，留下还能重合的，再按晶系的方向写名字。2025 年期中卷第四题考了 5 个晶体外形，每个 1 分，就是这么做（网页笔记 4.7 节有 5 个外形的答案）。</p>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>由空间群符号写点群</h4>
+<p>空间群符号 = 点阵字母 + 三位。把带平移的换成不带平移的同类，就得到点群：</p>
+<div class="eq"><span class="r">去掉点阵字母 P、C、I、F、A、R</span><span class="r">螺旋轴 2₁ → 2，3₁、3₂ → 3，4₁、4₂、4₃ → 4，6₁ … 6₅ → 6</span><span class="r">滑移面 a、b、c、n、d、e → m</span></div>
+<p>例（都是考过或课上反复讲的）：P2₁/c → 2/m；Pnma → mmm；Cmcm → mmm；Ama2 → mm2；P6₃mc → 6mm；I4/mcm → 4/mmm；Fm<span class="ob">3</span>m → m<span class="ob">3</span>m。</p>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4>由点群判晶系</h4>
+<p>看最高的旋转（网页笔记 4.3 节老师的 6 条）：第 I 位有 4 类 → 四方；有 3 类 → 三方；有 6 类 → 六方；第 II 位是 3 类 → 立方；三位都是 2、m 一类 → 正交；只有一个方向有 2 或 m → 单斜；只有 1 或 <span class="ob">1</span> → 三斜。</p>
+</div></div>
+
+<div class="note warn"><span class="nt">易错</span>
+<ol>
+<li>平移和滑移不算进点群。点群里的每个操作都要有一个点不动。</li>
+<li>名字里的位置代表方向。m 写在某一位，说的是镜面的<b>法线</b>沿那个方向，不是镜面沿那个方向。</li>
+<li>名字不写全部元素：4mm 里的 2 次、mmm 里的对称中心都是「生出来」的，没有单独写。</li>
+<li><span class="ob">4</span> 不等于 4 加对称中心，它是一个动作；<span class="ob">4</span> 里没有 4 次轴。</li>
+<li>二维里对称中心就是 2 次旋转，所以二维点群里不出现 <span class="ob">1</span>。</li>
+</ol></div>
+</section>
+
+<!-- ======================= Q4 ======================= -->
+<section id="q4">
+<h2><span class="qn">Q4</span>滑移 g 到底是什么</h2>
+<p class="sub">网页笔记 2.1 节（非点式操作）、2.7 节（滑移 g 的由来）。判面群每年必考，滑移线是里面最难认的一种元素。先看图，再写坐标，最后讲它从哪来、考试怎么认。</p>
+
+<h3 id="q4-one">一、一句话版本</h3>
+<div class="note"><span class="nt">滑移 g = 先沿一条线翻过来，再沿这条线挪半个周期</span>
+<p>两步连着做，算<b>一个</b>动作。只翻对不上，只挪也对不上，两步都做完才和原来重合。这条线叫<b>滑移线</b>，图上画成<b>虚线</b>（镜线是实线）。</p></div>
+<p>和 Q3 讲的镜线 m 比：镜线是「翻过来就重合」，滑移线是「翻过来还差半格，再挪一下才重合」。</p>
+
+<h3 id="q4-see">二、看一遍：一串脚印</h3>
+<p>雪地上一串脚印，左脚、右脚交替往前走 <span class="tag t-supp">补充</span>。下图用正写的 F 当右脚、反写的 F 当左脚。中间的虚线是 x = 0，往上是 y 方向，一个周期（右脚到下一个右脚）是 1。点按钮一步一步看。</p>
+<figure><div class="fig" data-step="q4walk"></div>
+<figcaption>第一张是图案本身。后面几张里图案变成淡灰色，黑 F 是拿来做动作的那一个，橙 F 是它的像（反写），红 F 是做两次以后的像。</figcaption></figure>
+
+<p>从这串脚印能看出滑移的三个特点：</p>
+<div class="steps">
+  <div class="step"><span class="k">会改手性</span><div><p>翻了一下，所以正 F 变成反 F，和镜线一样。这也是在图上认它的办法：<b>一正一反</b>的两个东西，只能靠镜线或滑移线联系。</p></div></div>
+  <div class="step"><span class="k">没有不动点</span><div><p>镜线上的点翻的时候不动；滑移还要挪，连线上的点也被挪走了，<b>没有一个点不动</b>。所以它是<b>非点式操作</b>，不算进点群（Q3 第二节）。把面群变成点群时，g 要换回 m。</p></div></div>
+  <div class="step"><span class="k">只挪半个周期</span><div><p>连做两次滑移：翻两次等于没翻，挪了两次，合起来就是一次纯平移。晶体里的纯平移只能是整数个周期，所以每次挪的 t 满足 2t = 1，<b>t = ½</b>。挪 0 就是镜线；挪 1 等于镜线再平移一格，还是镜线。</p></div></div>
+</div>
+<div class="eq"><span class="r">g = m + t（沿线挪 t）</span><span class="r">连做两次 = 平移 2t = 一个周期　⇒　t = ½</span></div>
+
+<h3 id="q4-coord">三、写成坐标</h3>
+<p>镜线只把一个坐标变号；滑移在这个基础上，<b>另一个坐标再加 ½</b>。拿上面的脚印验证：线是 x = 0，所以 x 变号；沿 y 挪 ½，所以 y 加 ½。</p>
+<div class="tw"><table>
+<thead><tr><th>元素</th><th>(x, y) 变到</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="co">m@x=0</td><td class="co">(<span class="ob">x</span>, y)</td><td>镜线，只翻</td></tr>
+<tr><td class="co">g@x=0（沿 <span class="v">b</span> 滑 ½）</td><td class="co">(<span class="ob">x</span>, ½+y)</td><td>翻完 y 再加 ½，就是上面的脚印</td></tr>
+<tr><td class="co">g@x=¼（沿 <span class="v">b</span> 滑 ½）</td><td class="co">(½−x, ½+y)</td><td>线不在 0，在 x = ¼ 处翻：x → 2·¼ − x</td></tr>
+<tr><td class="co">g@y=0（沿 <span class="v">a</span> 滑 ½）</td><td class="co">(½+x, <span class="ob">y</span>)</td><td>横着的线：y 变号，x 加 ½</td></tr>
+<tr><td class="co">g@y=¼（沿 <span class="v">a</span> 滑 ½）</td><td class="co">(½+x, ½−y)</td><td>横线在 y = ¼</td></tr>
+<tr><td class="co">g@y=x（滑 (½, ½)）</td><td class="co">(½+y, ½+x)</td><td>对角线：x、y 互换再各加 ½，p4gm 里有</td></tr>
+</tbody></table></div>
+<p>线不在原点时为什么是 2p − x：点到线 x = p 的距离是 x − p，翻过去到线的另一边同样远，就是 p − (x − p) = 2p − x。所以一般公式是：</p>
+<div class="eq"><span class="r">线 x = p，沿 <span class="v">b</span> 滑 ½：(x, y) → (2p − x, ½ + y)</span><span class="r">线 y = q，沿 <span class="v">a</span> 滑 ½：(x, y) → (½ + x, 2q − y)</span></div>
+
+<div class="solstep"><span class="sn">1</span><div>
+<h4 id="q4-ex1">例 1　正着算：求等效位置</h4>
+<p>某图案有滑移线 g@x=0（沿 <span class="v">b</span> 滑 ½），原子在 (0.2, 0.1)，求它的等效位置。</p>
+<p>(0.2, 0.1) —g@x=0→ (−0.2, ½ + 0.1) = (−0.2, 0.6)。x 是负的，在胞外，加一个格矢 (1, 0) 搬回胞内：<b>(0.8, 0.6)</b>。</p>
+<p>这就是面群 pg 的两个一般位置 (x, y)、(<span class="ob">x</span>, ½+y) 代进数（pg 的名字见第五节）。</p>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4 id="q4-ex2">例 2　反着认：给坐标，说是什么元素</h4>
+<p>操作 (x, y) → (½−x, ½+y) 对应什么对称元素？在哪里？</p>
+<ol>
+<li><b>看哪个坐标变了号</b>：x 变号，y 没变号。说明是关于一条竖线（x = 常数，法线沿 <span class="v">a</span>）翻。</li>
+<li><b>变号的那个写成 2p − x</b>：½ − x = 2p − x，所以 2p = ½，<b>p = ¼</b>，线在 x = ¼。</li>
+<li><b>没变号的那个加了多少</b>：y 加了 ½，说明沿 <span class="v">b</span> 挪了 ½。加 0 就是镜线，加 ½ 就是滑移线。</li>
+</ol>
+<p>答：<b>g@x=¼，沿 <span class="v">b</span> 滑 ½</b>。对比：(½−x, y) 只有第 2 步没有第 3 步，是镜线 m@x=¼。</p>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4 id="q4-ex3">例 3　对角线的情况（p4gm 里会遇到）</h4>
+<p>(a) (x, y) → (½+y, ½+x)；(b) (x, y) → (½−y, ½−x)。各是什么？</p>
+<p><b>(a)</b> x、y 互换，是关于 y = x 翻。加上的 (½, ½) <b>沿着</b> y = x 这条线的方向，所以是挪：<b>对角滑移线 g@y=x，滑 (½, ½)</b>。验证没有不动点：要 x = ½ + y 且 y = ½ + x，两式相加得 0 = 1，不可能。</p>
+<p><b>(b)</b> 互换再都取负，是关于 y = <span class="ob">x</span> 那条对角线翻。加上的 (½, ½) <b>垂直于</b>这条线，垂直的平移不会变成「挪」，只会把线推开一半的距离：结果是<b>镜线 m@x+y=½</b>。验证：线上的点 (0.2, 0.3) → (½ − 0.3, ½ − 0.2) = (0.2, 0.3)，不动，确实是镜线。</p>
+<div class="note supp"><span class="nt">一个通用的看法 <span class="tag t-supp">补充</span></span>
+<p>翻完以后加上的那个平移，拆成两份：<b>垂直于线的那份</b>只决定线在哪（线挪到这份的一半处）；<b>沿着线的那份</b>就是滑移量，是 0 就是镜线，是半个周期就是滑移线。例 2 里 (½, ½) 拆成垂直的 ½（线在 ¼）和沿线的 ½（滑 ½），和上面的三步是一回事。</p></div>
+</div></div>
+
+<h3 id="q4-cm">四、滑移从哪来：镜线 + 心平移</h3>
+<h4 id="q4-ctr">先弄清：心平移是什么</h4>
+<div class="steps">
+  <div class="step"><span class="k">直观</span><div><p>普通的矩形点阵（op）只在胞的 4 个角上有阵点。<b>有心</b>的矩形点阵（oc）在胞的正中心 (½, ½) 也有一个阵点，「心」就是胞的中心。点阵的意思是每个阵点周围看出去都一模一样，所以把整个晶体从角上的阵点挪到中心的阵点，挪完和原来完全重合。这个「整体挪 (½, ½)」的动作就叫<b>心平移</b>。</p></div></div>
+  <div class="step"><span class="k">定义</span><div><p>心平移是点阵自己的一种平移，和挪一整格 (1, 0)、(0, 1) 是同一类动作，只是挪的是半条对角线。写成 <b>+(½, ½)</b>。它说的是：胞里有一个原子在 (x, y)，就一定还有一个一模一样的原子在 (½+x, ½+y)。</p></div></div>
+  <div class="step"><span class="k">公式</span><div><p class="co">(x, y) —+(½, ½)→ (½+x, ½+y)，超过 1 的减 1 搬回胞内</p></div></div>
+</div>
+<figure><div class="fig" data-step="q4ctr"></div>
+<figcaption>a 向右、b 向上。蓝圈是阵点，实线框是两个惯用胞。第 ③ 步里红 F 是整个晶体挪 (½, ½) 以后的样子。</figcaption></figure>
+<p><b>例</b>：oc 里有原子在 (0.1, 0.2)，心平移给出 (0.6, 0.7)。有原子在 (0.7, 0.9)，加 (½, ½) 得 (1.2, 1.4)，两个都减 1，搬回胞内是 (0.2, 0.4)。所以有心的胞里，原子总是成对出现，个数是同样图案的初基胞的 2 倍。</p>
+<div class="note"><span class="nt">为什么不干脆选一个小胞，把心去掉</span>
+<p>可以选：oc 的最小胞是一个菱形（Q1 讲过的初基胞）。但菱形胞的边不沿着镜线，看不出这个点阵左右、上下对称；取带心的矩形胞，镜线正好沿着胞边。这就是老师说的「C 心胞不是最小的胞，但能看出对称」。代价是多记一个心平移，每写一个坐标都要再加一遍 (½, ½)。</p></div>
+<p>三维也一样（Q1 例 1.1 的单斜 C 心胞就是这种），点阵字母说的就是有哪几个心平移，这张表考试随卷发：</p>
+<div class="tw"><table>
+<thead><tr><th>点阵字母</th><th>心在哪</th><th>心平移</th></tr></thead>
+<tbody>
+<tr><td class="co">P</td><td>没有心（初基）</td><td>无</td></tr>
+<tr><td class="co">C</td><td>ab 面的中心</td><td class="co">+(½, ½, 0)</td></tr>
+<tr><td class="co">A</td><td>bc 面的中心</td><td class="co">+(0, ½, ½)</td></tr>
+<tr><td class="co">B</td><td>ac 面的中心</td><td class="co">+(½, 0, ½)</td></tr>
+<tr><td class="co">I</td><td>体心</td><td class="co">+(½, ½, ½)</td></tr>
+<tr><td class="co">F</td><td>所有面的中心</td><td class="co">+(½, ½, 0)、+(½, 0, ½)、+(0, ½, ½)</td></tr>
+</tbody></table></div>
+<p>二维只有一种有心点阵，就是 oc，面群名字里写小写的 c（cm、c2mm）。</p>
+
+<h4 id="q4-cm2">镜线 + 心平移 → 滑移线</h4>
+<p>这是课件的推导（网页笔记 2.7 节）。有心的矩形点阵（oc）里放镜线，镜线和心平移 +(½, ½) 一组合，两条镜线正中间会自动多出一条滑移线。点按钮看。</p>
+<figure><div class="fig" data-step="q4cm"></div>
+<figcaption>实线是镜线 m@x=0、½，虚线是推出来的滑移线 g@x=¼、¾。蓝圈是阵点，胞中心那个是心。</figcaption></figure>
+<div class="eq"><span class="r">A (x, y) —m@x=0→ A′ (<span class="ob">x</span>, y) —+(½, ½)→ B (½−x, ½+y)</span><span class="r">对照第三节的表：(½−x, ½+y) 就是 g@x=¼（沿 <span class="v">b</span> 滑 ½）</span></div>
+<p>这件事有两个用处：</p>
+<ul>
+<li><b>有心的胞里一定有衍生的滑移线</b>。c2mm 和 p2mm 的区别就在这里：c2mm 在 x = ¼、¾ 和 y = ¼、¾ 有滑移线，p2mm 没有（网页笔记 3.4 节）。</li>
+<li><b>名字里不写它</b>。同一个方向上既有 m 又有 g 时，符号只写 m，所以叫 cm，不叫 cg。</li>
+</ul>
+<p>反过来对比：镜线加上<b>垂直于</b>它的平移 (1, 0)，(<span class="ob">x</span>, y) → (1−x, y)，只是 x = ½ 处的另一条镜线，不会出滑移。要出滑移，平移里必须有<b>沿着</b>镜线的分量，心平移 (½, ½) 正好有沿 <span class="v">b</span> 的 ½。</p>
+
+<h3 id="q4-find">五、在图里认滑移线（判面群用）</h3>
+<div class="note ahead"><span class="nt">面群（网页笔记第 3 章）</span>
+<p>面群是一个二维晶体<b>全部</b>的对称：点阵平移 + 转 + 翻 + 滑移，一共 17 个。名字 = 点阵字母（p 初基、c 有心）+ 三位，三位的意思和 Q3 讲的点群名字一样（I 位旋转，II、III 位是法线沿某方向的线），只是 m 的位置可以写成 g，表示那个方向上是滑移线。比如 <b>p2mg</b>：初基、2 次旋转、法线沿 <span class="v">a</span> 的是镜线、法线沿 <span class="v">b</span> 的是滑移线。</p></div>
+<figure><div class="fig" data-fig="q4cmp"></div>
+<figcaption>判断一条线是镜线还是滑移线，就看线两边那对一正一反的 F：正对着是镜线，错开半个周期是滑移线。</figcaption></figure>
+<p>国际表和考题里的等效位置图用的是小圈：○ 是原子，<b>带逗号的 ○</b> 是它的镜像（相当于反写的 F）。所以读图时：</p>
+<ul>
+<li>两个都不带逗号 → 只能是旋转或平移联系的，和镜线、滑移线无关。</li>
+<li>一个带逗号、一个不带，贴着一条线对称、不用挪 → <b>镜线</b>。</li>
+<li>一个带逗号、一个不带，对称以后还要沿线挪半个周期 → <b>滑移线</b>。</li>
+</ul>
+<p>带 g 的面群和它们的点群（g 换回 m 就是点群）：</p>
+<div class="tw"><table>
+<thead><tr><th>面群</th><th>滑移线在哪</th><th>点群</th><th>容易和谁搞混</th></tr></thead>
+<tbody>
+<tr><td class="co">pg</td><td>只有滑移线 g@x=0、½，没有镜线</td><td class="co">m</td><td>pm（镜线）</td></tr>
+<tr><td class="co">cm</td><td>镜线之间夹着衍生的滑移线（名字里不写）</td><td class="co">m</td><td>pm（pm 镜线之间没有滑移线）</td></tr>
+<tr><td class="co">p2mg</td><td>一组镜线，和它垂直的是滑移线；2 次点在滑移线上</td><td class="co">2mm</td><td>p2gg、p2mm</td></tr>
+<tr><td class="co">p2gg</td><td>两个方向都是滑移线，没有镜线</td><td class="co">2mm</td><td>p2mg</td></tr>
+<tr><td class="co">c2mm</td><td>两组镜线，中间各夹一组衍生的滑移线</td><td class="co">2mm</td><td>p2mm</td></tr>
+<tr><td class="co">p4gm</td><td>平行胞边的是滑移线；对角方向是镜线，但不过 4 次点</td><td class="co">4mm</td><td>p4mm</td></tr>
+</tbody></table></div>
+
+<h3 id="q4-3d">六、到了三维：滑移面</h3>
+<div class="note ahead"><span class="nt">滑移面（网页笔记第 5 章）</span>
+<p>考试范围里有。和二维是同一个想法：线变成<b>面</b>，「先对这个面照镜子，再沿面内某个方向挪」。</p></div>
+<ul>
+<li><b>a、b、c</b>（轴滑移）：沿 <span class="v">a</span>、<span class="v">b</span> 或 <span class="v">c</span> 挪 ½。</li>
+<li><b>n</b>（对角滑移）：沿面内两个轴<b>各</b>挪 ½。</li>
+<li><b>d</b>（金刚石滑移）：两个方向各挪 ¼；<b>e</b>（双滑移）：同一个面上两个方向的轴滑移都有。</li>
+</ul>
+<p>符号里<b>字母</b>说往哪滑，字母<b>写在第几位</b>说面的法线。例：P2₁/c 里的 c@y=¼，法线沿 <span class="v">b</span>，沿 <span class="v">c</span> 滑 ½，坐标是 (x, ½−y, ½+z)：y 在 ¼ 处翻（½ − y），z 加 ½。和例 2 的读法完全一样，只是多了一个坐标。</p>
+
+<h3 id="q4-exam">七、考试里滑移怎么考</h3>
+<div class="solstep"><span class="sn">1</span><div>
+<h4>判面群</h4>
+<p>给一张等效位置图或一个图案，找出镜线和滑移线，再写面群。最难的几对都和滑移有关：pm / cm、p2mm / c2mm、p2mg / p2gg、p4mm / p4gm。2025 年期中卷第二题给了 6 张图，共 24 分（网页笔记 6.1 节）。</p>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4>由坐标写对称元素</h4>
+<p>给一个操作的坐标（比如 (½−x, ½+y)，或三维的 (x, ½−y, ½+z)），写出它是什么元素、在哪、往哪滑。方法就是例 2 的三步。2025 年第四题考了 Cmcm 的坐标对应元素。</p>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4>推等效位置、写点群</h4>
+<p>推等效位置时，滑移和镜线一样好算，只改一个坐标、另一个加 ½。由面群或空间群写点群时，g（三维的 a、b、c、n、d、e）都换成 m。</p>
+</div></div>
+
+<div class="note warn"><span class="nt">易错</span>
+<ol>
+<li>滑移线上的点也会被挪走，所以滑移<b>不产生特殊位置</b>。算一个点的「位置对称」时，经过它的滑移线不算。</li>
+<li>挪的量是<b>半个周期</b>，不是随便多少。对角滑移是半条对角线 (½, ½)。</li>
+<li>说方向用<b>法线</b>：p2mg 里 g 写在 III 位，是法线沿 <span class="v">b</span> 的滑移线，线本身是横着的（沿 <span class="v">a</span>）。</li>
+<li>平移<b>垂直于</b>线时不出滑移，只是镜线换了位置：(½−x, y) 是 m@x=¼，不是滑移。</li>
+<li>同一方向 m 和 g 都有时，名字只写 m（cm、c2mm）。</li>
+<li>国际表把平行于轴的滑移按滑移方向记：写 <b>b ¼, y</b> 的就是 g@x=¼，沿 <span class="v">b</span> 滑。</li>
+</ol></div>
+</section>
+
+<!-- ======================= Q5 ======================= -->
+<section id="q5">
+<h2><span class="qn">Q5</span>2.8 节练习 2、3、4：做题思路</h2>
+<p class="sub">考前网页笔记 2.8 节（本章练习）。先说考不考，再一道一道讲：拿到题先想什么、再写什么。最后有几道同类题练手。</p>
+
+<h3 id="q5-exam">一、考试会这么考吗</h3>
+<p>对照老师说的专硕卷 9 类题和 2025 年期中卷（网页笔记第 1 章开头的两张表）：</p>
+<div class="tw"><table>
+<thead><tr><th>练习</th><th>考试里对应什么</th><th>要不要练</th></tr></thead>
+<tbody>
+<tr><td>3　写 op 点阵的全部对称元素</td><td>基本就是原题。专硕卷第 3 类题「写出 oc、tp 两种点阵的全部对称元素」；2025 年第二题「画 mp、tp 点阵的对称元素」；第 6 类问答「判面群时 p2mm 和 c2mm 靠什么区分」，答案就是练习 3 的后半问。</td><td><b>必须会</b></td></tr>
+<tr><td>2　两个元素组合出新元素</td><td>不会单独出一道「证明」题，但它是练习 3 的工具：写「全部」对称元素时，大部分元素都是这样「生」出来的。2025 年第四题还要求「不准用衍生元素」，你得知道哪些是衍生的。</td><td><b>当工具学</b></td></tr>
+<tr><td>4　画点群 5 和 5m</td><td>是作业习题 3.3。去年卷子和专硕卷都没有画 5m 的题（晶体里没有 5 次轴）。但「照着对称元素一个一个放 F」的画法，在「c2mm 里补全 F」「放一个原子，画出其余原子」这类题里要用。</td><td>会画法就行</td></tr>
+</tbody></table></div>
+<p>所以下面先讲练习 2（工具），再讲练习 3（用工具做考题），最后讲练习 4。</p>
+
+<h3 id="q5-rules">二、练习 2：元素会「生」元素</h3>
+<div class="prob"><div class="ph"><span class="lab">原题</span><span>组合出新元素</span></div><div class="pb">
+<p>(a) 两条镜线夹 30°，交点处是几次轴？对应哪个点群？(b) 原点有 2 次轴，x = 0 有镜线，证明 y = 0 处必有镜线。</p></div></div>
+<p><b>先读懂题</b>：两个对称操作连着做，结果还是一个对称操作（Q3 讲的「群」的封闭性）。这个结果常常是一个原来没写出来的新元素。题目问的就是：新生出来的是什么？在哪里？</p>
+
+<div class="solstep"><span class="sn">1</span><div>
+<h4 id="q5-coord">通用办法：坐标法，三步</h4>
+<p>老师说二维的坐标变换用加减法就行，不用矩阵。所有这类题都能这样做：</p>
+<ol>
+<li><b>写</b>出两个操作各自的坐标式（Q2、Q3、Q4 的表）。</li>
+<li><b>代</b>：先做第一个，把得到的坐标整个代进第二个。</li>
+<li><b>认</b>：看结果是哪种操作，用下面的速查表。</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>结果长这样</th><th>是什么</th><th>怎么认</th></tr></thead>
+<tbody>
+<tr><td class="co">(<span class="ob">x</span>, y)、(2p−x, y)</td><td>镜线 m@x=0、m@x=p</td><td>只有 x 变号</td></tr>
+<tr><td class="co">(x, <span class="ob">y</span>)、(x, 2q−y)</td><td>镜线 m@y=0、m@y=q</td><td>只有 y 变号</td></tr>
+<tr><td class="co">(<span class="ob">x</span>, <span class="ob">y</span>)、(2p−x, 2q−y)</td><td>2 次点 2@(0, 0)、2@(p, q)</td><td>两个都变号，不互换</td></tr>
+<tr><td class="co">(y, x)、(<span class="ob">y</span>, <span class="ob">x</span>)</td><td>对角镜线 m@y=x、m@y=<span class="ob">x</span></td><td>互换，两个同号</td></tr>
+<tr><td class="co">(<span class="ob">y</span>, x)、(y, <span class="ob">x</span>)</td><td>4⁺、4⁻（4 次点在原点）</td><td>互换，一个变号</td></tr>
+<tr><td class="co">(<span class="ob">x</span>, ½+y)、(2p−x, ½+y)</td><td>滑移线 g@x=0、g@x=p</td><td>一个变号，另一个加 ½（Q4）</td></tr>
+<tr><td class="co">(1+x, y)</td><td>平移</td><td>都不变号，只加数</td></tr>
+</tbody></table></div>
+<p>2@(p, q) 为什么是 (2p−x, 2q−y)：转 180° 后，点和它的像以 (p, q) 为中点，所以像 = 2 × 中点 − 原来的点。</p>
+</div></div>
+
+<div class="solstep"><span class="sn">2</span><div>
+<h4 id="q5-2a">(a) 两条镜线夹 30°</h4>
+<p>这问用画图想更快。P 关于第一条镜线 m₁ 翻到 P′，再关于第二条 m₂ 翻到 P″：</p>
+<figure><div class="fig" data-fig="q5ang"></div>
+<figcaption>P 是正 F。翻一次变成反 F（P′），再翻一次又变回正 F（P″）。正 F 到正 F 不是翻，是转：P → P″ 绕交点转了 60°。</figcaption></figure>
+<p>为什么是 2 倍：把角度从 m₁ 量起。P 在 φ 处，关于 m₁（0°）翻到 −φ；再关于 m₂（30°）翻，离 m₂ 多远就翻到另一边多远：30° + (30° − (−φ)) = 60° + φ。从 φ 到 60° + φ，转了 <b>60° = 2 × 30°</b>，和 P 在哪无关。</p>
+<div class="eq"><span class="r">两条镜线夹 θ　⇒　交点处有转 2θ 的旋转，n = 360° ÷ 2θ = 180° ÷ θ</span><span class="r">90° → 2 次（2mm）　60° → 3 次（3m）　45° → 4 次（4mm）　30° → 6 次（6mm）</span></div>
+<p><b>答</b>：交点处转 60°，是 <b>6 次轴</b>。有 6 次轴又有镜线，6 次轴把这条镜线转出 6 条，所以点群是 <b>6mm</b>（Q3 的 10 个点群图里最后一个）。</p>
+</div></div>
+
+<div class="solstep"><span class="sn">3</span><div>
+<h4 id="q5-2b">(b) 2 次轴 + 镜线 → 证明另一条镜线</h4>
+<p>「证明」就是用坐标法把三步写出来：</p>
+<div class="eq"><span class="r">(x, y) —m@x=0→ (<span class="ob">x</span>, y) —2@(0, 0)→ (x, <span class="ob">y</span>)</span></div>
+<p>第二步：2 次是两个坐标都变号，<span class="ob">x</span> 变号成 x，y 变号成 <span class="ob">y</span>。结果 (x, <span class="ob">y</span>) 只有 y 变号、没加数，查表就是 <b>m@y=0</b>。</p>
+<div class="tmpl"><div class="tt">考场写法</div>
+<p>证：x = 0 的镜像为 (x, y) → (<span class="ob">x</span>, y)，原点 2 次轴为 (x, y) → (<span class="ob">x</span>, <span class="ob">y</span>)。先做镜像再做 2 次：(x, y) → (<span class="ob">x</span>, y) → (x, <span class="ob">y</span>)。两个操作的组合仍是对称操作，而 (x, y) → (x, <span class="ob">y</span>) 是关于 y = 0 的镜像，所以 y = 0 处必有镜线。2 次轴和两条互相垂直的镜线合起来就是 2mm。</p></div>
+</div></div>
+
+<h4 id="q5-law">从练习 2 总结出 5 条规律（练习 3 要用）</h4>
+<p>都可以用坐标法自己验证一遍。前 3 条和后 2 条的区别：前面是点式操作碰点式操作，后面是对称元素碰<b>平移</b>。晶体里到处是平移，所以后面几条在写「全部」对称元素时最常用。</p>
+<div class="tw"><table>
+<thead><tr><th>规律</th><th>坐标验证</th></tr></thead>
+<tbody>
+<tr><td>1　两条镜线夹 θ → 交点处转 2θ</td><td>练习 2(a)</td></tr>
+<tr><td>2　2 次 + 过它的镜线 → 垂直的另一条镜线</td><td>练习 2(b)</td></tr>
+<tr><td>3　镜线 + 垂直于它的平移 1 → <b>半格处</b>又一条镜线</td><td class="co">(<span class="ob">x</span>, y) +(1, 0) = (1−x, y) = m@x=½</td></tr>
+<tr><td>4　2 次点 + 平移 → <b>中点</b>又一个 2 次点</td><td class="co">(<span class="ob">x</span>, <span class="ob">y</span>) +(1, 0) = (1−x, <span class="ob">y</span>) = 2@(½, 0)</td></tr>
+<tr><td>5　镜线 + 斜的平移（有沿线的 ½）→ 中间出滑移线</td><td class="co">(<span class="ob">x</span>, y) +(½, ½) = (½−x, ½+y) = g@x=¼（Q4 第四节）</td></tr>
+</tbody></table></div>
+
+<h3 id="q5-lat">三、练习 3：写出 op 点阵的全部对称元素</h3>
+<div class="prob"><div class="ph"><span class="lab">原题</span><span>op 点阵的对称元素</span></div><div class="pb">
+<p>写出矩形 op 点阵（a ≠ b，γ = 90°）的全部对称元素和位置。它和 oc 比少了什么？</p></div></div>
+<p><b>先读懂题</b>，三个词：</p>
+<ul>
+<li><b>op 点阵</b>：矩形格子，p 是初基，只有胞角上有阵点。oc 是有心矩形，胞中心 (½, ½) 也有阵点。</li>
+<li><b>点阵的对称元素</b>：把这些阵点当成一个无限大的图案，问它有哪些旋转点、镜线、滑移线。</li>
+<li><b>全部、位置</b>：一个胞里每一个都要写出来，还要写在哪（方程或坐标）。</li>
+</ul>
+<div class="tmpl"><div class="tt">考场步骤（op、oc、tp、mp 都这么做）</div>
+<p>① 画一个胞，标出阵点。</p>
+<p>② 先只看<b>一个阵点</b>上的对称（点阵的点群）：mp 是 2，op、oc 是 2mm，tp 是 4mm，hp 是 6mm。</p>
+<p>③ 用平移把这些元素在一个胞里复制：镜线每隔<b>半格</b>一条（规律 3），2 次点在阵点之间的<b>中点</b>（规律 4）。</p>
+<p>④ 有心的，再用心平移 (½, ½) 生新元素：滑移线（规律 5）、不在镜线上的 2 次点（规律 4）。</p>
+<p>⑤ 按三要素写：<b>是什么</b>（m、g、几次点）、<b>方向</b>（镜线、滑移线写法线）、<b>位置</b>。</p></div>
+<figure><div class="fig" data-step="q5lat"></div>
+<figcaption>a 向右、b 向上，原点在左下角。实线是镜线，虚线是滑移线，椭圆是 2 次点，蓝圈是阵点。每一步新多出来的元素用红色画。</figcaption></figure>
+
+<div class="tmpl"><div class="tt">标准答案</div>
+<p><b>op</b>（a ≠ b，γ = 90°），点阵的点群 2mm，整体对称是面群 p2mm：</p>
+<ul>
+<li>镜线：x = 0、½（法线沿 <span class="v">a</span>）；y = 0、½（法线沿 <span class="v">b</span>）。</li>
+<li>2 次旋转点：(0, 0)、(½, 0)、(0, ½)、(½, ½)，全部在两条镜线的交点上。</li>
+<li>没有滑移线。</li>
+</ul>
+<p><b>和 oc 比少了</b>：oc 多一个心平移 (½, ½)，所以多出滑移线 g@x=¼、¾（沿 <span class="v">b</span> 滑 ½）和 g@y=¼、¾（沿 <span class="v">a</span> 滑 ½），以及<b>不在镜线上</b>的 2 次点 (¼, ¼)、(¾, ¼)、(¼, ¾)、(¾, ¾)。判面群时就靠这一点区分 p2mm 和 c2mm。</p></div>
+<div class="note ahead"><span class="nt">面群名字 p2mm、c2mm（网页笔记第 3 章）</span>
+<p>面群是一个二维图案全部的对称，名字 = 点阵字母（p 初基、c 有心）+ 点群那三位（Q4 第五节讲过）。点阵本身当图案看，它的面群就是「点阵字母 + 点阵的点群」：mp → p2，op → p2mm，oc → c2mm，tp → p4mm，hp → p6mm。答题时顺手写上面群名字，答案更完整。</p></div>
+<div class="note warn"><span class="nt">这题最容易丢分的地方</span>
+<ol>
+<li>只写了过阵点的元素，<b>漏了半格处的</b>：x = ½ 的镜线、(½, 0) 等 2 次点。</li>
+<li>x = 1 和 x = 0 是同一条（差一个平移），只写一个胞里的就行，不用重复写。</li>
+<li>oc 的 2 次点 (¼, ¼) 不在镜线上，是心平移和 2 次组合出来的，很多人漏。</li>
+<li>镜线写方向时写<b>法线</b>：x = ½ 这条竖线，法线沿 <span class="v">a</span>。</li>
+</ol></div>
+
+<h3 id="q5-draw">四、练习 4：画点群 5 和 5m</h3>
+<div class="prob"><div class="ph"><span class="lab">原题</span><span>作业习题 3.3</span></div><div class="pb">
+<p>仿照 10 个面点群的画法，用 F 形基元画出点群 5 和 5m。</p></div></div>
+<p><b>先读懂题</b>：「10 个面点群的画法」就是 Q3 第四节那种小圆图：圆心是旋转点，每个 F 是一个等效位置，粗线是镜线。<b>5</b> 是只有 5 次旋转；<b>5m</b> 是 5 次旋转再加镜线。5 次不是晶体里能有的，所以不在那 10 个里，作业是让你用同样的画法自己画出来。</p>
+<figure><div class="fig" data-step="q5draw"></div>
+<figcaption>黑 F 是第一个放的，红 F 是转出来的（正写），橙 F 是翻出来的（反写）。</figcaption></figure>
+<div class="tmpl"><div class="tt">画 n 和 nm 点群图的步骤（n 换成几都一样）</div>
+<p>① 画圆，在圆里放<b>一个</b> F，不要放在以后画镜线的地方。</p>
+<p>② <b>n</b>：每隔 360° ÷ n 转出一个，共 n 个 F，全是正的。5 就是每隔 72°。</p>
+<p>③ <b>nm</b>：再画 n 条穿过圆心的镜线，相邻两条夹 180° ÷ n（规律 1：夹 180° ÷ n 的两条镜线正好生出 360° ÷ n 的旋转）。5m 就是每隔 36°。</p>
+<p>④ 每个 F 关于旁边的镜线翻出一个反 F。共 2n 个，一半正一半反。</p>
+<p>⑤ 自检：F 的个数 = 点群的阶（n 或 2n）；有镜线的图正反各一半；只有旋转的图全是正的。</p></div>
+<p>容易糊涂的一点：5 条镜线都是穿过圆心的<b>整条直线</b>，在圆里看像 10 根半径，相邻夹 36°，不是 72°。</p>
+
+<h3 id="q5-more">五、同类题练手</h3>
+<p>先自己做，再点开答案。</p>
+<ol class="ex">
+<li><p>两条镜线夹 45°，交点处是几次轴？点群是什么？夹 60° 呢？</p>
+<details class="ans"><summary>看答案</summary><div><p>45°：转 90°，4 次，4mm。60°：转 120°，3 次，3m。</p></div></details></li>
+<li><p>原点有 4 次轴，x = 0 有镜线。证明对角线 y = x 上也有镜线。</p>
+<details class="ans"><summary>看答案</summary><div><p>(x, y) —m@x=0→ (<span class="ob">x</span>, y) —4⁻→ (y, x)。4⁻ 的规则是 (x, y) → (y, <span class="ob">x</span>)：新的第一个 = 原来的第二个，新的第二个 = 原来的第一个变号。代进 (<span class="ob">x</span>, y)：新的第一个是 y；原来的第一个是 <span class="ob">x</span>，再变号就是 x。结果 (y, x) 是 x、y 互换、都不变号，查表是 m@y=x。所以 4 次轴 + 一条镜线 → 对角镜线，这就是 4mm 里第三位的 m。</p></div></details></li>
+<li><p>m@x=0 和 m@x=½ 连着做，是什么操作？</p>
+<details class="ans"><summary>看答案</summary><div><p>(x, y) —m@x=0→ (<span class="ob">x</span>, y) —m@x=½→ (1 − (<span class="ob">x</span>), y) = (1+x, y)。m@x=½ 是 x → 1 − x。结果是平移 (1, 0)。两条平行镜线相距 d，连做就是平移 2d。这是规律 3 倒过来说。</p></div></details></li>
+<li><p>写出斜方 mp 点阵（a ≠ b，γ ≠ 90°）的全部对称元素。</p>
+<details class="ans"><summary>看答案</summary><div><p>一个阵点上只有 2 次（平行四边形转 180° 不变，翻过来对不上）。按规律 4 复制：2 次点 (0, 0)、(½, 0)、(0, ½)、(½, ½)。没有镜线，没有滑移线。面群 p2。</p></div></details></li>
+<li><p>写出正方 tp 点阵的全部对称元素（专硕卷第 3 题）。</p>
+<details class="ans"><summary>看答案</summary><div>
+<p>一个阵点上是 4mm。复制以后：</p>
+<ul>
+<li>4 次点：(0, 0)、(½, ½)。2 次点：(½, 0)、(0, ½)。</li>
+<li>镜线（法线沿 <span class="v">a</span>、<span class="v">b</span>）：x = 0、½；y = 0、½。</li>
+<li>对角镜线（法线沿 <span class="v">a</span> ± <span class="v">b</span>）：y = x、x + y = 1，都过阵点。</li>
+<li>对角滑移线：y = x ± ½、x + y = ½、3/2，过边的中点，沿线滑半条对角线 (½, ½)。</li>
+</ul>
+<p>(½, ½) 为什么是 4 次：4⁺@(0, 0) 是 (<span class="ob">y</span>, x)，加平移 (1, 0) 得 (1−y, x)，找不动点：x = 1 − y、y = x，解出 (½, ½)。对角滑移线是对角镜线 y = x 加平移 (1, 0) 生出来的：(1, 0) 拆成沿 y = x 的 (½, ½) 和垂直的 (½, <span class="ob">½</span>)，垂直的那份把线推到 y = x − ½，沿线的那份就是滑移量（Q4 例 3 的看法）。面群 p4mm。</p></div></details></li>
+<li><p>画点群 3m 的图。</p>
+<details class="ans"><summary>看答案</summary><div><p>3 个正 F 每隔 120°；3 条镜线每隔 60°；每个 F 翻出一个反 F，共 6 个。和 Q3 第四节的 3m 小图对一下。</p></div></details></li>
+</ol>
+</section>
+
+<!-- ======================= Q6 ======================= -->
+<section id="q6">
+<h2><span class="qn">Q6</span>面群符号（p1m1、p4gm…）和 HM 表怎么读</h2>
+<p class="sub">网页笔记 2.5 节（二维 HM 表）、3.1 节（面群符号、全称和简称）。只要记住「一个字母 + 三个格子」，17 个名字都能自己翻译出来。</p>
+
+<h3 id="q6-big">一、先看懂这串字母：一个字母 + 三个格子</h3>
+<p>面群（Q4 第五节讲过，就是一个二维晶体全部的对称）的名字，比如 p1m1、p4gm，读的时候拆成 4 个格子，每个格子回答一个问题：</p>
+<div class="slots">
+  <div class="slot s0"><div class="sy">p / c</div><div class="sl">点阵字母</div><div class="sm">胞有没有心？</div></div>
+  <div class="slot s1"><div class="sy">1 2 3 4 6</div><div class="sl">第 I 位</div><div class="sm">最高是几次旋转？</div></div>
+  <div class="slot s2"><div class="sy">m g 1</div><div class="sl">第 II 位</div><div class="sm">第一组方向上有什么线？</div></div>
+  <div class="slot s3"><div class="sy">m g 1</div><div class="sl">第 III 位</div><div class="sm">第二组方向上有什么线？</div></div>
+</div>
+<p>比如 <b>p1m1</b> 拆开就是 p | 1 | m | 1：初基点阵、没有旋转、第一组方向有镜线、第二组方向什么都没有。</p>
+<p>这种写法叫 <b>HM 符号</b>，HM 是两位晶体学家 Hermann 和 Mauguin 名字的首字母，国际表和考卷都用它。Q3 里提到的 C<sub>2v</sub> 那种是化学里常用的另一套写法（Schoenflies），面群不用它。</p>
+<p>剩下要弄清的只有两件事：每个格子里能写什么（第二节），第 II、III 位说的「方向」到底是哪个方向（第三节，这就是 HM 表）。</p>
+
+<h3 id="q6-slots">二、每个格子能写什么</h3>
+<div class="tw"><table>
+<thead><tr><th>格子</th><th>能写</th><th>意思</th></tr></thead>
+<tbody>
+<tr><td>点阵字母</td><td class="co">p</td><td>初基（primitive）：只有胞角上有阵点</td></tr>
+<tr><td></td><td class="co">c</td><td>有心（centered）：胞中心 (½, ½) 也有阵点，有心平移 +(½, ½)（Q4 第四节）。二维只有矩形能有心</td></tr>
+<tr><td>第 I 位</td><td class="co">1、2、3、4、6</td><td>旋转点最高几次。写 1 表示没有旋转</td></tr>
+<tr><td>第 II、III 位</td><td class="co">m</td><td>这个方向上有<b>镜线</b></td></tr>
+<tr><td></td><td class="co">g</td><td>这个方向上有<b>滑移线</b>，没有镜线（Q4）</td></tr>
+<tr><td></td><td class="co">1</td><td>这个方向上<b>什么都没有</b>，写 1 只是占住这个格子</td></tr>
+</tbody></table></div>
+
+<h4 id="q6-normal">第 II、III 位的「方向」说的是法线</h4>
+<p>一条线有两个方向可以说：线本身沿哪走，和垂直于它的方向。HM 符号统一说<b>垂直于线</b>的那个方向，叫<b>法线</b>。</p>
+<figure><div class="fig" data-fig="q6normal"></div>
+<figcaption>竖着的镜线：线本身沿 b（上下走），法线沿 a（左右）。翻的时候 F 是沿法线方向翻过去的，x 变号，所以用法线来说方向最自然。HM 符号里这条镜线算「法线沿 a 的 m」。</figcaption></figure>
+<p>所以 p1m1 的 m 写在第 II 位，矩形点阵的第 II 位是 <span class="v">a</span> 方向（下一节的表），意思是「法线沿 <span class="v">a</span> 的镜线」，也就是一组<b>竖着</b>的镜线。</p>
+
+<h3 id="q6-hm">三、HM 表：第 II、III 位各对应哪个方向</h3>
+<p>这就是「HM 表」（课件 Table 3.2，考试随卷发）。同一个格子在不同点阵里对应的方向不一样，所以<b>先看点阵，再查方向</b>：</p>
+<div class="tw"><table>
+<thead><tr><th>点阵</th><th>第 I 位</th><th>第 II 位（法线）</th><th>第 III 位（法线）</th></tr></thead>
+<tbody>
+<tr><td>斜方 mp</td><td>旋转</td><td colspan="2">没有（平行四边形翻不过去，放不了镜线）</td></tr>
+<tr><td>矩形 op、oc</td><td>旋转</td><td><span class="v">a</span></td><td><span class="v">b</span></td></tr>
+<tr><td>正方 tp</td><td>旋转</td><td><span class="v">a</span> 和 <span class="v">b</span>（竖线、横线一起）</td><td><span class="v">a</span> ± <span class="v">b</span>（两条对角线一起）</td></tr>
+<tr><td>六角 hp</td><td>旋转</td><td><span class="v">a</span>、<span class="v">b</span>、<span class="v">a</span>+<span class="v">b</span></td><td><span class="v">a</span>−<span class="v">b</span>、<span class="v">a</span>+2<span class="v">b</span>、2<span class="v">a</span>+<span class="v">b</span></td></tr>
+</tbody></table></div>
+<figure><div class="fig" data-fig="q6dirs"></div>
+<figcaption>橙色箭头是第 II 位的法线方向，绿色是第 III 位的。箭头是法线，真正的线和箭头垂直。</figcaption></figure>
+<p>为什么正方的第 II 位「a 和 b 一起」：正方有 4 次轴，转 90° 把 <span class="v">a</span> 转成 <span class="v">b</span>。法线沿 <span class="v">a</span> 有镜线，转过去法线沿 <span class="v">b</span> 也一定有，两个方向是「绑在一起」的，所以合用一个格子。六角同理，3 次轴把 <span class="v">a</span>、<span class="v">b</span>、<span class="v">a</span>+<span class="v">b</span> 三个方向绑在一起。</p>
+<div class="note"><span class="nt">考场上怎么用这张表</span>
+<p>拿到一个名字：① 看第一个字母后面的旋转次数，确定点阵（2 → 斜方或矩形，看后面有没有 m、g；4 → 正方；3、6 → 六角）；② 在表里找这个点阵那一行；③ 第 II、III 位上写的 m、g、1，对照那一行的方向去读。</p></div>
+
+<h3 id="q6-17">四、17 个面群逐个翻译</h3>
+<p>点下面的名字，看它拆成 4 个格子以后每个格子的意思。全称是每个格子都写满的写法，简称是平时常用的省略写法（第五节讲怎么省）。</p>
+<figure><div class="fig" data-step="q6dec"></div></figure>
+<div class="tw"><table>
+<thead><tr><th>点阵</th><th>简称（全称）</th></tr></thead>
+<tbody>
+<tr><td>斜方 mp</td><td class="co">p1 (p111)、p2 (p211)</td></tr>
+<tr><td>矩形 op、oc</td><td class="co">pm (p1m1)、pg (p1g1)、cm (c1m1)、pmm (p2mm)、pmg (p2mg)、pgg (p2gg)、cmm (c2mm)</td></tr>
+<tr><td>正方 tp</td><td class="co">p4 (p411)、p4m (p4mm)、p4g (p4gm)</td></tr>
+<tr><td>六角 hp</td><td class="co">p3 (p311)、p3m1、p31m、p6 (p611)、p6m (p6mm)</td></tr>
+</tbody></table></div>
+
+<h3 id="q6-short">五、全称和简称：1 什么时候能省</h3>
+<p>全称每个格子都写满，空的写 1。简称在<b>不会误会</b>的时候把字省掉：</p>
+<ul>
+<li><b>省 1</b>：p1m1 → pm，p1g1 → pg，p211 → p2。矩形点阵只有一种放法，省了也知道 m 在哪个方向。</li>
+<li><b>省能推出来的 2</b>：p2mm → pmm。两条互相垂直的镜线自动生出 2 次轴（Q5 规律 1：夹 90° 转 180°），所以 2 不写也知道。</li>
+<li><b>省第三位</b>：p4mm → p4m，p6mm → p6m。</li>
+</ul>
+<p><b>不能省的</b>：<b>p3m1 和 p31m</b>。它们都是「3 次 + 一组镜线」，区别只在镜线是哪个方向，而这个只能靠 1 的位置看出来。省掉 1 两个都变成 p3m，就分不清了。</p>
+<figure><div class="fig" data-fig="q6p3m"></div>
+<figcaption>只画了镜线（粗线）和 3 次点（三角形）。p3m1 的 m 在第 II 位，法线沿 a、b、a+b，线本身沿长对角线，穿过所有 3 次点。p31m 的 m 在第 III 位，线沿胞边和短对角线，(⅓, ⅔)、(⅔, ⅓) 那两个 3 次点不在镜线上。判面群时就看「3 次点是不是全在镜线上」。</figcaption></figure>
+<p>还有一种「名字不同、其实一样」的：<b>p2mg 和 p2gm</b>。p2mg 是法线沿 <span class="v">a</span> 的镜线、法线沿 <span class="v">b</span> 的滑移线；把 a、b 的名字互换，就成了 p2gm。是同一个面群，国际表统一用 p2mg。pm 写成 p11m 也是这个道理（m 换到了法线沿 <span class="v">b</span>）。</p>
+
+<h3 id="q6-write">六、反过来：看图写符号</h3>
+<p>判面群的最后一步就是写名字，按格子一个一个填：</p>
+<div class="tmpl"><div class="tt">填格子的顺序</div>
+<p>① <b>点阵字母</b>：最小的重复单元取矩形时，中心有没有和角上一模一样的东西？有写 c，没有写 p。</p>
+<p>② <b>第 I 位</b>：最高几次旋转点？没有写 1。</p>
+<p>③ <b>第 II 位</b>：按 HM 表找第一组方向，有法线沿这个方向的镜线写 m；没有镜线、有滑移线写 g；都没有写 1。</p>
+<p>④ <b>第 III 位</b>：同样看第二组方向。</p>
+<p>⑤ 同一个方向镜线和滑移线都有，只写 m。最后看能不能写成简称。</p></div>
+<div class="solstep"><span class="sn">1</span><div>
+<h4 id="q6-ex1">例 1　Q4 的脚印图案</h4>
+<p>① 重复单元是矩形，没有心 → p。② 没有旋转 → 1。③ 竖着的虚线是滑移线，法线沿 <span class="v">a</span>，第 II 位 → g。④ 法线沿 <span class="v">b</span> 的方向什么都没有 → 1。</p>
+<p>全称 <b>p1g1</b>，简称 <b>pg</b>。</p>
+</div></div>
+<div class="solstep"><span class="sn">2</span><div>
+<h4 id="q6-ex2">例 2　Q5 的 oc 点阵</h4>
+<p>① 胞中心有阵点 → c。② 2 次旋转 → 2。③ 法线沿 <span class="v">a</span> 有镜线 x = 0、½，也有滑移线 x = ¼、¾，有 m 就写 m → m。④ 法线沿 <span class="v">b</span> 同理 → m。</p>
+<p>全称 <b>c2mm</b>，简称 cmm。滑移线和 (¼, ¼) 的 2 次点都是衍生的，名字里不体现。</p>
+</div></div>
+<div class="solstep"><span class="sn">3</span><div>
+<h4 id="q6-ex3">例 3　读 p4gm（2025 年真题第三题的面群）</h4>
+<p>p：初基。4：有 4 次旋转点，所以是正方点阵。g 在第 II 位：法线沿 <span class="v">a</span>、<span class="v">b</span> 的是滑移线（平行于胞边的虚线）。m 在第 III 位：法线沿对角线的是镜线（对角线方向的实线）。点群把 g 换成 m：4mm。</p>
+</div></div>
+
+<h3 id="q6-3d">七、三维空间群也是这个套路</h3>
+<div class="note ahead"><span class="nt">三维 HM 符号（网页笔记 4.3 节、第 5 章）</span>
+<p>考试范围里有，每年必考。结构完全一样：<b>[点阵字母][I][II][III]</b>，只是格子里能写的东西多了，方向表换成三维的（课件 Table 4.2，也随卷发）。</p></div>
+<ul>
+<li><b>点阵字母</b>变成大写，种类更多：P、C、A、B、I、F、R（Q4 第四节的表）。</li>
+<li><b>格子里</b>：写 2、3、4、6 是<b>轴平行</b>于这个方向；写 m 或滑移面 a、b、c、n、d、e 是<b>面的法线</b>沿这个方向（和二维一样说法线）；写 2/m 是两样都有；2₁、4₂ 这种带下标的是<b>螺旋轴</b>，「转一下再沿轴挪一点」，和滑移是「翻一下再挪」一个道理。</li>
+<li><b>方向表</b>：正交是 a | b | c；四方是 c | a、b | a ± b；立方是 a、b、c | 体对角线 | 面对角线。</li>
+</ul>
+<p>例：<b>Pnma</b>（正交，方向 a | b | c）读作：P 初基；n：法线沿 <span class="v">a</span> 的 n 滑移面；m：法线沿 <span class="v">b</span> 的镜面；a：法线沿 <span class="v">c</span> 的 a 滑移面（往 <span class="v">a</span> 方向滑）。点群把滑移面都换成 m：mmm。</p>
+
+<div class="note warn"><span class="nt">易错</span>
+<ol>
+<li>第 II、III 位说的是<b>法线</b>：pm 的 m 在第 II 位，法线沿 <span class="v">a</span>，镜线本身是竖的（沿 <span class="v">b</span>）。</li>
+<li>先看点阵再查方向。同样写在第 III 位，矩形里是法线沿 <span class="v">b</span>，正方里是法线沿对角线。</li>
+<li>1 是占位的，不能随便省：p3m1 和 p31m 是两个不同的面群。</li>
+<li>名字不写全部元素：衍生的滑移线、衍生的 2 次点都不写；同一方向有 m 又有 g，只写 m。</li>
+<li>p2mg 和 p2gm 是同一个面群换了 a、b 的名字，国际表用 p2mg。</li>
+</ol></div>
+</section>
+
+<p class="foot">记号和考前网页笔记一致：基矢头上带箭头，负坐标写成上横线（<span class="ob">½</span> 就是 −½，<span class="ob">y</span> 就是 −y），心平移写成 +(½, ½, 0)，推导用带标注的箭头 —4⁺→。标「补充」的是课上没讲、为了好懂加的。</p>
+</div>
+</div>
+
+<script>
+(() => {
+const D = Math.PI / 180;
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  scl: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+};
+V.len = a => Math.hypot(a[0], a[1], a[2]);
+V.unit = a => V.scl(a, 1 / V.len(a));
+const lin = (o, A, B, C, f) => V.add(o, V.add(V.add(V.scl(A, f[0]), V.scl(B, f[1])), V.scl(C, f[2])));
+const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+
+/* ---------- 3D 渲染 ---------- */
+function cam(az, el) {
+  const ca = Math.cos(az * D), sa = Math.sin(az * D), ce = Math.cos(el * D), se = Math.sin(el * D);
+  return p => {
+    const x1 = ca * p[0] + sa * p[1], y1 = -sa * p[0] + ca * p[1], z1 = p[2];
+    return { X: x1, Y: y1 * se + z1 * ce, d: y1 * ce - z1 * se };
+  };
+}
+const n2 = v => v.toFixed(1);
+function arrowS(S, E, cls, head = 10) {
+  const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy);
+  if (L < 2) return '';
+  const ux = dx / L, uy = dy / L, h = Math.min(head, L * 0.45), w = h * 0.42;
+  const bx = E[0] - ux * h, by = E[1] - uy * h;
+  return `<line class="${cls}" x1="${n2(S[0])}" y1="${n2(S[1])}" x2="${n2(bx + ux * 1.5)}" y2="${n2(by + uy * 1.5)}"/>` +
+    `<polygon class="${cls}" points="${n2(E[0])},${n2(E[1])} ${n2(bx - uy * w)},${n2(by + ux * w)} ${n2(bx + uy * w)},${n2(by - ux * w)}"/>`;
+}
+const txt = (x, y, s, cls, anchor = 'middle') => `<text class="lb ${cls || ''}" x="${n2(x)}" y="${n2(y)}" text-anchor="${anchor}" dominant-baseline="middle">${s}</text>`;
+const EDGES = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]];
+const FACES = [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]];
+const cellV = (o, A, B, C) => { const v = []; for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) v.push(lin(o, A, B, C, [i, j, k])); return v; };
+// 顶点序号 = i*4 + j*2 + k
+
+function render3(sc, st) {
+  const { W, H } = sc, pad = sc.pad ?? 26;
+  const pr = cam(st.az, st.el);
+  const on = it => !it.layer || st.layers[it.layer] !== false;
+  const bound = sc.bound;
+  const cen = V.scl(bound.reduce((s, p) => V.add(s, p), [0, 0, 0]), 1 / bound.length);
+  const R = Math.max(...bound.map(p => V.len(V.sub(p, cen))));
+  const s = (sc.zoom ?? 1) * Math.min(W / 2 - pad, H / 2 - pad) / R;
+  const C0 = pr(cen);
+  const P = p => { const q = pr(p); return [W / 2 + (q.X - C0.X) * s, H / 2 - (q.Y - C0.Y) * s + (sc.dy || 0), q.d]; };
+  let out = '';
+  // faces
+  const faces = [];
+  (sc.cells || []).filter(on).forEach(c => {
+    if (!c.fill) return;
+    const vs = cellV(c.o, c.A, c.B, c.C).map(P);
+    FACES.forEach(f => faces.push({ pts: f.map(i => vs[i]), cls: c.fill }));
+  });
+  (sc.faces || []).filter(on).forEach(f => faces.push({ pts: f.pts.map(P), cls: f.cls }));
+  faces.sort((a, b) => b.pts.reduce((s, p) => s + p[2], 0) / b.pts.length - a.pts.reduce((s, p) => s + p[2], 0) / a.pts.length);
+  faces.forEach(f => out += `<polygon class="${f.cls}" points="${f.pts.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`);
+  // cells
+  (sc.cells || []).filter(on).forEach(c => {
+    const vs = cellV(c.o, c.A, c.B, c.C).map(P);
+    let far = -1;
+    if (c.hidden !== false) { let m = -Infinity; vs.forEach((v, i) => { if (v[2] > m) { m = v[2]; far = i; } }); }
+    EDGES.forEach(([i, j]) => {
+      const h = (i === far || j === far) ? ' hid' : '';
+      out += `<line class="${c.cls}${h}" x1="${n2(vs[i][0])}" y1="${n2(vs[i][1])}" x2="${n2(vs[j][0])}" y2="${n2(vs[j][1])}"/>`;
+    });
+  });
+  (sc.lines || []).filter(on).forEach(l => { const a = P(l.a), b = P(l.b); out += `<line class="${l.cls}" x1="${n2(a[0])}" y1="${n2(a[1])}" x2="${n2(b[0])}" y2="${n2(b[1])}"/>`; if (l.label) { const t = P(l.lp || l.b); out += txt(t[0] + (l.dx || 0), t[1] + (l.dy || 0), l.label, l.lcls); } });
+  // arcs / right angles
+  (sc.arcs || []).filter(on).forEach(a => {
+    const u = V.unit(a.u), v = V.unit(a.v);
+    if (a.right) {
+      const p1 = P(V.add(a.o, V.scl(u, a.r))), p2 = P(V.add(a.o, V.add(V.scl(u, a.r), V.scl(v, a.r)))), p3 = P(V.add(a.o, V.scl(v, a.r)));
+      out += `<polyline class="s-arc" points="${[p1, p2, p3].map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+      return;
+    }
+    const pts = [];
+    for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push(P(V.add(a.o, V.scl(V.unit(V.add(V.scl(u, 1 - t), V.scl(v, t))), a.r)))); }
+    out += `<polyline class="s-arc" points="${pts.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+    if (a.label) { const m = P(V.add(a.o, V.scl(V.unit(V.add(u, v)), a.r * (a.lr || 1.55)))); out += txt(m[0] + (a.dx || 0), m[1] + (a.dy || 0), a.label, a.lcls || ''); }
+  });
+  // arrows
+  const labs = [];
+  (sc.arrows || []).filter(on).forEach(a => {
+    const S = P(a.a), E = P(a.b);
+    out += arrowS(S, E, a.cls, a.head || 10);
+    if (a.label) {
+      const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1;
+      const k = a.lk ?? 14;
+      labs.push(txt(E[0] + dx / L * k + (a.dx || 0), E[1] + dy / L * k + (a.dy || 0), a.label, a.lcls));
+    }
+  });
+  // points
+  const pts = (sc.pts || []).filter(on).map(p => ({ q: P(p.p), p }));
+  pts.sort((a, b) => b.q[2] - a.q[2]);
+  pts.forEach(({ q, p }) => out += `<circle class="${p.cls}" cx="${n2(q[0])}" cy="${n2(q[1])}" r="${p.r || 4.5}"/>`);
+  (sc.labels || []).filter(on).forEach(l => { const q = P(l.p); labs.push(txt(q[0] + (l.dx || 0), q[1] + (l.dy || 0), l.text, l.cls, l.anchor)); });
+  out += labs.join('');
+  // gizmo
+  if (sc.gizmo !== false) {
+    const gx = W - 34, gy = sc.gpos === 'tr' ? 30 : H - 22, L = 17;
+    [['x̂', [1, 0, 0]], ['ŷ', [0, 1, 0]], ['ẑ', [0, 0, 1]]].forEach(([n, e]) => {
+      const q = pr(e), ex = gx + q.X * L, ey = gy - q.Y * L;
+      out += arrowS([gx, gy], [ex, ey], 'ar-g', 5);
+      const m = Math.hypot(q.X, q.Y) || 1;
+      out += txt(gx + q.X * L + q.X / m * 8, gy - q.Y * L - q.Y / m * 8, n, 'lb-s');
+    });
+  }
+  return out;
+}
+
+function mount3(el, sc) {
+  const st = { az: sc.az, el: sc.el, layers: Object.assign({}, sc.layers || {}) };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${sc.W} ${sc.H}`);
+  svg.setAttribute('width', sc.W); svg.setAttribute('height', sc.H);
+  svg.setAttribute('class', 'd3'); svg.setAttribute('role', 'img'); svg.setAttribute('tabindex', '0');
+  svg.setAttribute('aria-label', (sc.alt || '晶胞示意图') + '。可以左右拖动或用方向键旋转。');
+  el.appendChild(svg);
+  let raf = 0;
+  const draw = () => { raf = 0; svg.innerHTML = render3(sc, st); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  draw();
+  let drag = null;
+  svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: st.az, el: st.el }; try { svg.setPointerCapture(e.pointerId); } catch (_) {} });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    st.az = drag.az - (e.clientX - drag.x) * 0.6;
+    if (e.pointerType !== 'touch') st.el = Math.max(-10, Math.min(89, drag.el + (e.clientY - drag.y) * 0.4));
+    req();
+  });
+  const end = () => { drag = null; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  svg.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key];
+    if (!k) return; e.preventDefault(); st.az += k[0]; st.el = Math.max(-10, Math.min(89, st.el + k[1])); req();
+  });
+  return { st, req, set(az, el2) { st.az = az; st.el = el2; req(); } };
+}
+
+/* ---------- 2D 工具 ---------- */
+function stage2(xmin, xmax, ymin, ymax, s, pad = 24) {
+  const W = (xmax - xmin) * s + 2 * pad, H = (ymax - ymin) * s + 2 * pad;
+  return { W, H, P: (x, y) => [pad + (x - xmin) * s, pad + (ymax - y) * s] };
+}
+const svg2 = (W, H, inner, alt) => `<svg viewBox="0 0 ${n2(W)} ${n2(H)}" width="${n2(W)}" height="${n2(H)}" role="img" aria-label="${alt}">${inner}</svg>`;
+const ln2 = (a, b, cls) => `<line class="${cls}" x1="${n2(a[0])}" y1="${n2(a[1])}" x2="${n2(b[0])}" y2="${n2(b[1])}"/>`;
+const poly2 = (pts, cls) => `<polygon class="${cls}" points="${pts.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+const dot2 = (p, cls, r = 4.5) => `<circle class="${cls}" cx="${n2(p[0])}" cy="${n2(p[1])}" r="${r}"/>`;
+function arc2(c, r, a0, a1, cls = 's-arc') { // 角度（数学方向，度）
+  const pts = []; for (let i = 0; i <= 30; i++) { const t = (a0 + (a1 - a0) * i / 30) * D; pts.push([c[0] + r * Math.cos(t), c[1] - r * Math.sin(t)]); }
+  return `<polyline class="${cls}" points="${pts.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+}
+
+const F = {};
+
+/* ① 二维点阵 */
+F.lat2d = () => {
+  const A = [1, 0], B = [0.38, 0.82];
+  const st = stage2(-1.5, 3.9, -0.95, 1.85, 82, 20);
+  const W = (n1, n2_) => st.P(n1 * A[0] + n2_ * B[0], n1 * A[1] + n2_ * B[1]);
+  let g = '';
+  for (let j = -1; j <= 2; j++) g += ln2(W(-1.3, j), W(3.3, j), 's-grid');
+  for (let i = -1; i <= 3; i++) g += ln2(W(i, -1.1), W(i, 2.1), 's-grid');
+  g += poly2([W(0, 0), W(1, 0), W(1, 1), W(0, 1)], 'f-cell');
+  g += ln2(W(0, 0), W(2, 0), 's-dash') + ln2(W(2, 0), W(2, 1), 's-dash');
+  for (let i = -1; i <= 3; i++) for (let j = -1; j <= 2; j++) g += dot2(W(i, j), 'pt-g', 4);
+  g += dot2(W(0, 0), 'pt', 5);
+  g += `<circle class="pt-ring" cx="${n2(W(2, 1)[0])}" cy="${n2(W(2, 1)[1])}" r="10"/>`;
+  g += arrowS(W(0, 0), W(1, 0), 'ar-a', 11) + arrowS(W(0, 0), W(0, 1), 'ar-b', 11);
+  const pa = W(0.5, 0), pb = W(0, 0.5);
+  g += txt(pa[0], pa[1] + 15, 'a', 'lb-v lb-a') + txt(pb[0] - 14, pb[1], 'b', 'lb-v lb-b');
+  const o = W(0, 0); g += txt(o[0] - 8, o[1] + 15, '原点', 'lb-s', 'end');
+  const q = W(2, 1); g += txt(q[0] + 14, q[1] - 12, '2a + b', 'lb-v lb-r', 'start');
+  const c = W(0.55, 0.55); g += txt(c[0] + 6, c[1], '晶胞', 'lb-s');
+  return svg2(st.W, st.H, g, '二维点阵、晶胞和基矢');
+};
+
+/* ④ 有心长方形 */
+F.crect2d = () => {
+  const a = 1.6, b = 1.0;
+  const st = stage2(-0.15, 3 * a + 0.15, -0.2, 2 * b + 0.15, 92, 18);
+  let g = '';
+  for (let j = 0; j <= 2; j++) g += ln2(st.P(0, j * b), st.P(3 * a, j * b), 's-grid');
+  for (let i = 0; i <= 3; i++) g += ln2(st.P(i * a, 0), st.P(i * a, 2 * b), 's-grid');
+  g += poly2([st.P(0, 0), st.P(a, 0), st.P(a, b), st.P(0, b)], 'f-cell');
+  g += `<polygon class="s-cell" style="stroke:var(--accent);stroke-width:2.2" points="${[st.P(0, 0), st.P(a, 0), st.P(a, b), st.P(0, b)].map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+  const rh = [st.P(1.5 * a, 0.5 * b), st.P(2 * a, b), st.P(1.5 * a, 1.5 * b), st.P(a, b)];
+  g += poly2(rh, 'f-prim') + `<polygon class="s-prim" points="${rh.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+  for (let i = 0; i <= 3; i++) for (let j = 0; j <= 2; j++) g += dot2(st.P(i * a, j * b), 'pt', 4.5);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g += dot2(st.P((i + 0.5) * a, (j + 0.5) * b), 'pt-c', 4.5);
+  let p = st.P(0.5 * a, 0.18 * b); g += txt(p[0], p[1], '惯用胞：2 个点', 'lb-s lb-c');
+  p = st.P(1.5 * a, 1.0 * b); g += txt(p[0], p[1], '初基胞：1 个点', 'lb-s lb-p');
+  return svg2(st.W, st.H, g, '有心长方形点阵的惯用胞和初基胞');
+};
+
+/* 第 2 步：xz 平面拆分量 */
+F.decomp2d = () => {
+  const a = 10, be = 103, c = 8;
+  const ax = a * Math.sin(be * D), az = a * Math.cos(be * D);
+  const st = stage2(-7.2, 12.6, -4.6, 9.4, 27, 18);
+  const O = st.P(0, 0);
+  let g = '';
+  g += arrowS(st.P(-1.5, 0), st.P(12.2, 0), 'ar-k', 8) + txt(st.P(12.2, 0)[0] + 2, st.P(12.2, 0)[1] - 14, 'x̂', 'lb-s');
+  g += arrowS(st.P(0, -4.2), st.P(0, 9.2), 'ar-k', 8) + txt(st.P(0, 9.2)[0] + 14, st.P(0, 9.2)[1] + 2, 'ẑ', 'lb-s');
+  g += ln2(st.P(ax, az), st.P(ax, 0), 's-dash') + ln2(st.P(ax, az), st.P(0, az), 's-dash');
+  g += arrowS(O, st.P(0, c), 'ar-c', 12) + arrowS(O, st.P(ax, az), 'ar-a', 12);
+  g += txt(st.P(0, c)[0] - 14, st.P(0, c)[1] + 4, 'c', 'lb-v lb-c', 'end');
+  g += txt(st.P(ax, az)[0] + 8, st.P(ax, az)[1] + 14, 'a', 'lb-v lb-a', 'start');
+  // β 弧：从 90° 转到 -13°
+  g += arc2(O, 46, 90, 90 - be);
+  g += txt(O[0] + 40, O[1] - 42, 'β = 103°', 'lb', 'start');
+  g += arc2(O, 92, 0, 90 - be, 's-dash');
+  g += txt(O[0] + 112, O[1] + 18, '13°', 'lb-n', 'start');
+  // 分量标注
+  let p = st.P(ax, 0); g += txt(p[0] - 4, p[1] - 14, 'a sinβ = 9.744', 'lb-n', 'end');
+  p = st.P(0, az); g += txt(p[0] - 8, p[1], 'a cosβ = −2.250', 'lb-n', 'end');
+  g += dot2(O, 'pt', 4);
+  g += txt(O[0] - 10, O[1] - 12, 'O', 'lb-s', 'end');
+  return svg2(st.W, st.H, g, 'xz 平面里把 a 拆成两个分量');
+};
+
+/* 第 3 步：ab 面 */
+F.abplane2d = () => {
+  const a = 10, b = 6;
+  const st = stage2(-10.8, 10.8, -1.4, 6.9, 21, 16);
+  let g = '';
+  g += poly2([st.P(0, 0), st.P(a / 2, b / 2), st.P(0, b), st.P(-a / 2, b / 2)], 'f-prim');
+  g += `<polygon class="s-ghost" points="${[st.P(-a, 0), st.P(0, 0), st.P(0, b), st.P(-a, b)].map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+  g += `<polygon class="s-cell" points="${[st.P(0, 0), st.P(a, 0), st.P(a, b), st.P(0, b)].map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+  g += `<polygon class="s-prim" points="${[st.P(0, 0), st.P(a / 2, b / 2), st.P(0, b), st.P(-a / 2, b / 2)].map(p => n2(p[0]) + ',' + n2(p[1])).join(' ')}"/>`;
+  const O = st.P(0, 0);
+  // γ′ 弧
+  const ang1 = Math.atan2(b / 2, a / 2) / D, ang2 = 180 - ang1;
+  g += arc2(O, 30, ang1, ang2);
+  g += txt(O[0], O[1] - 44, 'γ′ = 118.1°', 'lb lb-p');
+  g += arrowS(O, st.P(a, 0), 'ar-a', 11) + arrowS(O, st.P(0, b), 'ar-b', 11);
+  g += arrowS(O, st.P(a / 2, b / 2), 'ar-p', 11) + arrowS(O, st.P(-a / 2, b / 2), 'ar-p', 11);
+  for (const x of [-a, 0, a]) for (const y of [0, b]) g += dot2(st.P(x, y), x < 0 ? 'pt-g' : 'pt', 4.5);
+  g += dot2(st.P(a / 2, b / 2), 'pt-c', 5) + dot2(st.P(-a / 2, b / 2), 'pt-c', 5);
+  let p = st.P(a * 0.78, 0); g += txt(p[0], p[1] + 16, 'a = 10.0 Å', 'lb-v lb-a');
+  p = st.P(0, b); g += txt(p[0], p[1] - 17, 'b = 6.0 Å', 'lb-v lb-b');
+  p = st.P(a / 2, b / 2); g += txt(p[0] + 10, p[1] - 14, 'a′ (½, ½, 0)', 'lb-v lb-p', 'start');
+  p = st.P(-a / 2, b / 2); g += txt(p[0] - 10, p[1] - 14, 'b′ (<tspan style="text-decoration:overline">½</tspan>, ½, 0)', 'lb-v lb-p', 'end');
+  g += txt(O[0], O[1] + 16, 'O', 'lb-s');
+  p = st.P(-a / 2, 0); g += txt(p[0], p[1] + 16, '左边的邻胞', 'lb-s lb-g');
+  return svg2(st.W, st.H, g, 'ab 面里的 C 心点和初基胞底面');
+};
+
+/* 六方 xy 平面 */
+F.hex2d = () => {
+  const st = stage2(-0.55, 1.45, -0.85, 1.3, 150, 18);
+  const O = st.P(0, 0), A = [Math.sqrt(3) / 2, -0.5], B = [0, 1];
+  let g = '';
+  g += arrowS(st.P(-0.45, 0), st.P(1.38, 0), 'ar-k', 8) + txt(st.P(1.38, 0)[0], st.P(1.38, 0)[1] - 14, 'x̂', 'lb-s');
+  g += arrowS(st.P(0, -0.75), st.P(0, 1.25), 'ar-k', 8) + txt(st.P(0, 1.25)[0] + 14, st.P(0, 1.25)[1] + 4, 'ŷ', 'lb-s');
+  g += ln2(st.P(...A), st.P(A[0] + B[0], A[1] + B[1]), 's-dash') + ln2(st.P(...B), st.P(A[0] + B[0], A[1] + B[1]), 's-dash');
+  g += ln2(st.P(...A), st.P(A[0], 0), 's-dash');
+  g += arrowS(O, st.P(...A), 'ar-a', 12) + arrowS(O, st.P(...B), 'ar-b', 12);
+  g += arc2(O, 34, 90, -30) + txt(O[0] + 30, O[1] - 30, '120°', 'lb', 'start');
+  g += arc2(O, 70, 0, -30, 's-dash') + txt(O[0] + 84, O[1] + 18, '30°', 'lb-n', 'start');
+  let p = st.P(...A); g += txt(p[0] + 10, p[1] + 10, 'a', 'lb-v lb-a', 'start');
+  p = st.P(...B); g += txt(p[0] - 12, p[1] + 2, 'b = a ŷ', 'lb-v lb-b', 'end');
+  p = st.P(A[0], 0); g += txt(p[0] + 4, p[1] - 14, '√3/2 a', 'lb-n', 'start');
+  p = st.P(0, -0.5); g += txt(p[0] - 8, p[1], '−½ a', 'lb-n', 'end');
+  return svg2(st.W, st.H, g, '六方基矢在 xy 平面里');
+};
+
+
+/* p4 一个胞 */
+F.p4cell = () => {
+  const s = 300, st = stage2(-0.1, 1.1, -0.1, 1.1, s, 14);
+  const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(f => st.P(...f));
+  let g = `<polygon class="f-cell" points="${ptsStr(cell)}"/><polygon class="s-cellq" points="${ptsStr(cell)}"/>`;
+  const pos = [[0.15, 0.35], [0.65, 0.15], [0.85, 0.65], [0.35, 0.85]], C = st.P(0.5, 0.5);
+  let labs = '';
+  pos.forEach((f, i) => {
+    const S = st.P(...f);
+    g += glyphF(S, 90 * i, i ? 'r' : '') + dot2(S, i ? 'pt-c' : 'pt', 4.2);
+    labs += radLab(S, [2 * S[0] - C[0], 2 * S[1] - C[1]], fmtp(f), 'lb-n' + (i ? ' lb-r' : ''), 20, st.W);
+  });
+  [[0.5, 0], [0, 0.5], [1, 0.5], [0.5, 1]].forEach(f => g += symN(st.P(...f), 2, 7));
+  [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]].forEach(f => g += symN(st.P(...f), 4, 7));
+  return svg2(st.W, st.H, g + labs, 'p4 一个胞里的旋转点和等效位置');
+};
+
+/* ---------- 3D 场景 ---------- */
+const S3 = {};
+const BASIC = (A, B, C, extra = {}) => Object.assign({
+  W: 250, H: 220, az: 118, el: 18, zoom: 1.05, pad: 18,
+  bound: cellV([0, 0, 0], A, B, C),
+  cells: [{ o: [0, 0, 0], A, B, C, cls: 's-cell', fill: 'f-cell' }],
+  arrows: [
+    { a: [0, 0, 0], b: A, cls: 'ar-a', label: 'a', lcls: 'lb-v lb-a' },
+    { a: [0, 0, 0], b: B, cls: 'ar-b', label: 'b', lcls: 'lb-v lb-b' },
+    { a: [0, 0, 0], b: C, cls: 'ar-c', label: 'c', lcls: 'lb-v lb-c' }],
+}, extra);
+
+S3.params3d = () => {
+  const a = 1.35, b = 1.1, c = 1.25, al = 72 * D, be = 104 * D, ga = 112 * D;
+  const A = [a * Math.sin(ga), a * Math.cos(ga), 0], B = [0, b, 0];
+  const cy = c * Math.cos(al), cx = c * (Math.cos(be) - Math.cos(al) * Math.cos(ga)) / Math.sin(ga), cz = Math.sqrt(c * c - cx * cx - cy * cy);
+  const C = [cx, cy, cz], O = [0, 0, 0];
+  return BASIC(A, B, C, { W: 420, H: 320, az: 128, el: 20, zoom: 1.08, alt: '三斜盒子和三个夹角',
+    arcs: [
+      { o: O, u: B, v: C, r: 0.42, label: 'α', lcls: 'lb-v' },
+      { o: O, u: A, v: C, r: 0.42, label: 'β', lcls: 'lb-v' },
+      { o: O, u: A, v: B, r: 0.42, label: 'γ', lcls: 'lb-v' }],
+  });
+};
+const MONO = (be, a = 1.25, b = 0.95, c = 1.2) => [[a * Math.sin(be * D), 0, a * Math.cos(be * D)], [0, b, 0], [0, 0, c]];
+S3['ortho-mini'] = () => { const [A, B, C] = MONO(90); return BASIC(A, B, C, { W: 280, H: 230, alt: '正交胞' }); };
+S3['mono-mini'] = () => { const [A, B, C] = MONO(115); return BASIC(A, B, C, { W: 280, H: 230, alt: '单斜胞', arcs: [{ o: [0, 0, 0], u: A, v: C, r: 0.4, label: 'β', lcls: 'lb-v' }] }); };
+
+S3.ccell3d = () => {
+  const [A, B, C] = MONO(110, 1.5, 1.0, 1.2), O = [0, 0, 0];
+  const corners = cellV(O, A, B, C).map(p => ({ p, cls: 'pt' }));
+  const cen = [lin(O, A, B, C, [0.5, 0.5, 0]), lin(O, A, B, C, [0.5, 0.5, 1])];
+  return BASIC(A, B, C, { W: 420, H: 320, az: 120, el: 22, zoom: 1.0, alt: '单斜 C 心胞',
+    cells: [{ o: O, A, B, C, cls: 's-cell' }],
+    faces: [{ pts: [O, A, V.add(A, B), B], cls: 'f-cface' }, { pts: [C, V.add(A, C), V.add(V.add(A, B), C), V.add(B, C)], cls: 'f-cface' }],
+    pts: [...corners, ...cen.map(p => ({ p, cls: 'pt-c', r: 5.5 }))],
+    labels: [{ p: cen[1], text: '(½, ½, 1)', cls: 'lb-n lb-r', dy: -15 }, { p: cen[0], text: '(½, ½, 0)', cls: 'lb-n lb-r', dy: 16 },
+      { p: lin(O, A, B, C, [1, 1, 1]), text: 'C 面', cls: 'lb-s lb-r', dx: 22, dy: -6 }],
+  });
+};
+
+const REAL = () => { const a = 10, b = 6, c = 8, be = 103; return [[a * Math.sin(be * D), 0, a * Math.cos(be * D)], [0, b, 0], [0, 0, c]]; };
+S3.mono3d = () => {
+  const [A, B, C] = REAL(), O = [0, 0, 0];
+  return BASIC(A, B, C, { W: 440, H: 330, az: 122, el: 18, zoom: 1.05, alt: '本题的单斜惯用胞',
+    arrows: [
+      { a: O, b: A, cls: 'ar-a', label: 'a = 10.0', lcls: 'lb-v lb-a', lk: 30 },
+      { a: O, b: B, cls: 'ar-b', label: 'b = 6.0', lcls: 'lb-v lb-b', lk: 30 },
+      { a: O, b: C, cls: 'ar-c', label: 'c = 8.0', lcls: 'lb-v lb-c', lk: 16 }],
+    arcs: [{ o: O, u: A, v: C, r: 2.6, label: 'β = 103°', lcls: 'lb', lr: 1.7 },
+      { o: O, u: A, v: B, r: 1.0, right: true }, { o: O, u: B, v: C, r: 1.0, right: true }],
+  });
+};
+
+S3.prim3d = () => {
+  const [A, B, C] = REAL(), O = [0, 0, 0];
+  const ap = V.scl(V.add(A, B), 0.5), bp = V.scl(V.sub(B, A), 0.5);
+  const pts = [];
+  for (const i of [-1, 0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) pts.push({ p: lin(O, A, B, C, [i, j, k]), cls: i < 0 ? 'pt-g' : 'pt', r: 4.5 });
+  for (const i of [-0.5, 0.5]) for (const k of [0, 1]) pts.push({ p: lin(O, A, B, C, [i, 0.5, k]), cls: 'pt-c', r: 5.5 });
+  return {
+    W: 560, H: 400, az: 20, el: 28, zoom: 1.12, pad: 20, alt: '本题的 C 心惯用胞和初基胞',
+    bound: [...cellV(V.scl(A, -1), A, B, C), ...cellV(O, A, B, C)],
+    layers: { conv: true, prim: true, axis2: false },
+    cells: [
+      { o: V.scl(A, -1), A, B, C, cls: 's-ghost', hidden: false, layer: 'conv' },
+      { o: O, A, B, C, cls: 's-cell', layer: 'conv' },
+      { o: O, A: ap, B: bp, C, cls: 's-prim', fill: 'f-prim', layer: 'prim' }],
+    lines: [{ a: V.scl(B, -0.35), b: V.scl(B, 1.45), cls: 's-axis2', layer: 'axis2', label: '2', lcls: 'lb lb-r', dx: 10, dy: -6 }],
+    arrows: [
+      { a: O, b: A, cls: 'ar-a', label: 'a', lcls: 'lb-v lb-a', layer: 'conv' },
+      { a: O, b: B, cls: 'ar-b', label: 'b', lcls: 'lb-v lb-b', layer: 'conv' },
+      { a: O, b: C, cls: 'ar-c', label: 'c = c′', lcls: 'lb-v lb-c' },
+      { a: O, b: ap, cls: 'ar-p', label: 'a′', lcls: 'lb-v lb-p', layer: 'prim' },
+      { a: O, b: bp, cls: 'ar-p', label: 'b′', lcls: 'lb-v lb-p', layer: 'prim' }],
+    pts,
+    labels: [{ p: O, text: 'O', cls: 'lb-s', dx: -10, dy: 12 }],
+  };
+};
+
+/* 七大晶系小图 */
+const tri = (a, b, c, al, be, ga) => {
+  al *= D; be *= D; ga *= D;
+  const A = [a * Math.sin(ga), a * Math.cos(ga), 0], B = [0, b, 0];
+  const cy = c * Math.cos(al), cx = c * (Math.cos(be) - Math.cos(al) * Math.cos(ga)) / Math.sin(ga);
+  return [A, B, [cx, cy, Math.sqrt(c * c - cx * cx - cy * cy)]];
+};
+const MINI = { W: 240, H: 200, alt: '', gpos: 'tr' };
+S3['sys-cub'] = () => BASIC([1, 0, 0], [0, 1, 0], [0, 0, 1], Object.assign({}, MINI, { alt: '立方胞' }));
+S3['sys-tet'] = () => BASIC([1, 0, 0], [0, 1, 0], [0, 0, 1.55], Object.assign({}, MINI, { alt: '四方胞' }));
+S3['sys-ort'] = () => BASIC([0.85, 0, 0], [0, 1.25, 0], [0, 0, 1.55], Object.assign({}, MINI, { alt: '正交胞' }));
+S3['sys-hex'] = () => {
+  const A = [Math.sqrt(3) / 2, -0.5, 0], B = [0, 1, 0], C = [0, 0, 1.5];
+  const hexB = [], hexT = [];
+  // 三个胞拼成的六棱柱（以 a+b 端点为中心）
+  const cen = V.add(A, B);
+  for (let i = 0; i < 6; i++) { const t = (i * 60 + 30) * D; const p = V.add(cen, [Math.cos(t), Math.sin(t), 0]); hexB.push(p); hexT.push(V.add(p, C)); }
+  const lines = [];
+  for (let i = 0; i < 6; i++) { lines.push({ a: hexB[i], b: hexB[(i + 1) % 6], cls: 's-ghost' }); lines.push({ a: hexT[i], b: hexT[(i + 1) % 6], cls: 's-ghost' }); }
+  return BASIC(A, B, C, Object.assign({}, MINI, { alt: '六方胞', az: 112, el: 24, zoom: 1.0, bound: [...hexB, ...hexT, [0, 0, 0], C], lines,
+    arcs: [{ o: [0, 0, 0], u: A, v: B, r: 0.34, label: '120°', lcls: 'lb-n', lr: 2.5 }] }));
+};
+S3['sys-rho'] = () => {
+  const al = 70 * D, t = Math.sqrt((1 + 2 * Math.cos(al)) / 3), s = Math.sqrt(2 * (1 - Math.cos(al)) / 3);
+  const A = [s, 0, t], B = [-s / 2, s * Math.sqrt(3) / 2, t], C = [-s / 2, -s * Math.sqrt(3) / 2, t];
+  const top = V.add(V.add(A, B), C);
+  return BASIC(A, B, C, Object.assign({}, MINI, { alt: '菱方胞', az: 100, el: 14, zoom: 1.15,
+    lines: [{ a: V.scl(top, -0.12), b: V.scl(top, 1.12), cls: 's-axis3', label: '3', lcls: 'lb lb-c', dx: 10 }],
+    bound: [...cellV([0, 0, 0], A, B, C), V.scl(top, 1.12), V.scl(top, -0.12)] }));
+};
+S3['sys-mon'] = () => { const [A, B, C] = MONO(112, 1.2, 0.95, 1.4); return BASIC(A, B, C, Object.assign({}, MINI, { alt: '单斜胞', arcs: [{ o: [0, 0, 0], u: A, v: C, r: 0.36, label: 'β', lcls: 'lb-v' }] })); };
+S3['sys-tri'] = () => { const [A, B, C] = tri(1.1, 1.2, 1.4, 76, 102, 108); return BASIC(A, B, C, Object.assign({}, MINI, { alt: '三斜胞', az: 128 })); };
+
+/* ---------- 挂载 ---------- */
+
+/* ---------- Q2：二维旋转 ---------- */
+const LSQ = { A: [1, 0], B: [0, 1] }, LHX = { A: [1, 0], B: [-0.5, Math.sqrt(3) / 2] };
+const cart2 = (L, f) => [f[0] * L.A[0] + f[1] * L.B[0], f[0] * L.A[1] + f[1] * L.B[1]];
+const rot2 = (p, deg) => { const c = Math.cos(deg * D), s = Math.sin(deg * D); return [c * p[0] - s * p[1], s * p[0] + c * p[1]]; };
+const fmtc = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(2).replace(/0$/, ''); };
+const fmtp = f => `(${fmtc(f[0])}, ${fmtc(f[1])})`;
+const wrap1 = v => { let r = v - Math.floor(v + 1e-9); if (Math.abs(r) < 1e-9) r = 0; return Math.round(r * 1000) / 1000; };
+const ptsStr = a => a.map(p => n2(p[0]) + ',' + n2(p[1])).join(' ');
+
+function glyphF(S, ang, cls, h = 13) {
+  const tr = q => { const r = rot2(q, ang); return [S[0] + r[0], S[1] - r[1]]; };
+  const a = [[0, 0], [0, h], [0.62 * h, h]].map(tr), b = [[0, 0.55 * h], [0.46 * h, 0.55 * h]].map(tr);
+  return `<polyline class="s-F ${cls}" points="${ptsStr(a)}"/><polyline class="s-F ${cls}" points="${ptsStr(b)}"/>`;
+}
+function symN(S, n, size = 7) {
+  if (n === 2) return `<ellipse class="f-sym" cx="${n2(S[0])}" cy="${n2(S[1])}" rx="${size * 0.6}" ry="${size}"/>`;
+  const off = n === 4 ? 45 : n === 3 ? 90 : 0, pts = [];
+  for (let i = 0; i < n; i++) { const t = (off + 360 * i / n) * D; pts.push([S[0] + size * Math.cos(t), S[1] - size * Math.sin(t)]); }
+  return `<polygon class="f-sym" points="${ptsStr(pts)}"/>`;
+}
+function arcArrow(C, r, a0, a1, cls = 'ar-k', head = 7) {
+  const pts = [];
+  for (let i = 0; i <= 28; i++) { const t = (a0 + (a1 - a0) * i / 28) * D; pts.push([C[0] + r * Math.cos(t), C[1] - r * Math.sin(t)]); }
+  return `<polyline class="s-arc" points="${ptsStr(pts.slice(0, -1))}"/>` + arrowS(pts[pts.length - 3], pts[pts.length - 1], cls, head);
+}
+// 标签放在「离开中心」的方向
+function radLab(S, Cs, text, cls, k = 20, W = 1e4) {
+  let dx = S[0] - Cs[0], dy = S[1] - Cs[1]; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+  const anc = dx > 0.35 ? 'start' : dx < -0.35 ? 'end' : 'middle';
+  const w = text.length * 7.3;
+  let x = S[0] + dx * k;
+  if (anc === 'start') x = Math.min(x, W - 4 - w);
+  else if (anc === 'end') x = Math.max(x, 4 + w);
+  else x = Math.max(4 + w / 2, Math.min(x, W - 4 - w / 2));
+  return txt(x, S[1] + dy * k, text, cls, anc);
+}
+const angOf = (L, f) => { const c = cart2(L, f); return Math.atan2(c[1], c[0]) / D; };
+
+/* 核心想法：4⁺ 把基矢一起转 */
+F.q2sqb = () => {
+  const s = 175, W = 560, H = 270, O1 = [70, 225], O2 = [470, 225];
+  const P1 = (x, y) => [O1[0] + x * s, O1[1] - y * s], P2 = (x, y) => [O2[0] + x * s, O2[1] - y * s];
+  let g = '';
+  g += txt(O1[0] + 0.5 * s, 18, '转之前', 'lb');
+  g += txt(O2[0] - 0.5 * s, 18, '整体逆时针转 90° 之后', 'lb');
+  // 左
+  g += `<polygon class="s-grid" points="${ptsStr([P1(0, 0), P1(1, 0), P1(1, 1), P1(0, 1)])}"/>`;
+  g += arrowS(P1(0, 0), P1(1, 0), 'ar-a', 11) + arrowS(P1(0, 0), P1(0, 1), 'ar-b', 11);
+  g += txt(P1(1, 0)[0], P1(1, 0)[1] + 16, 'a', 'lb-v lb-a') + txt(P1(0, 1)[0] - 12, P1(0, 1)[1] + 4, 'b', 'lb-v lb-b', 'end');
+  g += `<line class="s-walk-a" x1="${n2(P1(0, 0)[0])}" y1="${n2(P1(0, 0)[1])}" x2="${n2(P1(0.15, 0)[0])}" y2="${n2(P1(0.15, 0)[1])}"/>`;
+  g += `<line class="s-walk-b" x1="${n2(P1(0.15, 0)[0])}" y1="${n2(P1(0.15, 0)[1])}" x2="${n2(P1(0.15, 0.35)[0])}" y2="${n2(P1(0.15, 0.35)[1])}"/>`;
+  g += txt(P1(0.075, 0)[0], P1(0, 0)[1] + 16, '0.15', 'lb-n lb-a');
+  g += txt(P1(0.15, 0.17)[0] + 8, P1(0.15, 0.17)[1], '0.35', 'lb-n lb-b', 'start');
+  g += dot2(P1(0.15, 0.35), 'pt', 5) + txt(P1(0.15, 0.35)[0] + 10, P1(0.15, 0.35)[1] - 12, 'P (0.15, 0.35)', 'lb-n', 'start');
+  g += dot2(P1(0, 0), 'pt', 4) + txt(O1[0] - 8, O1[1] + 14, 'O', 'lb-s', 'end');
+  // 右
+  g += `<polygon class="s-grid" points="${ptsStr([P2(-1, 0), P2(0, 0), P2(0, 1), P2(-1, 1)])}"/>`;
+  g += arrowS(P2(0, 0), P2(0, 1), 'ar-a', 11) + arrowS(P2(0, 0), P2(-1, 0), 'ar-b', 11);
+  g += txt(P2(0, 1)[0] - 12, P2(0, 1)[1] + 6, 'a 转到了 b 的方向', 'lb-v lb-a', 'end');
+  g += txt(P2(-1, 0)[0] + 4, P2(-1, 0)[1] + 18, 'b 转到了 −a', 'lb-v lb-b', 'start');
+  g += `<line class="s-walk-a" x1="${n2(P2(0, 0)[0])}" y1="${n2(P2(0, 0)[1])}" x2="${n2(P2(0, 0.15)[0])}" y2="${n2(P2(0, 0.15)[1])}"/>`;
+  g += `<line class="s-walk-b" x1="${n2(P2(0, 0.15)[0])}" y1="${n2(P2(0, 0.15)[1])}" x2="${n2(P2(-0.35, 0.15)[0])}" y2="${n2(P2(-0.35, 0.15)[1])}"/>`;
+  g += txt(P2(0, 0.075)[0] + 8, P2(0, 0.075)[1], '0.15', 'lb-n lb-a', 'start');
+  g += txt(P2(-0.175, 0.15)[0], P2(-0.175, 0.15)[1] - 12, '0.35', 'lb-n lb-b');
+  // 原来的 P（淡）和转过去的弧
+  const Pr = P2(0.15, 0.35); g += dot2(Pr, 'pt-g', 4);
+  const r = Math.hypot(0.15, 0.35) * s, a0 = Math.atan2(0.35, 0.15) / D;
+  g += arcArrow(O2, r, a0 + 4, a0 + 86, 'ar-k', 7);
+  g += txt(O2[0] + 0.24 * s, O2[1] - 0.42 * s, '90°', 'lb-n');
+  g += dot2(P2(-0.35, 0.15), 'pt-c', 5) + txt(P2(-0.35, 0.15)[0] - 8, P2(-0.35, 0.15)[1] - 16, "P′ (−0.35, 0.15)", 'lb-n lb-r', 'end');
+  g += dot2(P2(0, 0), 'pt', 4) + txt(O2[0] + 8, O2[1] + 14, 'O', 'lb-s', 'start');
+  return svg2(W, H, g, '4⁺ 把基矢一起转');
+};
+
+/* (b) 六角基矢转动 */
+F.q2hxb = () => {
+  const s = 92, W = 540, H = 250, C1 = [135, 135], C2 = [405, 150];
+  const Q = (C, v) => [C[0] + v[0] * s, C[1] - v[1] * s];
+  const A = cart2(LHX, [1, 0]), B = cart2(LHX, [0, 1]), M = cart2(LHX, [-1, -1]), AB = cart2(LHX, [1, 1]), nA = cart2(LHX, [-1, 0]);
+  let g = '';
+  g += txt(C1[0], 16, '3⁺：每次转 120°', 'lb');
+  g += arrowS(C1, Q(C1, A), 'ar-a', 11) + arrowS(C1, Q(C1, B), 'ar-b', 11) + arrowS(C1, Q(C1, M), 'ar-p', 11);
+  g += txt(Q(C1, A)[0] + 8, Q(C1, A)[1] + 4, 'a', 'lb-v lb-a', 'start');
+  g += txt(Q(C1, B)[0] - 6, Q(C1, B)[1] - 8, 'b', 'lb-v lb-b', 'end');
+  g += txt(Q(C1, M)[0] - 4, Q(C1, M)[1] + 16, '−a − b', 'lb-v lb-p', 'end');
+  g += arcArrow(C1, 40, 8, 112) + arcArrow(C1, 40, 128, 232);
+  g += txt(C1[0] + 30, C1[1] - 40, '120°', 'lb-n', 'start') + txt(C1[0] - 56, C1[1] + 8, '120°', 'lb-n', 'end');
+  g += symN(C1, 3, 6);
+  g += txt(C2[0], 16, '6⁺：每次转 60°', 'lb');
+  g += arrowS(C2, Q(C2, A), 'ar-a', 11) + arrowS(C2, Q(C2, B), 'ar-b', 11);
+  g += arrowS(C2, Q(C2, AB), 'ar-a', 11) + arrowS(C2, Q(C2, nA), 'ar-b', 11);
+  g += txt(Q(C2, A)[0] + 8, Q(C2, A)[1] + 4, 'a', 'lb-v lb-a', 'start');
+  g += txt(Q(C2, AB)[0] + 6, Q(C2, AB)[1] - 6, 'a + b', 'lb-v lb-a', 'start');
+  g += txt(Q(C2, B)[0] - 6, Q(C2, B)[1] - 8, 'b', 'lb-v lb-b', 'end');
+  g += txt(Q(C2, nA)[0] - 6, Q(C2, nA)[1] + 4, '−a', 'lb-v lb-b', 'end');
+  g += arcArrow(C2, 44, 6, 54) + arcArrow(C2, 44, 126, 174);
+  g += txt(C2[0] + 48, C2[1] - 22, '60°', 'lb-n', 'start') + txt(C2[0] - 48, C2[1] - 22, '60°', 'lb-n', 'end');
+  g += symN(C2, 6, 6);
+  return svg2(W, H, g, '六角基矢转 120° 和 60°');
+};
+
+/* 一步一步的图 */
+const ST = {};
+function latticeBase(L, st, xr, yr) {
+  let g = '';
+  for (let i = xr[0]; i <= xr[1]; i++) g += ln2(st.P(...cart2(L, [i, yr[0] - 1])), st.P(...cart2(L, [i, yr[1] + 1])), 's-grid');
+  for (let j = yr[0]; j <= yr[1]; j++) g += ln2(st.P(...cart2(L, [xr[0] - 1, j])), st.P(...cart2(L, [xr[1] + 1, j])), 's-grid');
+  const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(f => st.P(...cart2(L, f)));
+  g += `<polygon class="f-cell" points="${ptsStr(cell)}"/><polygon class="s-cellq" points="${ptsStr(cell)}"/>`;
+  for (let i = xr[0]; i <= xr[1]; i++) for (let j = yr[0]; j <= yr[1]; j++) g += dot2(st.P(...cart2(L, [i, j])), 'pt-g', 3.2);
+  return g;
+}
+function drawRotSet(L, st, list, opt) {
+  // list: [{f, ang, cls}]；opt.moved：搬回胞内
+  const O = st.P(0, 0);
+  let g = '', labs = '';
+  if (!opt.moved) {
+    if (opt.circle) { const r = Math.hypot(...cart2(L, list[0].f)) * opt.s; g += `<circle class="s-dash" cx="${n2(O[0])}" cy="${n2(O[1])}" r="${n2(r)}"/>`; }
+    (opt.arcs || []).forEach(([a0, a1, lab]) => {
+      const r = Math.hypot(...cart2(L, list[0].f)) * opt.s * 0.55;
+      g += arcArrow(O, r, a0 + 5, a1 - 5, 'ar-k', 6);
+      if (lab) { const m = (a0 + a1) / 2 * D; labs += txt(O[0] + (r + 14) * Math.cos(m), O[1] - (r + 14) * Math.sin(m), lab, 'lb-n'); }
+    });
+    list.forEach(p => {
+      const S = st.P(...cart2(L, p.f));
+      g += glyphF(S, p.ang, p.fcls) + dot2(S, p.cls, 4.2);
+      labs += radLab(S, O, fmtp(p.f), 'lb-n ' + p.lcls, 22, opt.W);
+    });
+  } else {
+    const Cc = st.P(...cart2(L, [0.5, 0.5]));
+    list.forEach(p => {
+      const S = st.P(...cart2(L, p.f)), w = [wrap1(p.f[0]), wrap1(p.f[1])], T = st.P(...cart2(L, w));
+      const moved = Math.abs(w[0] - p.f[0]) > 1e-6 || Math.abs(w[1] - p.f[1]) > 1e-6;
+      if (moved) { g += glyphF(S, p.ang, 'f') + dot2(S, 'pt-fade', 3.6) + arrowS(S, T, 'ar-r', 8); }
+      g += glyphF(T, p.ang, p.fcls) + dot2(T, p.cls, 4.2);
+      labs += radLab(T, Cc, fmtp(w), 'lb-n ' + p.lcls, 21, opt.W);
+    });
+  }
+  return g + labs;
+}
+function mountStep(el, spec) {
+  const fig = document.createElement('div'); fig.className = 'fig';
+  const bar = document.createElement('div'); bar.className = 'ctrls';
+  el.appendChild(fig); el.appendChild(bar);
+  let cur = spec.init ?? spec.states.length - 1;
+  const btns = spec.states.map((lab, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = lab;
+    b.addEventListener('click', () => { cur = i; draw(); }); bar.appendChild(b); return b;
+  });
+  const draw = () => { fig.innerHTML = spec.draw(cur); btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur))); };
+  draw();
+}
+
+ST.q2sq = {
+  states: ['原来的点', '转 90°', '转 180°', '转 270°', '搬回胞内'],
+  draw(k) {
+    const s = 250, st = stage2(-0.85, 1.12, -0.75, 1.12, s, 14);
+    const x = 0.15, y = 0.35;
+    const all = [[x, y], [-y, x], [-x, -y], [y, -x]].map((f, i) => ({ f, ang: 90 * i, cls: i ? 'pt-c' : 'pt', fcls: i ? 'r' : '', lcls: i ? 'lb-r' : '' }));
+    let g = latticeBase(LSQ, st, [-1, 2], [-1, 2]);
+    const O = st.P(0, 0);
+    g += arrowS(O, st.P(1, 0), 'ar-a', 10) + arrowS(O, st.P(0, 1), 'ar-b', 10);
+    g += txt(st.P(0.9, 0)[0], st.P(0.9, 0)[1] + 16, 'a', 'lb-v lb-a') + txt(st.P(0, 0.62)[0] - 10, st.P(0, 0.62)[1], 'b', 'lb-v lb-b', 'end');
+    const n = Math.min(k, 3) + 1, list = all.slice(0, n);
+    const arcs = [];
+    for (let i = 1; i < n; i++) arcs.push([angOf(LSQ, all[i - 1].f), angOf(LSQ, all[i - 1].f) + 90, i === 1 ? '90°' : '']);
+    g += drawRotSet(LSQ, st, k === 4 ? all : list, { moved: k === 4, circle: k > 0 && k < 4, arcs, s, W: st.W });
+    g += symN(O, 4, 7);
+    return svg2(st.W, st.H, g, 'p4 里点 (0.15, 0.35) 的 4 个等效位置');
+  },
+};
+
+ST.q2hx = {
+  states: ['原来的点', '3 次：转 120°、240°', '6 次：每次转 60°', '搬回胞内'],
+  draw(k) {
+    const s = 290, st = stage2(-0.7, 1.1, -0.45, 0.98, s, 14);
+    const x = 0.1, y = 0.3;
+    const seq = [[x, y], [x - y, x], [-y, x - y], [-x, -y], [-x + y, -x], [y, -x + y]];
+    const all = seq.map((f, i) => ({ f, ang: 60 * i, cls: i % 2 ? 'pt-o' : (i ? 'pt-b' : 'pt'), fcls: i % 2 ? 'o' : (i ? 'b' : ''), lcls: i % 2 ? 'lb-a' : (i ? 'lb-c' : '') }));
+    let g = latticeBase(LHX, st, [-1, 2], [-1, 2]);
+    const O = st.P(0, 0);
+    g += arrowS(O, st.P(...cart2(LHX, [1, 0])), 'ar-a', 10) + arrowS(O, st.P(...cart2(LHX, [0, 1])), 'ar-b', 10);
+    let p = st.P(...cart2(LHX, [0.9, 0])); g += txt(p[0], p[1] + 16, 'a', 'lb-v lb-a');
+    p = st.P(...cart2(LHX, [0, 0.6])); g += txt(p[0] - 10, p[1], 'b', 'lb-v lb-b', 'end');
+    let list, arcs = [];
+    const a0 = angOf(LHX, seq[0]);
+    if (k === 0) list = [all[0]];
+    else if (k === 1) { list = [all[0], all[2], all[4]]; arcs = [[a0, a0 + 120, '120°'], [a0 + 120, a0 + 240, '']]; }
+    else { list = all; for (let i = 0; i < 5; i++) arcs.push([a0 + 60 * i, a0 + 60 * (i + 1), i === 0 ? '60°' : '']); }
+    g += drawRotSet(LHX, st, list, { moved: k === 3, circle: k > 0 && k < 3, arcs, s, W: st.W });
+    g += symN(O, k >= 2 ? 6 : 3, 7);
+    return svg2(st.W, st.H, g, '六角坐标点 (0.1, 0.3) 的 3 次、6 次等效位置');
+  },
+};
+
+ST.q2c = {
+  states: ['平移法', '对比：绕原点转'], init: 0,
+  draw(k) {
+    const s = 300, st = stage2(-0.52, 1.1, -0.12, 1.08, s, 14);
+    let g = '';
+    const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(f => st.P(...f));
+    g += ln2(st.P(-0.52, 0), st.P(0, 0), 's-grid') + ln2(st.P(-0.52, 1), st.P(0, 1), 's-grid');
+    g += `<polygon class="f-cell" points="${ptsStr(cell)}"/><polygon class="s-cellq" points="${ptsStr(cell)}"/>`;
+    [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(f => g += dot2(st.P(...f), 'pt-g', 3.2));
+    const C = st.P(0.5, 0.5), P = st.P(0.1, 0.3), Pp = st.P(0.7, 0.1);
+    if (k === 1) {
+      const O = st.P(0, 0), Pq = st.P(-0.3, 0.1), r = Math.hypot(0.1, 0.3) * s;
+      g += arcArrow(O, r, Math.atan2(0.3, 0.1) / D + 3, Math.atan2(0.1, -0.3) / D - 3, 'ar-k', 7);
+      g += dot2(Pq, 'pt-o', 4.5) + txt(Pq[0], Pq[1] + 20, '(−0.3, 0.1)', 'lb-n lb-a');
+      g += txt(Pq[0] - 4, Pq[1] - 46, '绕原点 4⁺', 'lb-s', 'middle');
+      g += arrowS([Pq[0] + 6, Pq[1] + 4], [Pp[0] - 8, Pp[1] + 4], 'ar-r', 9);
+      g += txt((Pq[0] + Pp[0]) / 2, Pq[1] + 44, 'x 加 1（平移一个胞），到了同一个点', 'lb-s lb-r');
+      g += symN(O, 4, 6);
+    }
+    g += arrowS(C, P, 'ar-p', 10) + arrowS(C, Pp, 'ar-p', 10);
+    g += arcArrow(C, 40, Math.atan2(-0.2, -0.4) / D + 4, Math.atan2(-0.2, -0.4) / D + 86, 'ar-k', 7);
+    g += txt(C[0] - 4, C[1] + 58, '转 90°', 'lb-n', 'middle');
+    let m = [(C[0] + P[0]) / 2, (C[1] + P[1]) / 2]; g += txt(m[0] - 6, m[1] - 12, '(−0.4, −0.2)', 'lb-n lb-p', 'end');
+    m = [(C[0] + Pp[0]) / 2, (C[1] + Pp[1]) / 2]; g += txt(m[0] + 10, m[1] - 4, '(0.2, −0.4)', 'lb-n lb-p', 'start');
+    g += dot2(P, 'pt', 5) + txt(P[0] - 10, P[1] + 18, 'P (0.1, 0.3)', 'lb-n', 'end');
+    g += dot2(Pp, 'pt-c', 5) + txt(Pp[0] + 12, Pp[1] - 12, "P′ (0.7, 0.1)", 'lb-n lb-r', 'start');
+    g += symN(C, 4, 7) + txt(C[0] + 12, C[1] - 14, '4⁺ 轴 (½, ½)', 'lb-s', 'start');
+    return svg2(st.W, st.H, g, '绕 (½, ½) 转 90°');
+  },
+};
+
+
+/* ---------- Q3 点群 ---------- */
+const mul2 = (M, p) => [M[0][0] * p[0] + M[0][1] * p[1], M[1][0] * p[0] + M[1][1] * p[1]];
+const ROT2 = deg => { const c = Math.cos(deg * D), s = Math.sin(deg * D); return [[c, -s], [s, c]]; };
+const MIR2 = deg => { const c = Math.cos(2 * deg * D), s = Math.sin(2 * deg * D); return [[c, s], [s, -c]]; }; // 镜线和 x 轴夹 deg
+// 世界坐标里的 F：先在 base 位置画好，再整体乘矩阵 M（镜像会自动变成反写的 F）
+function fWorld(P, base, M, cls) {
+  const tr = q => P(...mul2(M, q));
+  return `<polyline class="s-F ${cls}" points="${ptsStr(base.stem.map(tr))}"/><polyline class="s-F ${cls}" points="${ptsStr(base.bar.map(tr))}"/>`;
+}
+function fBase(anchor, h, up = 90) {
+  const u = [Math.cos(up * D), Math.sin(up * D)], r = [u[1], -u[0]];
+  const at = (dx, dy) => [anchor[0] + r[0] * dx + u[0] * dy, anchor[1] + r[1] * dx + u[1] * dy];
+  const x0 = -0.31 * h;
+  return { stem: [at(x0, 0), at(x0, h), at(x0 + 0.62 * h, h)], bar: [at(x0, 0.55 * h), at(x0 + 0.46 * h, 0.55 * h)], anchor };
+}
+const ob = s => `<span class="ob">${s}</span>`;
+// 弧线 + 末端箭头（箭头方向取末端切线，小半径也看得清）
+function arcHead(C, r, a0, a1, h = 9) {
+  const pts = [];
+  for (let i = 0; i <= 36; i++) { const t = (a0 + (a1 - a0) * i / 36) * D; pts.push([C[0] + r * Math.cos(t), C[1] - r * Math.sin(t)]); }
+  const t = a1 * D, sg = Math.sign(a1 - a0), E = pts[pts.length - 1];
+  const ux = -Math.sin(t) * sg, uy = -Math.cos(t) * sg, w = h * 0.42, bx = E[0] - ux * h, by = E[1] - uy * h;
+  return `<polyline class="s-arc" points="${ptsStr(pts)}"/><polygon class="ar-k" points="${n2(E[0] + ux * 2)},${n2(E[1] + uy * 2)} ${n2(bx - uy * w)},${n2(by + ux * w)} ${n2(bx + uy * w)},${n2(by - ux * w)}"/>`;
+}
+
+ST.q3sq = {
+  states: ['不动 1', '转 90°', '转 180°', '转 270°', '竖线 m', '横线 m', '对角 m（y = x）', '另一条对角 m', '全部 8 个'],
+  init: 0,
+  draw(k) {
+    const s = 128, st = stage2(-1.42, 1.42, -1.42, 1.42, s, 10), P = st.P;
+    const base = fBase([0.62, 0.08], 0.28);
+    const ops = [
+      { M: ROT2(0), t: 'rot', cap: `1（恒等）：什么都不做，(x, y) → (x, y)` },
+      { M: ROT2(90), t: 'rot', a: 90, cap: `4⁺：绕中心逆时针转 90°，(x, y) → (${ob('y')}, x)` },
+      { M: ROT2(180), t: 'rot', a: 180, cap: `2：转 180°，(x, y) → (${ob('x')}, ${ob('y')})` },
+      { M: ROT2(270), t: 'rot', a: -90, cap: `4⁻：逆时针转 270°，就是顺时针转 90°，(x, y) → (y, ${ob('x')})` },
+      { M: MIR2(90), t: 'mir', m: 90, cap: `m@x=0：沿竖线翻过来，(x, y) → (${ob('x')}, y)` },
+      { M: MIR2(0), t: 'mir', m: 0, cap: `m@y=0：沿横线翻过来，(x, y) → (x, ${ob('y')})` },
+      { M: MIR2(45), t: 'mir', m: 45, cap: `m@y=x：沿对角线翻过来，(x, y) → (y, x)` },
+      { M: MIR2(135), t: 'mir', m: 135, cap: `m@y=${ob('x')}：沿另一条对角线翻过来，(x, y) → (${ob('y')}, ${ob('x')})` },
+    ];
+    const sq = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(p => P(...p));
+    let g = poly2(sq, 'f-cell') + poly2(sq, 's-cellq');
+    // 坐标轴（细）
+    g += arrowS(P(-1.32, 0), P(1.36, 0), 'ar-g', 7) + arrowS(P(0, -1.32), P(0, 1.36), 'ar-g', 7);
+    g += txt(P(1.36, 0)[0] - 2, P(1.36, 0)[1] + 13, 'x', 'lb-s', 'end') + txt(P(0, 1.36)[0] + 8, P(0, 1.36)[1] + 4, 'y', 'lb-s', 'start');
+    const mline = deg => { const u = [Math.cos(deg * D), Math.sin(deg * D)], L = deg % 90 ? 1.32 : 1.2; return ln2(P(-u[0] * L, -u[1] * L), P(u[0] * L, u[1] * L), 's-mir'); };
+    const A0 = P(...base.anchor);
+    const one = (op, cls) => fWorld(P, base, op.M, cls);
+    if (k < 8) {
+      const op = ops[k];
+      if (op.t === 'mir') {
+        g += mline(op.m);
+        const B = P(...mul2(op.M, base.anchor));
+        g += ln2(A0, B, 's-dash');
+      }
+      if (op.t === 'rot' && op.a) {
+        const r = Math.hypot(...base.anchor) * s, a0 = Math.atan2(base.anchor[1], base.anchor[0]) / D;
+        g += arcHead(P(0, 0), r * 0.62, op.a > 0 ? a0 + 6 : a0 - 6, op.a > 0 ? a0 + op.a - 6 : a0 + op.a + 6);
+      }
+      if (k > 0) g += one(op, op.t === 'rot' ? 'r' : 'o');
+      g += one(ops[0], '');
+      if (op.t === 'rot' || k === 0) g += symN(P(0, 0), 4, 7);
+      g += txt(A0[0] + 16, A0[1] - 24, '原来的 F', 'lb-s', 'start');
+    } else {
+      [0, 45, 90, 135].forEach(m => g += mline(m));
+      ops.forEach((op, i) => g += one(op, i === 0 ? '' : op.t === 'rot' ? 'r' : 'o'));
+      g += symN(P(0, 0), 4, 7);
+    }
+    const cap = k < 8 ? ops[k].cap : '8 个操作：黑 1 个（原来的）、红 3 个（转出来的）、橙 4 个（翻出来的）';
+    return svg2(st.W, st.H, g, '正方形的对称操作') + `<p class="stepcap">${cap}</p>`;
+  },
+};
+
+/* 10 个二维点群 */
+F.q3pg10 = () => {
+  const list = [['1', 1, false], ['m', 1, true], ['2', 2, false], ['2mm', 2, true], ['3', 3, false], ['3m', 3, true], ['4', 4, false], ['4mm', 4, true], ['6', 6, false], ['6mm', 6, true]];
+  const S = 140, C = S / 2, R = 56, r0 = 27, h = 13;
+  const P = (x, y) => [C + x, C - y];
+  let out = '<div class="pg10">';
+  list.forEach(([name, n, mir]) => {
+    const a0 = n % 2 ? 90 : 0;              // 第一条镜线的方向
+    let th = mir ? a0 + 90 / n : 60;        // 原来那个 F 放在两条镜线中间
+    if (name === 'm') th = 0;
+    const base = fBase([r0 * Math.cos(th * D), r0 * Math.sin(th * D)], h, th);
+    let g = `<circle class="s-pgc" cx="${C}" cy="${C}" r="${R}"/>`;
+    if (mir) for (let i = 0; i < n; i++) { const a = (a0 + 180 * i / n) * D; g += ln2(P(-R * Math.cos(a), -R * Math.sin(a)), P(R * Math.cos(a), R * Math.sin(a)), 's-mir'); }
+    for (let i = 0; i < n; i++) g += fWorld(P, base, ROT2(360 * i / n), '');
+    if (mir) for (let i = 0; i < n; i++) g += fWorld(P, base, MIR2(a0 + 180 * i / n), 'o');
+    if (n > 1) g += symN(P(0, 0), n, 6.5);
+    const ord = n * (mir ? 2 : 1);
+    out += `<div class="pgc">${svg2(S, S, g, `点群 ${name}，${ord} 个等效位置`)}<div class="pgn">${name}</div><div class="pgo">阶 ${ord}</div></div>`;
+  });
+  return out + '</div>';
+};
+
+/* H₂O：mm2 */
+S3.q3h2o = () => {
+  const X = 1.15, Y = 0.95, Z0 = -0.9, Z1 = 0.95;
+  const O = [0, 0, 0.25], H1 = [0.76, 0, -0.34], H2 = [-0.76, 0, -0.34];
+  const rect = (a, b, c, d) => [a, b, c, d];
+  return {
+    W: 380, H: 320, az: 32, el: 16, zoom: 1.08, pad: 16, gpos: 'tr', alt: '水分子和它的 2 次轴、两个镜面',
+    bound: [[-X, 0, Z0], [X, 0, Z1], [0, -Y, Z0], [0, Y, Z1], [X, 0, Z0], [-X, 0, Z1]],
+    faces: [
+      { pts: rect([0, 0, Z0], [X, 0, Z0], [X, 0, Z1], [0, 0, Z1]), cls: 'f-mA' },
+      { pts: rect([0, 0, Z0], [-X, 0, Z0], [-X, 0, Z1], [0, 0, Z1]), cls: 'f-mA' },
+      { pts: rect([0, 0, Z0], [0, Y, Z0], [0, Y, Z1], [0, 0, Z1]), cls: 'f-mB' },
+      { pts: rect([0, 0, Z0], [0, -Y, Z0], [0, -Y, Z1], [0, 0, Z1]), cls: 'f-mB' },
+    ],
+    lines: [
+      { a: [0, 0, Z0 - 0.2], b: [0, 0, Z1 + 0.22], cls: 's-axis2', label: '2 次轴', lcls: 'lb-s lb-r', dy: -12 },
+      { a: O, b: H1, cls: 's-bond' }, { a: O, b: H2, cls: 's-bond' },
+    ],
+    pts: [{ p: O, cls: 'pt-c', r: 12 }, { p: H1, cls: 'pt-h', r: 8 }, { p: H2, cls: 'pt-h', r: 8 }],
+    labels: [
+      { p: O, text: 'O', cls: 'lb-r', dx: 20, dy: -12 },
+      { p: H1, text: 'H', cls: '', dx: 0, dy: 20 }, { p: H2, text: 'H', cls: '', dx: 0, dy: 20 },
+      { p: [X, 0, Z0], text: '分子平面 m', cls: 'lb-s lb-c', dx: 0, dy: 16 },
+      { p: [0, -Y, Z1], text: '垂直的 m', cls: 'lb-s lb-b', dx: 0, dy: -12 },
+    ],
+  };
+};
+
+
+/* ---------- Q4 滑移 g ---------- */
+// 用一个函数把 F 的每个点搬到新位置（翻、挪都行）
+function fMap(P, base, fn, cls) {
+  const tr = q => P(...fn(q));
+  return `<polyline class="s-F ${cls}" points="${ptsStr(base.stem.map(tr))}"/><polyline class="s-F ${cls}" points="${ptsStr(base.bar.map(tr))}"/>`;
+}
+const olT = s => `<tspan style="text-decoration:overline">${s}</tspan>`;
+const idF = q => q;
+
+ST.q4walk = {
+  states: ['一串脚印', '① 只翻', '② 再挪 ½', '③ 连做两次'],
+  init: 0,
+  draw(k) {
+    const s = 125, st = stage2(-0.85, 1.2, -0.2, 2.15, s, 10), P = st.P;
+    const base = fBase([0.28, 0.1], 0.3);
+    const R = j => q => [q[0], q[1] + j];                 // 右脚：平移 j
+    const L = j => q => [-q[0], q[1] + 0.5 + j];          // 左脚：滑移
+    const mir = q => [-q[0], q[1]];
+    const pat = [R(0), L(0), R(1), L(1)];
+    let g = ln2(P(0, -0.2), P(0, 2.15), 's-glide');
+    [0, 0.5, 1, 1.5, 2].forEach((y, i) => {
+      g += ln2(P(-0.04, y), P(0.04, y), 's-tick');
+      g += txt(P(0.07, y)[0], P(0.07, y)[1], ['0', '½', '1', '1½', '2'][i], 'lb-n', 'start');
+    });
+    g += txt(P(-0.06, 2.08)[0], P(-0.06, 2.08)[1], 'x = 0', 'lb-n', 'end');
+    const A = q => P(...q(base.anchor));
+    let cap = '';
+    if (k === 0) {
+      pat.forEach(fn => g += fMap(P, base, fn, ''));
+      cap = '正 F 和反 F 左右交替往上走。沿虚线对折，左右对不上，所以它<b>不是镜线</b>。';
+    } else {
+      pat.forEach(fn => g += fMap(P, base, fn, 'f'));
+      g += fMap(P, base, idF, '');
+      if (k === 1) {
+        g += ln2(A(idF), A(mir), 's-dash');
+        g += fMap(P, base, mir, 'o');
+        g += txt(P(-0.1, -0.06)[0], P(-0.1, -0.06)[1], '这里没有 F', 'lb-s lb-r', 'end');
+        cap = `① 只沿 x = 0 翻：(x, y) → (${ob('x')}, y)。翻到的地方是空的，对不上。`;
+      } else if (k === 2) {
+        g += fMap(P, base, mir, 'f');
+        g += arrowS(P(-0.52, 0.2), P(-0.52, 0.72), 'ar-r', 9);
+        g += txt(P(-0.58, 0.46)[0], P(-0.58, 0.46)[1], '挪 ½', 'lb-s lb-r', 'end');
+        g += fMap(P, base, L(0), 'o');
+        g += txt(P(-0.28, 1.0)[0], P(-0.28, 1.0)[1], '重合', 'lb-s lb-a');
+        cap = `② 翻完再沿线往上挪 ½：→ (${ob('x')}, ½+y)。正好落在一个反 F 上，重合了。<b>「翻 + 挪 ½」这一个动作就是滑移 g@x=0</b>（沿 <span class="v">b</span> 滑 ½）。`;
+      } else {
+        g += fMap(P, base, L(0), 'o') + fMap(P, base, R(1), 'r');
+        g += arrowS(P(0.14, 0.3), P(-0.14, 0.7), 'ar-p', 9) + arrowS(P(-0.14, 0.8), P(0.14, 1.2), 'ar-p', 9);
+        g += txt(P(-0.1, 0.42)[0], P(-0.1, 0.42)[1], 'g', 'lb-v lb-p', 'end') + txt(P(-0.1, 1.08)[0], P(-0.1, 1.08)[1], 'g', 'lb-v lb-p', 'end');
+        g += arrowS(P(0.55, 0.25), P(0.55, 1.25), 'ar-k', 8) + arrowS(P(0.55, 1.25), P(0.55, 0.25), 'ar-k', 8);
+        g += txt(P(0.61, 0.75)[0], P(0.61, 0.75)[1], '= 平移 1', 'lb-s', 'start');
+        cap = `③ 连做两次：(x, y) → (${ob('x')}, ½+y) → (x, 1+y)。翻两次等于没翻，挪了 ½ + ½ = 1 个周期。所以每次只能挪<b>半个周期</b>。`;
+      }
+    }
+    return svg2(st.W, st.H, g, '滑移：一串脚印') + `<p class="stepcap">${cap}</p>`;
+  },
+};
+
+ST.q4cm = {
+  states: ['cm 的胞', '① 关于 x = 0 翻', '② 加心平移', '换个看法：A 直接到 B', '胞里全部'],
+  init: 0,
+  draw(k) {
+    const kb = 1.25, s = 215, st = stage2(-0.45, 1.12, -0.1 * kb, 1.1 * kb, s, 10);
+    const P = (x, y) => st.P(x, y);                 // 笛卡尔（b 方向乘 kb）
+    const Q = (fx, fy) => st.P(fx, fy * kb);        // 分数坐标
+    const base = fBase([0.12, 0.2 * kb], 0.14);
+    const mir0 = q => [-q[0], q[1]], tC = q => [q[0] + 0.5, q[1] + 0.5 * kb];
+    const Bf = q => tC(mir0(q)), Cf = q => [0.5 - q[0], q[1]];
+    const at = fn => P(...fn(base.anchor));
+    let g = poly2([[0, 0], [1, 0], [1, 1], [0, 1]].map(f => Q(...f)), 'f-cell') + poly2([[0, 0], [1, 0], [1, 1], [0, 1]].map(f => Q(...f)), 's-cellq');
+    [0, 0.5, 1].forEach(x => g += ln2(Q(x, -0.1), Q(x, 1.1), 's-mir'));
+    if (k >= 3) [0.25, 0.75].filter(x => k === 4 || x === 0.25).forEach(x => g += ln2(Q(x, -0.1), Q(x, 1.1), 's-glide'));
+    [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]].forEach(f => g += dot2(Q(...f), 'pt-ringb', 5.5));
+    const bl = [['m@x=0', 0], ['m@x=½', 0.5], ['m@x=1', 1]];
+    if (k >= 3) bl.push(['g@x=¼', 0.25]);
+    if (k === 4) bl.push(['g@x=¾', 0.75]);
+    bl.forEach(([t, x]) => g += txt(Q(x, -0.06)[0], Q(x, -0.06)[1], t, 'lb-n' + (t[0] === 'g' ? ' lb-a' : '')));
+    const labA = () => txt(at(idF)[0] - 10, at(idF)[1] + 15, 'A (x, y)', 'lb-n', 'start');
+    let cap = '';
+    if (k === 0) {
+      g += fMap(P, base, idF, '') + labA();
+      cap = 'cm：有心的矩形胞，心平移 +(½, ½)。镜线 m@x=0、½（实线）。原子 A 在 (x, y)。';
+    } else if (k === 1 || k === 2) {
+      g += ln2(at(idF), at(mir0), 's-dash');
+      g += fMap(P, base, idF, '') + labA();
+      g += fMap(P, base, mir0, k === 1 ? 'o' : 'f');
+      g += txt(at(mir0)[0] + 10, at(mir0)[1] + 15, `A′ (${olT('x')}, y)`, 'lb-n lb-a', 'end');
+      if (k === 1) cap = `① A —m@x=0→ A′ (${ob('x')}, y)。翻成了反 F，跑到了胞外，没关系。`;
+      else {
+        g += arrowS(at(mir0), at(Bf), 'ar-p', 10);
+        const m = [(at(mir0)[0] + at(Bf)[0]) / 2, (at(mir0)[1] + at(Bf)[1]) / 2];
+        g += txt(m[0] - 8, m[1] - 4, '+(½, ½)', 'lb-n lb-p', 'end');
+        g += fMap(P, base, Bf, 'o') + txt(at(Bf)[0] + 6, at(Bf)[1] + 14, 'B (½−x, ½+y)', 'lb-n lb-a', 'start');
+        cap = '② A′ —+(½, ½)→ B (½−x, ½+y)。平移不改手性，B 还是反 F。';
+      }
+    } else if (k === 3) {
+      g += fMap(P, base, idF, '') + labA();
+      g += ln2(at(idF), at(Cf), 's-dash');
+      g += fMap(P, base, Cf, 'f') + txt(at(Cf)[0] + 6, at(Cf)[1] + 14, 'C (½−x, y)', 'lb-n', 'start');
+      g += arrowS([at(Cf)[0] + 17, at(Cf)[1] - 32], [at(Bf)[0] + 17, at(Bf)[1] + 2], 'ar-r', 9);
+      g += txt(at(Cf)[0] + 34, (at(Cf)[1] + at(Bf)[1]) / 2 + 18, '挪 ½', 'lb-s lb-r', 'start');
+      g += fMap(P, base, Bf, 'o') + txt(at(Bf)[0] + 6, at(Bf)[1] + 14, 'B (½−x, ½+y)', 'lb-n lb-a', 'start');
+      cap = 'A 到 B 也可以这样走：先关于 x = ¼ 翻到 C (½−x, y)，再沿 <span class="v">b</span> 挪 ½ 到 B。这正是 <b>g@x=¼</b> 的公式。这条线是镜线和心平移「合成」出来的。';
+    } else {
+      const ups = [idF, tC], downs = [q => [1 - q[0], q[1]], Bf];
+      ups.forEach(fn => g += fMap(P, base, fn, ''));
+      downs.forEach(fn => g += fMap(P, base, fn, 'o'));
+      cap = 'cm 的胞里一共 4 个 F（2 正 2 反）。镜线在 x = 0、½，滑移线在 x = ¼、¾，一条夹一条。';
+    }
+    return svg2(st.W, st.H, g, 'cm 里镜线加心平移推出滑移线') + `<p class="stepcap">${cap}</p>`;
+  },
+};
+
+/* 心平移 */
+ST.q4ctr = {
+  states: ['① 阵点', '② 每个阵点放一样的原子', '③ 整体挪 +(½, ½)'],
+  init: 0,
+  draw(k) {
+    const kb = 1.2, s = 165, st = stage2(-0.34, 2.2, -0.2 * kb, 1.32 * kb, s, 10);
+    const Q = (fx, fy) => st.P(fx, fy * kb);
+    const inR = f => f[0] > -0.2 && f[0] < 2.2 && f[1] > -0.2 && f[1] < 1.1;
+    let g = poly2([[0, 0], [1, 0], [1, 1], [0, 1]].map(f => Q(...f)), 'f-cell');
+    g += poly2([[0, 0], [2, 0], [2, 1], [0, 1]].map(f => Q(...f)), 's-cellq') + ln2(Q(1, 0), Q(1, 1), 's-cellq');
+    const corners = [], centers = [];
+    for (let i = 0; i <= 2; i++) for (let j = 0; j <= 1; j++) corners.push([i, j]);
+    for (let i = 0; i < 2; i++) centers.push([i + 0.5, 0.5]);
+    const lat = corners.concat(centers);
+    const base = fBase([-0.15, 0.07 * kb], 0.2);
+    const fAt = (f, cls) => fMap(Q, base, q => [q[0] + f[0], q[1] / kb + f[1]], cls);
+    if (k >= 1) lat.forEach(f => g += fAt(f, k === 2 ? 'f' : ''));
+    if (k === 2) {
+      lat.map(f => [f[0] + 0.5, f[1] + 0.5]).filter(inR).forEach(f => g += fAt(f, 'r'));
+      g += arrowS(Q(0, 0), Q(0.5, 0.5), 'ar-p', 10) + arrowS(Q(0.5, 0.5), Q(1, 1), 'ar-p', 10);
+      g += txt(Q(0.3, 0.17)[0], Q(0.3, 0.17)[1], '+(½, ½)', 'lb-n lb-p', 'start');
+    }
+    lat.forEach(f => g += dot2(Q(...f), 'pt-ringb', 6));
+    g += txt(Q(0.5, 0.5)[0] + 12, Q(0.5, 0.5)[1] + 16, '心 (½, ½)', 'lb-n lb-c', 'start');
+    g += txt(Q(0, 0)[0] + 4, Q(0, 0)[1] + 16, '(0, 0)', 'lb-n', 'start');
+    const caps = [
+      '有心矩形 oc：每个胞 4 个角上有阵点，胞的正中心 (½, ½) 也有一个阵点。角上的和中心的地位完全一样。',
+      '晶体 = 点阵 + 基元：每个阵点旁边放一模一样的原子（用 F 代表）。角上的 F 在 (x, y)，中心的 F 就在 (½+x, ½+y)。',
+      '把整个晶体挪 (½, ½)：角上的 F 跑到中心，中心的 F 跑到下一个胞的角上，每个红 F 都落在一个原来的 F 上，和原来完全重合。所以「挪 (½, ½)」是对称操作，这就是<b>心平移</b>。',
+    ];
+    return svg2(st.W, st.H, g, '有心矩形点阵的心平移') + `<p class="stepcap">${caps[k]}</p>`;
+  },
+};
+
+/* 镜线和滑移线怎么分 */
+F.q4cmp = () => {
+  const W = 190, H = 230, T = 100, h = 26;
+  const P = (x, y) => [W / 2 + x, H - 14 - y];
+  const base = fBase([34, 12], h);
+  const panel = glide => {
+    let g = ln2(P(0, -6), P(0, 212), glide ? 's-glide' : 's-mir');
+    const off = glide ? T / 2 : 0;
+    for (let j = 0; j < 2; j++) {
+      g += fMap(P, base, q => [q[0], q[1] + j * T], '');
+      g += fMap(P, base, q => [-q[0], q[1] + j * T + off], 'o');
+      if (!glide) g += ln2(P(22, 12 + h / 2 + j * T), P(-22, 12 + h / 2 + j * T), 's-dash');
+    }
+    if (glide) {
+      g += arrowS(P(-66, 25), P(-66, 25 + T / 2), 'ar-k', 7) + arrowS(P(-66, 25 + T / 2), P(-66, 25), 'ar-k', 7);
+      g += txt(P(-74, 25 + T / 4)[0], P(-74, 25 + T / 4)[1], '½', 'lb-n', 'end');
+    }
+    const name = glide ? '滑移线 g（虚线）' : '镜线 m（实线）', note = glide ? '一正一反，错开半个周期' : '一正一反，正对着';
+    return `<div class="pgc">${svg2(W, H, g, name)}<div class="pgn">${name}</div><div class="pgo">${note}</div></div>`;
+  };
+  return `<div class="pg2">${panel(false)}${panel(true)}</div>`;
+};
+
+
+/* ---------- Q5 2.8 节练习 ---------- */
+const ellipse2 = (S, cls, sz = 6.5) => `<ellipse class="f-sym ${cls}" cx="${n2(S[0])}" cy="${n2(S[1])}" rx="${n2(sz * 0.6)}" ry="${n2(sz)}"/>`;
+const polyN = (S, n, size, off = 90) => { const pts = []; for (let i = 0; i < n; i++) { const t = (off + 360 * i / n) * D; pts.push([S[0] + size * Math.cos(t), S[1] - size * Math.sin(t)]); } return `<polygon class="f-sym" points="${ptsStr(pts)}"/>`; };
+
+/* 两条镜线夹 30° */
+F.q5ang = () => {
+  const W = 340, H = 275, O = [40, 212];
+  const P = (x, y) => [O[0] + x, O[1] - y];
+  const pol = (r, a) => P(r * Math.cos(a * D), r * Math.sin(a * D));
+  const base = fBase([150 * Math.cos(10 * D), 150 * Math.sin(10 * D)], 24);
+  let g = '';
+  g += ln2(pol(-30, 0), pol(262, 0), 's-mir') + ln2(pol(-30, 30), pol(262, 30), 's-mir');
+  g += txt(pol(268, 0)[0], pol(268, 0)[1], 'm₁', 'lb', 'start') + txt(pol(272, 30)[0], pol(272, 30)[1], 'm₂', 'lb', 'start');
+  g += arc2(O, 46, 0, 30) + txt(pol(62, 15)[0], pol(62, 15)[1], '30°', 'lb-n', 'start');
+  const M1 = MIR2(0), M2 = MIR2(30);
+  const a0 = mul2(M1, base.anchor), a1 = mul2(M2, a0);
+  g += ln2(P(...base.anchor), P(...a0), 's-dash') + ln2(P(...a0), P(...a1), 's-dash');
+  g += fWorld(P, base, [[1, 0], [0, 1]], '') + fWorld(P, base, M1, 'o') + fWorld(P, base, ROT2(60), 'r');
+  g += arcHead(O, 104, 14, 66) + txt(pol(130, 48)[0], pol(130, 48)[1], '转 60°', 'lb-s', 'middle');
+  g += txt(pol(186, 12)[0], pol(186, 12)[1], 'P', 'lb', 'start');
+  g += txt(pol(186, -14)[0], pol(186, -14)[1], 'P′', 'lb lb-a', 'start');
+  g += txt(pol(196, 70)[0], pol(196, 70)[1], 'P″', 'lb lb-r', 'middle');
+  g += polyN(O, 6, 6, 0) + txt(O[0] + 4, O[1] + 22, '交点', 'lb-s', 'middle');
+  return svg2(W, H, g, '两条夹 30° 的镜线连做两次等于转 60°');
+};
+
+/* 点阵的全部对称元素：op → oc */
+ST.q5lat = {
+  states: ['① 胞和阵点', '② 一个阵点上的对称', '③ 镜线每隔半格', '④ 2 次点在中点', '⑤ op 的答案', '⑥ 换成 oc 多出来的'],
+  init: 0,
+  draw(k) {
+    const kb = 0.78, s = 250, st = stage2(-0.32, 1.15, -0.26 * kb, 1.14 * kb, s, 10);
+    const Q = (fx, fy) => st.P(fx, fy * kb);
+    const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(f => Q(...f));
+    let g = poly2(cell, 'f-cell') + poly2(cell, 's-cellq');
+    const V = (x, cls) => ln2(Q(x, -0.12), Q(x, 1.1), cls), Hh = (y, cls) => ln2(Q(-0.12, y), Q(1.1, y), cls);
+    const nw = on => on ? ' nw' : '';
+    const labs = [];
+    const lx = (x, t, red) => labs.push(txt(Q(x, -0.2)[0], Q(x, -0.2)[1], t, 'lb-n' + (red ? ' lb-r' : '')));
+    const ly = (y, t, red) => labs.push(txt(Q(-0.15, y)[0], Q(-0.15, y)[1], t, 'lb-n' + (red ? ' lb-r' : ''), 'end'));
+    const twos = [];
+    if (k >= 1) {
+      g += V(0, 's-mir' + nw(k === 1)) + Hh(0, 's-mir' + nw(k === 1));
+      lx(0, 'x = 0', k === 1); ly(0, 'y = 0', k === 1);
+      twos.push([[0, 0], k === 1]);
+    }
+    if (k >= 2) {
+      g += V(1, 's-mir') + Hh(1, 's-mir') + V(0.5, 's-mir' + nw(k === 2)) + Hh(0.5, 's-mir' + nw(k === 2));
+      lx(0.5, 'x = ½', k === 2); lx(1, 'x = 1'); ly(0.5, 'y = ½', k === 2); ly(1, 'y = 1');
+    }
+    if (k >= 3) {
+      [[1, 0], [0, 1], [1, 1]].forEach(f => twos.push([f, false]));
+      [[0.5, 0], [0, 0.5], [0.5, 0.5], [1, 0.5], [0.5, 1]].forEach(f => twos.push([f, k === 3]));
+    }
+    if (k === 5) {
+      [0.25, 0.75].forEach(c => { g += V(c, 's-glide nw') + Hh(c, 's-glide nw'); });
+      lx(0.25, 'x = ¼', true); lx(0.75, 'x = ¾', true); ly(0.25, 'y = ¼', true); ly(0.75, 'y = ¾', true);
+      [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]].forEach(f => twos.push([f, true]));
+    }
+    const lat = [[0, 0], [1, 0], [0, 1], [1, 1]];
+    if (k === 5) lat.push([0.5, 0.5]);
+    lat.forEach(f => g += dot2(Q(...f), 'pt-ringb', 7));
+    twos.forEach(([f, red]) => g += ellipse2(Q(...f), red ? 'nw' : ''));
+    g += labs.join('');
+    const caps = [
+      'op：矩形胞，a ≠ b，γ = 90°，只有 4 个角上有阵点（4 个角是同一个阵点平移出来的）。',
+      '先只看原点这个阵点：上下翻、左右翻、转 180° 都不变 → m@x=0、m@y=0、2@(0, 0)。这就是点阵的点群 2mm。',
+      '规律 3：镜线 + 平移 1 → 半格处又一条镜线。所以 x = ½、y = ½ 也是镜线。x = 1、y = 1 和 x = 0、y = 0 是同一条，不用另写。',
+      '规律 4：2 次点 + 平移 → 中点又一个 2 次点。(0, 0) 和 (1, 0) 的中点 (½, 0)，和 (0, 1) 的中点 (0, ½)，和 (1, 1) 的中点 (½, ½)。',
+      'op 全部：镜线 x = 0、½ 和 y = 0、½；2 次点 (0, 0)、(½, 0)、(0, ½)、(½, ½)，都在镜线交点上；没有斜的平移，所以没有滑移线。面群 p2mm。',
+      'oc 在胞中心多一个阵点，多一个心平移 (½, ½)。规律 5 → 滑移线 x = ¼、¾ 和 y = ¼、¾；规律 4 → (0, 0) 和心的中点 (¼, ¼) 等也是 2 次点，<b>不在镜线上</b>。这就是 op 比 oc 少的东西。',
+    ];
+    return svg2(st.W, st.H, g, '矩形点阵的对称元素') + `<p class="stepcap">${caps[k]}</p>`;
+  },
+};
+
+/* 画点群 5 和 5m */
+ST.q5draw = {
+  states: ['① 放 1 个 F', '② 每转 72°：点群 5', '③ 加 5 条镜线', '④ 关于镜线翻：5m'],
+  init: 0,
+  draw(k) {
+    const S = 300, C = 150, R = 128, r0 = 62, h = 24, n = 5, a0 = 90, th = a0 + 90 / n;
+    const P = (x, y) => [C + x, C - y];
+    const pol = (r, a) => P(r * Math.cos(a * D), r * Math.sin(a * D));
+    const base = fBase([r0 * Math.cos(th * D), r0 * Math.sin(th * D)], h, th);
+    let g = `<circle class="s-pgc" cx="${C}" cy="${C}" r="${R}"/>`;
+    if (k >= 2) {
+      for (let i = 0; i < n; i++) { const a = a0 + 180 * i / n; g += ln2(pol(-R, a), pol(R, a), 's-mir' + (k === 2 ? ' nw' : '')); }
+      if (k === 2) g += arc2([C, C], 108, a0, a0 + 36) + txt(pol(118, a0 + 18)[0], pol(118, a0 + 18)[1], '36°', 'lb-n lb-r');
+    }
+    g += fWorld(P, base, ROT2(0), '');
+    if (k >= 1) for (let i = 1; i < n; i++) g += fWorld(P, base, ROT2(360 * i / n), 'r');
+    if (k === 1) g += arcHead([C, C], 104, th + 8, th + 64) + txt(pol(116, th + 36)[0], pol(116, th + 36)[1], '72°', 'lb-n');
+    if (k >= 3) for (let i = 0; i < n; i++) g += fWorld(P, base, MIR2(a0 + 180 * i / n), 'o');
+    if (k >= 1) g += polyN([C, C], 5, 7);
+    const caps = [
+      '先画一个圆，圆心是旋转点。在圆里放一个 F，别放在以后要画镜线的地方。',
+      '5 次：每次转 360° ÷ 5 = 72°，转 4 次得到另外 4 个 F，全是正写的。一共 5 个，这就是点群 5（阶 5）。圆心画五边形表示 5 次。',
+      '5m 还要镜线：5 条穿过圆心的直线，相邻夹 180° ÷ 5 = 36°。每个 F 正好夹在两条镜线中间。',
+      '每个 F 关于旁边的镜线翻出一个反 F（橙色）。一共 10 个 F，5 正 5 反，这就是点群 5m（阶 10）。',
+    ];
+    return svg2(S, S, g, '画点群 5 和 5m') + `<p class="stepcap">${caps[k]}</p>`;
+  },
+};
+
+
+/* ---------- Q6 面群符号 ---------- */
+/* 法线 */
+F.q6normal = () => {
+  const W = 320, H = 180, C = [160, 92];
+  const P = (x, y) => [C[0] + x, C[1] - y];
+  const base = fBase([40, -18], 34);
+  let g = ln2(P(0, -80), P(0, 78), 's-mir');
+  g += fMap(P, base, idF, '') + fMap(P, base, q => [-q[0], q[1]], 'o');
+  g += arrowS(P(-26, -40), P(-110, -40), 'ar-a', 10) + arrowS(P(26, -40), P(110, -40), 'ar-a', 10);
+  g += txt(P(118, -40)[0], P(118, -40)[1], '法线 ∥ a', 'lb lb-a', 'start');
+  g += txt(P(8, 70)[0], P(8, 70)[1], '线本身沿 b', 'lb-s', 'start');
+  return svg2(W + 60, H, g, '镜线和它的法线');
+};
+
+/* HM 表的方向 */
+F.q6dirs = () => {
+  const S = 150, C = [75, 72], L = 50;
+  const P = (x, y) => [C[0] + x, C[1] - y];
+  const dbl = (ang, cls) => { const u = [Math.cos(ang * D), Math.sin(ang * D)]; return arrowS(P(0, 0), P(u[0] * L, u[1] * L), cls, 8) + arrowS(P(0, 0), P(-u[0] * L, -u[1] * L), cls, 8); };
+  const lab = (ang, t, cls, r = L + 11) => txt(P(r * Math.cos(ang * D), r * Math.sin(ang * D))[0], P(r * Math.cos(ang * D), r * Math.sin(ang * D))[1], t, 'lb-s ' + cls);
+  const cellOf = (A, B, s) => { const o = [-(A[0] + B[0]) * s / 2, -(A[1] + B[1]) * s / 2]; return poly2([[0, 0], A, [A[0] + B[0], A[1] + B[1]], B].map(v => P(o[0] + v[0] * s, o[1] + v[1] * s)), 's-cellq'); };
+  const panels = [
+    { name: '斜方 mp', note: '只有第 I 位', g: cellOf([1, 0], [0.4, 0.8], 80) },
+    { name: '矩形 op、oc', note: 'II：a　III：b', g: cellOf([1, 0], [0, 0.72], 84) + dbl(0, 'ar-a') + dbl(90, 'ar-b') + lab(14, 'II', 'lb-a', 56) + lab(104, 'III', 'lb-b', 44) },
+    { name: '正方 tp', note: 'II：a、b　III：a ± b', g: cellOf([1, 0], [0, 1], 76) + dbl(0, 'ar-a') + dbl(90, 'ar-a') + dbl(45, 'ar-b') + dbl(135, 'ar-b') + lab(14, 'II', 'lb-a', 56) + lab(58, 'III', 'lb-b', 58) },
+    { name: '六角 hp', note: 'II：a、b、a+b　III：a−b 等', g: cellOf([1, 0], [-0.5, Math.sqrt(3) / 2], 70) + [0, 60, 120].map(a => dbl(a, 'ar-a')).join('') + [30, 90, 150].map(a => dbl(a, 'ar-b')).join('') + lab(-10, 'II', 'lb-a', 58) + lab(20, 'III', 'lb-b', 62) },
+  ];
+  return '<div class="pg4">' + panels.map(p => `<div class="pgc">${svg2(S, S, p.g, p.name)}<div class="pgn">${p.name}</div><div class="pgo">${p.note}</div></div>`).join('') + '</div>';
+};
+
+/* p3m1 和 p31m */
+F.q6p3m = () => {
+  const s = 150, r3 = Math.sqrt(3) / 2, W = 0.5 * s + s + 40, H = r3 * s + 40;
+  const P = (fx, fy) => [20 + 0.5 * s + (fx - fy / 2) * s, H - 20 - fy * r3 * s];
+  const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(f => P(...f));
+  const threes = [[0, 0], [1, 0], [0, 1], [1, 1], [1 / 3, 2 / 3], [2 / 3, 1 / 3]];
+  const panel = (name, note, lines) => {
+    let g = poly2(cell, 'f-cell') + poly2(cell, 's-cellq');
+    lines.forEach(([a, b]) => g += ln2(P(...a), P(...b), 's-mir'));
+    threes.forEach(f => g += symN(P(...f), 3, 7));
+    g += txt(P(1 / 3, 2 / 3)[0] - 10, P(1 / 3, 2 / 3)[1] - 2, '(⅓, ⅔)', 'lb-n', 'end');
+    g += txt(P(2 / 3, 1 / 3)[0] + 10, P(2 / 3, 1 / 3)[1] + 2, '(⅔, ⅓)', 'lb-n', 'start');
+    return `<div class="pgc">${svg2(W, H, g, name)}<div class="pgn">${name}</div><div class="pgo">${note}</div></div>`;
+  };
+  const a = panel('p3m1', 'm 在第 II 位：镜线穿过所有 3 次点', [[[0, 1], [1, 0]], [[0, 0], [0.5, 1]], [[0, 0], [1, 0.5]], [[0.5, 0], [1, 1]], [[0, 0.5], [1, 1]]]);
+  const b = panel('p31m', 'm 在第 III 位：两个 3 次点不在镜线上', [[[0, 0], [1, 0]], [[1, 0], [1, 1]], [[1, 1], [0, 1]], [[0, 1], [0, 0]], [[0, 0], [1, 1]]]);
+  return `<div class="pg2 pg2w">${a}${b}</div>`;
+};
+
+/* 17 个面群解码器 */
+const PG17 = [
+  ['p1', 'p111', 'mp', 'p', '1', '1', '1', '斜方点阵，除了平移什么对称都没有。', '1'],
+  ['p2', 'p211', 'mp', 'p', '2', '1', '1', '斜方点阵，只有 2 次旋转点，在 (0, 0)、(½, 0)、(0, ½)、(½, ½)。', '2'],
+  ['pm', 'p1m1', 'rect', 'p', '1', 'm', '1', '矩形初基，没有旋转；有一组竖着的镜线（法线沿 a）；法线沿 b 的方向什么都没有。', 'm'],
+  ['pg', 'p1g1', 'rect', 'p', '1', 'g', '1', '矩形初基，没有旋转；有一组竖着的滑移线（法线沿 a，沿 b 滑 ½）；法线沿 b 什么都没有。Q4 的脚印就是它。', 'm'],
+  ['cm', 'c1m1', 'rect', 'c', '1', 'm', '1', '矩形有心，没有旋转；有一组竖着的镜线；镜线中间还夹着心平移生出来的滑移线，同一方向有 m 就只写 m。', 'm'],
+  ['pmm', 'p2mm', 'rect', 'p', '2', 'm', 'm', '矩形初基；2 次旋转；竖着和横着都有镜线；2 次点全在镜线交点上。op 点阵本身就是这个（Q5 练习 3）。', '2mm'],
+  ['pmg', 'p2mg', 'rect', 'p', '2', 'm', 'g', '矩形初基；2 次旋转；法线沿 a 的是镜线，法线沿 b 的是滑移线；2 次点在滑移线上，不在镜线上。', '2mm'],
+  ['pgg', 'p2gg', 'rect', 'p', '2', 'g', 'g', '矩形初基；2 次旋转；两个方向都只有滑移线，没有镜线。', '2mm'],
+  ['cmm', 'c2mm', 'rect', 'c', '2', 'm', 'm', '矩形有心；2 次旋转；两组镜线，中间还夹着衍生的滑移线和不在镜线上的 2 次点。oc 点阵本身就是这个（Q5 练习 3）。', '2mm'],
+  ['p4', 'p411', 'sq', 'p', '4', '1', '1', '正方，只有旋转：4 次点，还有衍生的 2 次点，没有任何线。', '4'],
+  ['p4m', 'p4mm', 'sq', 'p', '4', 'm', 'm', '正方；4 次；横竖都有镜线（第 II 位），对角线也有镜线（第 III 位）。tp 点阵本身就是这个。', '4mm'],
+  ['p4g', 'p4gm', 'sq', 'p', '4', 'g', 'm', '正方；4 次；平行胞边的是滑移线（第 II 位），对角方向是镜线（第 III 位），对角镜线不过 4 次点。考得最多。', '4mm'],
+  ['p3', 'p311', 'hex', 'p', '3', '1', '1', '六角，只有 3 次旋转点：(0, 0)、(⅓, ⅔)、(⅔, ⅓) 三个不等价的位置。', '3'],
+  ['p3m1', 'p3m1', 'hex', 'p', '3', 'm', '1', '六角；3 次；m 在第 II 位，镜线沿长对角线方向，穿过所有 3 次点；第 III 位没有。', '3m'],
+  ['p31m', 'p31m', 'hex', 'p', '3', '1', 'm', '六角；3 次；第 II 位没有；m 在第 III 位，镜线沿胞边和短对角线，(⅓, ⅔)、(⅔, ⅓) 的 3 次点不在镜线上。', '3m'],
+  ['p6', 'p611', 'hex', 'p', '6', '1', '1', '六角，只有旋转：6 次点，还有衍生的 3 次、2 次点。', '6'],
+  ['p6m', 'p6mm', 'hex', 'p', '6', 'm', 'm', '六角；6 次；两组方向都有镜线。蜂窝、雪花图案。', '6mm'],
+];
+const LATN = { mp: '斜方 mp', rect: '矩形 op / oc', sq: '正方 tp', hex: '六角 hp' };
+const DIR = {
+  mp: ['（斜方没有这个方向）', '（斜方没有这个方向）'],
+  rect: ['法线沿 a（竖着的线）', '法线沿 b（横着的线）'],
+  sq: ['法线沿 a、b（竖线和横线）', '法线沿 a ± b（对角线）'],
+  hex: ['法线沿 a、b、a+b（线沿长对角线）', '法线沿 a−b 等（线沿胞边）'],
+};
+const ROTW = { 1: '没有旋转', 2: '2 次旋转（转 180°）', 3: '3 次旋转（转 120°）', 4: '4 次旋转（转 90°）', 6: '6 次旋转（转 60°）' };
+const LINEW = { m: '有镜线', g: '有滑移线，没有镜线', 1: '什么都没有（占位）' };
+ST.q6dec = {
+  states: PG17.map(r => r[0]),
+  init: 2,
+  draw(k) {
+    const [sh, full, lat, L, I, II, III, say, pg] = PG17[k];
+    const latW = L === 'p' ? '初基：只有胞角上有阵点' : '有心：中心也有阵点，有心平移 +(½, ½)';
+    const box = (cls, sy, sl, sm) => `<div class="slot ${cls}"><div class="sy">${sy}</div><div class="sl">${sl}</div><div class="sm">${sm}</div></div>`;
+    const sameName = sh === full;
+    return `<div class="dec"><div class="dech"><span class="co">${full}</span>${sameName ? '' : `<span class="decs">简称 ${sh}</span>`}<span class="decs">点阵：${LATN[lat]}</span></div>` +
+      `<div class="slots">${box('s0', L, '点阵字母', latW)}${box('s1', I, '第 I 位', ROTW[I])}${box('s2', II, '第 II 位', LINEW[II] + '<br><small>' + DIR[lat][0] + '</small>')}${box('s3', III, '第 III 位', LINEW[III] + '<br><small>' + DIR[lat][1] + '</small>')}</div>` +
+      `<p class="decsay">${say}</p><p class="decpg">点群：去掉点阵字母、g 换成 m、去掉多余的 1 → <b class="co">${pg}</b></p></div>`;
+  },
+};
+
+const handles = {};
+document.querySelectorAll('[data-fig]').forEach(el => {
+  const k = el.dataset.fig;
+  try {
+    if (F[k]) el.innerHTML = F[k]();
+    else if (S3[k]) handles[k] = mount3(el, S3[k]());
+  } catch (e) { el.textContent = '图没画出来：' + e.message; }
+});
+
+document.querySelectorAll('[data-step]').forEach(el => {
+  const k = el.dataset.step;
+  try { if (ST[k]) mountStep(el, ST[k]); } catch (e) { el.textContent = '图没画出来：' + e.message; }
+});
+
+
+// 目录
+(() => {
+  const list = document.getElementById('side-list'), side = document.getElementById('side');
+  if (!list || !side) return;
+  const links = [];
+  const mk = (h, href, html) => { const a = document.createElement('a'); a.href = href; a.innerHTML = html; links.push([h, a]); return a; };
+  document.querySelectorAll('section[id^="q"]').forEach(sec => {
+    const h2 = sec.querySelector('h2'); if (!h2) return;
+    const li = document.createElement('li'); li.className = 'sq';
+    li.appendChild(mk(h2, '#' + sec.id, h2.innerHTML));
+    const ol = document.createElement('ol'); let cur = null;
+    sec.querySelectorAll('h3[id], h4[id]').forEach(h => {
+      const t = h.textContent.replace(/\s+/g, ' ').trim();
+      if (h.tagName === 'H3') { cur = document.createElement('li'); cur.appendChild(mk(h, '#' + h.id, t)); ol.appendChild(cur); }
+      else if (cur) { let sub = cur.querySelector('ol'); if (!sub) { sub = document.createElement('ol'); cur.appendChild(sub); } const li3 = document.createElement('li'); li3.appendChild(mk(h, '#' + h.id, t)); sub.appendChild(li3); }
+    });
+    li.appendChild(ol); list.appendChild(li);
+  });
+  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'toc-fab'; fab.textContent = '目录';
+  fab.setAttribute('aria-controls', 'side'); fab.setAttribute('aria-expanded', 'false');
+  const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.hidden = true;
+  document.body.appendChild(scrim); document.body.appendChild(fab);
+  const setOpen = v => { side.classList.toggle('open', v); scrim.hidden = !v; fab.setAttribute('aria-expanded', String(v)); };
+  fab.addEventListener('click', () => setOpen(!side.classList.contains('open')));
+  scrim.addEventListener('click', () => setOpen(false));
+  side.querySelector('.side-close').addEventListener('click', () => setOpen(false));
+  list.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  // 当前位置高亮
+  let raf = 0, last = null;
+  const spy = () => {
+    raf = 0; let on = links[0];
+    for (const l of links) { if (l[0].getBoundingClientRect().top < 120) on = l; else break; }
+    if (on === last) return; last = on;
+    links.forEach(l => l[1].classList.remove('on'));
+    if (on) {
+      on[1].classList.add('on');
+      if (window.matchMedia('(min-width:1140px)').matches) {
+        const r = on[1].getBoundingClientRect(), sr = side.getBoundingClientRect();
+        if (r.top < sr.top + 40 || r.bottom > sr.bottom - 20) side.scrollTop += r.top - sr.top - sr.height / 3;
+      }
+    }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+  spy();
+})();
+
+// 第 5 步的按钮
+const h = handles.prim3d, ctr = document.getElementById('prim-ctrls');
+if (h && ctr) {
+  ctr.addEventListener('click', e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    if (btn.dataset.layer) {
+      const L = btn.dataset.layer, v = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(v)); h.st.layers[L] = v; h.req();
+    } else if (btn.dataset.view === 'top') h.set(0, 89);
+    else if (btn.dataset.view === 'side') h.set(20, 28);
+  });
+}
+})();
+</script>
+
+</body>
+</html>
