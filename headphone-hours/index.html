@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的耳机时长</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Night-listening world: deep navy base, cobalt + violet glows, frosted glass cards. Single column, phone-first. */
+  --bg:#080a17;
+  --glow-a:#2c56c9;
+  --glow-b:#5a2ea6;
+  --glass:rgba(255,255,255,.065);
+  --glass-line:rgba(255,255,255,.12);
+  --ink:#f4f5fb;
+  --ink-2:rgba(236,238,250,.62);
+  --ink-3:rgba(236,238,250,.38);
+  --line-a:#8fb3ff;
+  --line-b:#c3a6ff;
+  --warm:#ffb978;
+  --font-num:"Manrope",-apple-system,"SF Pro Display",system-ui,sans-serif;
+  --font-body:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+body{min-height:100%;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(48% 38% at 18% 12%, rgba(44,86,201,.55), transparent 70%),
+    radial-gradient(42% 36% at 92% 42%, rgba(90,46,166,.55), transparent 70%),
+    radial-gradient(50% 40% at 30% 92%, rgba(60,40,140,.35), transparent 70%);}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px}
+.appicon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(143,179,255,.25),rgba(195,166,255,.18));border:1px solid var(--glass-line)}
+.src{font-size:13px;color:var(--ink-2);padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap}
+
+/* chips */
+.chips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);color:var(--ink);text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.chip .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.chip b{display:block;font-size:15px;font-weight:600}
+.chip small{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
+.chip.on{background:#f3f4fa;color:#141628}
+.chip.on small{color:#5b5f78}
+.chip.on .dot{background:linear-gradient(145deg,#c9d8ff,#e2d4ff)}
+.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--line-a);outline-offset:2px}
+
+/* cards */
+.card{position:relative;border-radius:30px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:22px 20px 20px;overflow:hidden}
+.hero{background:linear-gradient(170deg,rgba(64,104,214,.55) 0%,rgba(56,48,140,.42) 42%,rgba(18,16,40,.55) 100%)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink-3);letter-spacing:.6px}
+.pill{color:var(--ink-2);border:1px solid var(--glass-line);background:rgba(255,255,255,.06);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-family:var(--font-num);font-size:34px;font-weight:800;margin-top:14px;letter-spacing:-.3px}
+h2{font-size:18px;font-weight:700;text-wrap:balance}
+.sub{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.art{display:grid;place-items:center;margin:6px 0 4px}
+.art svg{width:min(78%,300px);height:auto;filter:drop-shadow(0 18px 30px rgba(10,8,40,.55))}
+
+.seg{display:flex;padding:5px;border-radius:999px;background:rgba(10,10,30,.45);border:1px solid var(--glass-line);margin-top:14px}
+.seg button{flex:1;border:0;background:none;color:var(--ink-2);font:600 15px var(--font-body);padding:11px 0;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:#f3f4fa;color:#141628;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.range{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:12px}
+.range span{text-align:center;padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line);font-size:14px;font-variant-numeric:tabular-nums}
+.range i{color:var(--ink-3);font-style:normal}
+
+.label{font-size:14px;color:var(--ink-2);margin-top:22px}
+.big{display:flex;align-items:baseline;gap:6px;font-family:var(--font-num);font-weight:800;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.big .n{font-size:68px;letter-spacing:-2px}
+.big .u{font-family:var(--font-body);font-size:20px;font-weight:600;color:var(--ink-2);margin-right:10px}
+.avg{font-size:15px;color:var(--ink-2);margin-top:12px;font-variant-numeric:tabular-nums}
+
+.charthead{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:24px}
+.chart{position:relative;margin-top:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.tip{position:absolute;top:-6px;transform:translateX(-50%);pointer-events:none;background:#f3f4fa;color:#141628;font-size:12px;font-weight:600;padding:5px 10px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .15s;font-variant-numeric:tabular-nums}
+.tip.show{opacity:1}
+
+/* stat grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border-radius:24px;padding:16px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat .k{font-size:13px;color:var(--ink-2)}
+.stat .v{font-family:var(--font-num);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat .v em{font-family:var(--font-body);font-style:normal;font-size:13px;font-weight:600;color:var(--ink-2);margin:0 2px}
+.stat .d{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stat.night{background:linear-gradient(160deg,rgba(255,185,120,.16),rgba(255,255,255,.04))}
+
+.clock{display:grid;place-items:center;margin-top:10px}
+.clock svg{width:min(100%,320px);height:auto}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2);margin-top:6px}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:1px}
+
+.note{font-size:12px;color:var(--ink-3);line-height:1.7;padding:0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v2 additions */
+.chip{cursor:pointer;font:inherit;text-align:left}
+.chip .dot svg{display:block}
+.hero[data-kind="over"]{background:linear-gradient(170deg,rgba(116,72,206,.55) 0%,rgba(70,44,150,.42) 42%,rgba(18,16,40,.55) 100%)}
+.hero[data-kind="speaker"]{background:linear-gradient(170deg,rgba(40,132,168,.5) 0%,rgba(44,64,150,.42) 45%,rgba(18,16,40,.55) 100%)}
+.seg button{font-size:14px;padding:11px 0}
+.big .n{font-size:64px}
+.empty{font-size:14px;color:var(--ink-3);text-align:center;padding:36px 0 20px}
+.years{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.yr{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.yr .y{font-family:var(--font-num);font-weight:700;font-size:15px}
+.yr .y small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:var(--ink-3)}
+.yr .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.yr .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--line-a),var(--line-b));box-shadow:0 0 12px rgba(143,179,255,.45)}
+.yr .h{text-align:right;font-size:14px;color:var(--ink-2)}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.safe > div{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line)}
+.safe .k{font-size:12px;color:var(--ink-2)}
+.safe .v{font-family:var(--font-num);font-weight:800;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+.safe .v em{font-family:var(--font-body);font-style:normal;font-size:12px;font-weight:600;color:var(--ink-2);margin-left:2px}
+.gauge{height:8px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:999px;background:#7fe0b0}
+.ok{color:#7fe0b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="appicon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f5fb" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg>
+      </span>
+      耳机时长
+    </div>
+    <span class="src" id="srcPill">健康导出</span>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="选择耳机"></nav>
+
+  <section class="card hero" id="hero" aria-labelledby="devName">
+    <div class="meta"><span id="devMeta"></span><span class="pill" id="lastPill"></span></div>
+    <h1 id="devName"></h1>
+
+    <div class="seg" id="seg" role="group" aria-label="时间范围">
+      <button type="button" data-r="all">全部</button>
+      <button type="button" data-r="y1">近 1 年</button>
+      <button type="button" data-r="d90">90 天</button>
+      <button type="button" data-r="d30">30 天</button>
+      <button type="button" data-r="d7">7 天</button>
+    </div>
+    <div class="range"><span id="from"></span><i>→</i><span id="to"></span></div>
+
+    <div class="label">累计聆听时长</div>
+    <div class="big"><span class="n" id="bigH">0</span><span class="u">小时</span><span class="n" id="bigM">0</span><span class="u">分</span></div>
+    <div class="avg" id="avg"></div>
+
+    <div class="charthead"><span id="unitLbl">每月</span><span id="peak"></span></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  </section>
+
+  <section class="grid" aria-label="要点">
+    <div class="stat"><span class="k">最长一次</span><span class="v" id="sLong"></span><span class="d" id="sLongD"></span></div>
+    <div class="stat"><span class="k">听得最多的一天</span><span class="v" id="sMax"></span><span class="d" id="sMaxD"></span></div>
+    <div class="stat"><span class="k">聆听次数</span><span class="v" id="sCnt"></span><span class="d">中断 3 分钟以上算新一次</span></div>
+    <div class="stat night"><span class="k">凌晨 0–6 点</span><span class="v" id="sNight"></span><span class="d" id="sNightD"></span></div>
+  </section>
+
+  <section class="card" id="hours" aria-labelledby="t-hours">
+    <h2 id="t-hours">一天里什么时候在听</h2>
+    <p class="sub" id="hoursSub"></p>
+    <div class="clock" id="clock"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--warm)"></i>凌晨 0–6 点</span><span><i class="sw" style="background:var(--line-a)"></i>其他时段</span></div>
+  </section>
+
+  <section class="card" id="volume" aria-labelledby="t-vol">
+    <h2 id="t-vol">音量和听力安全</h2>
+    <p class="sub">世界卫生组织的建议是：80 分贝以下，每周不超过 40 小时；音量每高 3 分贝，能听的时间减半。下面按这个标准算每周用掉了多少额度。</p>
+    <div class="safe">
+      <div><div class="k">这段时间平均音量</div><div class="v" id="vAvg"></div></div>
+      <div><div class="k" id="vWeekK">最响的一周</div><div class="v" id="vWeek"></div><div class="gauge"><i id="vGauge"></i></div></div>
+    </div>
+    <div class="charthead"><span id="vUnit">每月平均（dB）</span><span id="volPeak"></span></div>
+    <div class="chart" id="vchart"><div class="tip" id="vtip"></div></div>
+  </section>
+
+  <section class="card" id="yearsCard" aria-labelledby="t-years">
+    <h2 id="t-years">每年听了多久</h2>
+    <p class="sub" id="yearsSub"></p>
+    <div class="years" id="years"></div>
+  </section>
+
+  <p class="note" id="note"></p>
+</div>
+<script>
+const DATA = {"end":"2026-11-21","records":36246,"devices":[{"id":"all","name":"全部耳机","maker":"9 个设备","kind":"buds","first":"2023-07-11","last":"2026-11-21","records":36246,"years":{"2023":374.1,"2024":1651.5,"2025":1300.6,"2026":349.0},"ranges":{"all":{"from":"2023-07-11","to":"2026-11-21","unit":"month","total":220507.2,"days":1230,"active":942,"share":100.0,"series":[["2023-07",517.0,57.0],["2023-08",2382.5,59.0],["2023-09",4096.0,56.1],["2023-10",3822.3,55.3],["2023-11",4975.4,54.7],["2023-12",6651.2,56.0],["2024-01",4905.8,55.7],["2024-02",3928.1,57.1],["2024-03",7138.5,52.6],["2024-04",5598.9,55.2],["2024-05",6626.9,53.3],["2024-06",8120.4,56.8],["2024-07",9740.9,57.4],["2024-08",10425.9,58.3],["2024-09",11066.1,58.6],["2024-10",10126.1,58.6],["2024-11",10721.6,58.5],["2024-12",10688.6,59.0],["2025-01",5288.2,59.5],["2025-02",3077.4,58.5],["2025-03",8571.1,59.8],["2025-04",7823.8,61.9],["2025-05",7085.0,61.4],["2025-06",5983.2,64.0],["2025-07",7547.0,63.1],["2025-08",6804.0,65.1],["2025-09",6651.4,64.5],["2025-10",8545.9,64.5],["2025-11",6358.7,64.2],["2025-12",4298.2,65.6],["2026-01",409.8,64.9],["2026-02",439.6,63.7],["2026-03",119.3,55.5],["2026-04",1932.0,59.2],["2026-05",1040.9,60.1],["2026-06",781.8,59.0],["2026-07",288.2,62.0],["2026-08",1354.7,59.1],["2026-09",3902.5,61.3],["2026-10",5334.3,56.7],["2026-11",5338.1,56.9]],"hours":[4135.6,2731.8,1664.6,955.2,820.1,607.6,738.8,2009.8,5706.1,8293.4,10012.3,13795.4,15005.2,18679.4,16473.5,14784.3,14850.7,14710.1,15084.4,13209.5,13615.2,13192.9,11120.5,8310.9],"night":10914.9,"sessions":7003,"longest":["2024-05-02T06:39","2024-05-02T12:03",323.8],"maxday":["2024-12-29",694.3],"laeq":60.5,"maxweek":["2025-06-16",4.6],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":27083.9,"days":365,"active":158,"share":100.0,"series":[["2025-11",1844.4,62.3],["2025-12",4298.2,65.6],["2026-01",409.8,64.9],["2026-02",439.6,63.7],["2026-03",119.3,55.5],["2026-04",1932.0,59.2],["2026-05",1040.9,60.1],["2026-06",781.8,59.0],["2026-07",288.2,62.0],["2026-08",1354.7,59.1],["2026-09",3902.5,61.3],["2026-10",5334.3,56.7],["2026-11",5338.1,56.9]],"hours":[933.5,1262.1,838.0,471.0,362.8,244.6,168.9,269.5,709.8,1000.7,1371.0,2161.0,2150.5,2411.8,1902.8,2141.4,1752.8,1793.1,1477.1,930.4,1120.4,729.5,464.6,416.7],"night":4112.0,"sessions":723,"longest":["2026-10-12T01:58","2026-10-12T05:59",240.7],"maxday":["2026-04-13",541.9],"laeq":61.3,"maxweek":["2025-12-08",3.9],"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":15250.8,"days":90,"active":80,"share":100.0,"series":[["2026-08-24",586.4,58.4],["2026-08-31",1126.0,62.3],["2026-09-07",1147.7,60.7],["2026-09-14",696.1,61.7],["2026-09-21",500.8,57.8],["2026-09-28",841.7,60.2],["2026-10-05",806.6,58.7],["2026-10-12",1362.2,56.5],["2026-10-19",1088.2,55.7],["2026-10-26",1804.6,56.4],["2026-11-02",1839.8,58.1],["2026-11-09",1681.9,55.5],["2026-11-16",1768.8,56.8]],"hours":[719.8,1102.3,799.8,313.9,107.5,59.5,38.7,47.0,249.4,439.2,896.5,1550.1,1529.8,1780.5,1081.6,930.6,904.9,891.1,707.7,144.2,363.9,285.2,159.3,148.3],"night":3102.7,"sessions":392,"longest":["2026-10-12T01:58","2026-10-12T05:59",240.7],"maxday":["2026-11-13",468.6],"laeq":58.5,"maxweek":["2026-08-31",0.8],"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":8012.2,"days":30,"active":30,"share":100.0,"series":[["2026-10-23",184.6,52.7],["2026-10-24",269.1,52.2],["2026-10-25",463.4,54.0],["2026-10-26",190.4,60.3],["2026-10-27",413.6,53.8],["2026-10-28",365.2,57.4],["2026-10-29",225.0,56.4],["2026-10-30",182.7,55.1],["2026-10-31",380.0,54.6],["2026-11-01",47.6,54.6],["2026-11-02",334.3,51.9],["2026-11-03",369.3,59.9],["2026-11-04",308.9,56.4],["2026-11-05",406.3,58.5],["2026-11-06",266.2,59.6],["2026-11-07",90.1,58.8],["2026-11-08",64.7,55.3],["2026-11-09",213.3,50.2],["2026-11-10",292.9,51.9],["2026-11-11",220.1,51.0],["2026-11-12",185.9,53.8],["2026-11-13",468.6,52.6],["2026-11-14",210.1,62.4],["2026-11-15",91.1,50.1],["2026-11-16",334.4,52.2],["2026-11-17",169.8,59.6],["2026-11-18",216.2,57.5],["2026-11-19",459.4,55.9],["2026-11-20",456.8,57.0],["2026-11-21",132.2,59.0]],"hours":[719.4,1081.4,702.9,254.2,47.5,0.0,17.8,27.4,47.0,108.6,279.1,420.9,466.0,680.8,643.0,577.4,560.8,418.1,273.8,79.2,153.6,176.7,143.1,133.7],"night":2805.3,"sessions":195,"longest":["2026-11-05T00:28","2026-11-05T04:08",220.8],"maxday":["2026-11-13",468.6],"laeq":56.5,"maxweek":["2026-11-02",0.5],"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":1859.8,"days":7,"active":7,"share":100.0,"series":[["2026-11-15",91.1,50.1],["2026-11-16",334.4,52.2],["2026-11-17",169.8,59.6],["2026-11-18",216.2,57.5],["2026-11-19",459.4,55.9],["2026-11-20",456.8,57.0],["2026-11-21",132.2,59.0]],"hours":[205.9,236.2,69.0,33.0,0.0,0.0,0.0,0.0,3.9,80.4,63.5,134.0,82.3,184.5,141.8,66.5,31.7,157.0,98.0,56.1,75.7,66.6,73.7,0.0],"night":544.1,"sessions":59,"longest":["2026-11-16T00:01","2026-11-16T03:32",211.9],"maxday":["2026-11-19",459.4],"laeq":56.6,"maxweek":["2026-11-16",0.4],"weeks_over":0}}},{"id":"AirPods Pro|0x2014","name":"AirPods Pro","maker":"Apple","kind":"buds","first":"2023-07-28","last":"2026-11-21","records":32253,"years":{"2023":374.0,"2024":1489.1,"2025":942.6,"2026":343.9},"ranges":{"all":{"from":"2023-07-28","to":"2026-11-21","unit":"month","total":188975.4,"days":1213,"active":930,"share":85.7,"series":[["2023-07",516.9,56.4],["2023-08",2382.5,59.0],["2023-09",4090.2,55.6],["2023-10",3822.2,55.3],["2023-11",4975.4,54.7],["2023-12",6651.2,56.0],["2024-01",4876.5,55.7],["2024-02",3928.1,57.1],["2024-03",7137.6,52.6],["2024-04",5577.9,55.1],["2024-05",6622.4,53.3],["2024-06",8120.4,56.8],["2024-07",9740.3,57.4],["2024-08",10425.8,58.3],["2024-09",11066.1,58.6],["2024-10",10126.1,58.6],["2024-11",6652.7,58.7],["2024-12",5071.5,59.7],["2025-01",5006.9,59.0],["2025-02",2652.9,58.1],["2025-03",6865.8,59.3],["2025-04",5992.5,61.0],["2025-05",6001.1,61.8],["2025-06",5851.9,59.5],["2025-07",4724.4,62.7],["2025-08",4317.9,64.2],["2025-09",3393.5,65.0],["2025-10",1931.1,67.1],["2025-11",5520.9,64.2],["2025-12",4298.2,65.6],["2026-01",409.8,64.9],["2026-02",439.6,63.7],["2026-03",119.3,55.5],["2026-04",1824.3,59.2],["2026-05",1040.9,60.1],["2026-06",781.8,59.0],["2026-07",288.2,62.0],["2026-08",1236.1,57.8],["2026-09",3902.5,61.3],["2026-10",5334.3,56.7],["2026-11",5257.6,56.5]],"hours":[3241.6,2388.1,1579.7,909.9,743.3,587.5,738.8,2009.8,5595.8,7680.4,9248.4,13220.4,13630.2,16643.6,14082.5,11883.0,11671.0,13343.9,12944.7,10011.1,10791.3,10975.4,8980.2,6074.8],"night":9450.1,"sessions":5766,"longest":["2024-05-02T06:39","2024-05-02T12:03",323.8],"maxday":["2024-07-26",617.2],"laeq":59.8,"maxweek":["2025-12-08",3.9],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":26777.0,"days":365,"active":157,"share":98.9,"series":[["2025-11",1844.4,62.3],["2025-12",4298.2,65.6],["2026-01",409.8,64.9],["2026-02",439.6,63.7],["2026-03",119.3,55.5],["2026-04",1824.3,59.2],["2026-05",1040.9,60.1],["2026-06",781.8,59.0],["2026-07",288.2,62.0],["2026-08",1236.1,57.8],["2026-09",3902.5,61.3],["2026-10",5334.3,56.7],["2026-11",5257.6,56.5]],"hours":[933.5,1262.1,838.0,432.5,302.8,224.4,168.9,269.5,709.8,1000.7,1371.0,2160.9,2150.5,2411.8,1902.8,2082.6,1737.0,1779.2,1477.1,930.4,1103.6,692.1,439.0,396.9],"night":3993.3,"sessions":707,"longest":["2026-10-12T01:58","2026-10-12T05:59",240.7],"maxday":["2026-04-13",541.9],"laeq":61.2,"maxweek":["2025-12-08",3.9],"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":15170.2,"days":90,"active":80,"share":99.5,"series":[["2026-08-24",586.4,58.4],["2026-08-31",1126.0,62.3],["2026-09-07",1147.7,60.7],["2026-09-14",696.1,61.7],["2026-09-21",500.8,57.8],["2026-09-28",841.7,60.2],["2026-10-05",806.6,58.7],["2026-10-12",1362.2,56.5],["2026-10-19",1088.2,55.7],["2026-10-26",1804.6,56.4],["2026-11-02",1810.6,56.9],["2026-11-09",1630.6,55.5],["2026-11-16",1768.8,56.8]],"hours":[719.8,1102.3,799.8,313.9,107.5,59.5,38.7,47.0,249.4,439.2,896.5,1550.1,1529.8,1780.5,1081.6,930.6,904.9,877.2,707.7,144.2,347.2,247.8,159.3,135.8],"night":3102.7,"sessions":387,"longest":["2026-10-12T01:58","2026-10-12T05:59",240.7],"maxday":["2026-11-13",468.6],"laeq":58.4,"maxweek":["2026-08-31",0.8],"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":7931.6,"days":30,"active":30,"share":99.0,"series":[["2026-10-23",184.6,52.7],["2026-10-24",269.1,52.2],["2026-10-25",463.4,54.0],["2026-10-26",190.4,60.3],["2026-10-27",413.6,53.8],["2026-10-28",365.2,57.4],["2026-10-29",225.0,56.4],["2026-10-30",182.7,55.1],["2026-10-31",380.0,54.6],["2026-11-01",47.6,54.6],["2026-11-02",334.3,51.9],["2026-11-03",352.6,58.0],["2026-11-04",308.9,56.4],["2026-11-05",406.3,58.5],["2026-11-06",253.7,56.1],["2026-11-07",90.1,58.8],["2026-11-08",64.7,55.3],["2026-11-09",199.4,49.3],["2026-11-10",292.9,51.9],["2026-11-11",220.1,51.0],["2026-11-12",148.4,53.0],["2026-11-13",468.6,52.6],["2026-11-14",210.1,62.4],["2026-11-15",91.1,50.1],["2026-11-16",334.4,52.2],["2026-11-17",169.8,59.6],["2026-11-18",216.2,57.5],["2026-11-19",459.4,55.9],["2026-11-20",456.8,57.0],["2026-11-21",132.2,59.0]],"hours":[719.4,1081.4,702.9,254.2,47.5,0.0,17.8,27.4,47.0,108.6,279.1,420.9,466.0,680.8,643.0,577.4,560.8,404.2,273.8,79.2,136.8,139.3,143.1,121.2],"night":2805.3,"sessions":190,"longest":["2026-11-05T00:28","2026-11-05T04:08",220.8],"maxday":["2026-11-13",468.6],"laeq":56.2,"maxweek":["2026-11-02",0.4],"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":1859.8,"days":7,"active":7,"share":100.0,"series":[["2026-11-15",91.1,50.1],["2026-11-16",334.4,52.2],["2026-11-17",169.8,59.6],["2026-11-18",216.2,57.5],["2026-11-19",459.4,55.9],["2026-11-20",456.8,57.0],["2026-11-21",132.2,59.0]],"hours":[205.9,236.2,69.0,33.0,0.0,0.0,0.0,0.0,3.9,80.4,63.5,134.0,82.3,184.5,141.8,66.5,31.7,157.0,98.0,56.1,75.7,66.6,73.7,0.0],"night":544.1,"sessions":59,"longest":["2026-11-16T00:01","2026-11-16T03:32",211.9],"maxday":["2026-11-19",459.4],"laeq":56.6,"maxweek":["2026-11-16",0.4],"weeks_over":0}}},{"id":"Beats Studio Pro|0x2017","name":"Beats Studio Pro","maker":"Beats","kind":"over","first":"2024-11-14","last":"2026-11-12","records":3754,"years":{"2024":161.7,"2025":348.5,"2026":3.1},"ranges":{"all":{"from":"2024-11-14","to":"2026-11-12","unit":"month","total":30800.6,"days":729,"active":180,"share":14.0,"series":[["2024-11",4069.4,58.3],["2024-12",5634.3,58.2],["2025-01",280.8,64.5],["2025-02",423.9,60.2],["2025-03",1705.3,61.3],["2025-04",1831.2,64.0],["2025-05",1096.1,58.5],["2025-06",0.0,null],["2025-07",2823.1,63.8],["2025-08",2037.8,63.5],["2025-09",3257.9,63.9],["2025-10",6614.9,63.3],["2025-11",837.8,64.5],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",107.7,60.0],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",80.6,65.7]],"hours":[856.8,322.7,28.4,6.8,16.8,0.0,0.0,0.0,110.3,612.1,763.9,575.4,1375.3,2035.8,2358.2,2833.2,3038.8,1268.6,2136.2,3200.8,2819.8,2164.1,2100.8,2175.8],"night":1231.5,"sessions":1347,"longest":["2025-04-26T13:01","2025-04-26T17:01",240.2],"maxday":["2024-12-05",525.4],"laeq":62.3,"maxweek":["2025-07-21",2.2],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":188.2,"days":365,"active":6,"share":0.7,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",107.7,60.0],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",80.6,65.7]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.0,0.0,58.8,15.8,13.9,0.0,0.0,16.7,37.4,25.6,19.8],"night":0.0,"sessions":15,"longest":["2026-04-05T15:30","2026-04-05T16:15",45.1],"maxday":["2026-04-03",61.0],"laeq":63.4,"maxweek":["2026-11-02",0.1],"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":80.6,"days":90,"active":4,"share":0.5,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",29.2,69.8],["2026-11-09",51.3,56.0],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.9,0.0,0.0,16.7,37.4,0.0,12.5],"night":0.0,"sessions":5,"longest":["2026-11-12T21:08","2026-11-12T21:45",37.4],"maxday":["2026-11-12",37.4],"laeq":65.7,"maxweek":["2026-11-02",0.1],"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":80.6,"days":30,"active":4,"share":1.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",16.7,69.2],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",12.5,70.5],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",13.9,55.8],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",37.4,56.0],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.9,0.0,0.0,16.7,37.4,0.0,12.5],"night":0.0,"sessions":5,"longest":["2026-11-12T21:08","2026-11-12T21:45",37.4],"maxday":["2026-11-12",37.4],"laeq":65.7,"maxweek":["2026-11-02",0.1],"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"Beats Pill|0x201a","name":"Beats Pill","maker":"Beats","kind":"speaker","first":"2025-08-13","last":"2025-11-27","records":70,"years":{"2025":7.5},"ranges":{"all":{"from":"2025-08-13","to":"2025-11-27","unit":"month","total":448.6,"days":107,"active":2,"share":0.2,"series":[["2025-08",448.6,71.2],["2025-09",0.0,null],["2025-10",0.0,null],["2025-11",0.0,null]],"hours":[37.2,20.9,56.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,27.8,54.2,60.0,23.5,0.0,0.0,4.1,56.4,48.3,59.6],"night":114.7,"sessions":8,"longest":["2025-08-13T14:32","2025-08-13T17:24",172.0],"maxday":["2025-08-13",333.9],"laeq":71.2,"maxweek":["2025-08-11",2.5],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":1,"longest":["2025-11-27T03:40","2025-11-27T03:40",0.0],"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"BT-013|","name":"BT-013","maker":"蓝牙设备","kind":"buds","first":"2025-06-20","last":"2025-06-20","records":21,"years":{"2025":2.2},"ranges":{"all":{"from":"2025-06-20","to":"2025-06-20","unit":"hour","total":131.4,"days":1,"active":1,"share":0.1,"series":[["2025-06-20T00",0.0,null],["2025-06-20T01",0.0,null],["2025-06-20T02",0.0,null],["2025-06-20T03",0.0,null],["2025-06-20T04",0.0,null],["2025-06-20T05",0.0,null],["2025-06-20T06",0.0,null],["2025-06-20T07",0.0,null],["2025-06-20T08",0.0,null],["2025-06-20T09",0.0,null],["2025-06-20T10",0.0,null],["2025-06-20T11",0.0,null],["2025-06-20T12",0.0,null],["2025-06-20T13",0.0,null],["2025-06-20T14",0.0,null],["2025-06-20T15",12.0,78.5],["2025-06-20T16",54.2,78.8],["2025-06-20T17",56.5,78.5],["2025-06-20T18",4.6,null],["2025-06-20T19",1.1,80.8],["2025-06-20T20",0.0,null],["2025-06-20T21",3.0,79.0],["2025-06-20T22",0.0,null],["2025-06-20T23",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,12.0,54.2,56.5,4.6,1.1,0.0,3.0,0.0,0.0],"night":0.0,"sessions":5,"longest":["2025-06-20T17:19","2025-06-20T18:04",44.8],"maxday":["2025-06-20",131.4],"laeq":78.7,"maxweek":["2025-06-16",4.0],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"我的NEW Z8X|0x1200","name":"我的NEW Z8X","maker":"蓝牙设备","kind":"buds","first":"2026-08-10","last":"2026-08-10","records":67,"years":{"2026":2.0},"ranges":{"all":{"from":"2026-08-10","to":"2026-08-10","unit":"hour","total":118.7,"days":1,"active":1,"share":0.1,"series":[["2026-08-10T00",0.0,null],["2026-08-10T01",0.0,null],["2026-08-10T02",0.0,null],["2026-08-10T03",38.5,65.6],["2026-08-10T04",60.0,64.1],["2026-08-10T05",20.1,63.9],["2026-08-10T06",0.0,null],["2026-08-10T07",0.0,null],["2026-08-10T08",0.0,null],["2026-08-10T09",0.0,null],["2026-08-10T10",0.0,null],["2026-08-10T11",0.0,null],["2026-08-10T12",0.0,null],["2026-08-10T13",0.0,null],["2026-08-10T14",0.0,null],["2026-08-10T15",0.0,null],["2026-08-10T16",0.0,null],["2026-08-10T17",0.0,null],["2026-08-10T18",0.0,null],["2026-08-10T19",0.0,null],["2026-08-10T20",0.0,null],["2026-08-10T21",0.0,null],["2026-08-10T22",0.0,null],["2026-08-10T23",0.0,null]],"hours":[0.0,0.0,0.0,38.5,60.0,20.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":118.7,"sessions":1,"longest":["2026-08-10T03:21","2026-08-10T05:20",118.7],"maxday":["2026-08-10",118.7],"laeq":64.7,"maxweek":["2026-08-10",0.1],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":118.7,"days":365,"active":1,"share":0.4,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",118.7,64.7],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,38.5,60.0,20.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":118.7,"sessions":1,"longest":["2026-08-10T03:21","2026-08-10T05:20",118.7],"maxday":["2026-08-10",118.7],"laeq":64.7,"maxweek":["2026-08-10",0.1],"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"AirPods|0x200f","name":"AirPods","maker":"Apple","kind":"buds","first":"2023-07-11","last":"2024-08-05","records":40,"years":{"2023":0.1,"2024":0.4},"ranges":{"all":{"from":"2023-07-11","to":"2024-08-05","unit":"month","total":32.8,"days":392,"active":3,"share":0.0,"series":[["2023-07",0.1,83.8],["2023-08",0.0,null],["2023-09",5.7,74.4],["2023-10",0.1,67.7],["2023-11",0.0,null],["2023-12",0.0,null],["2024-01",0.6,69.1],["2024-02",0.0,null],["2024-03",0.0,null],["2024-04",20.9,60.5],["2024-05",4.5,57.7],["2024-06",0.0,null],["2024-07",0.6,61.4],["2024-08",0.1,59.4]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.0,0.1,5.0,0.0,17.4,8.5,0.1,0.2,0.0,0.7,0.0,0.7],"night":0.0,"sessions":22,"longest":["2024-04-30T16:46","2024-04-30T17:07",20.9],"maxday":["2024-04-30",20.9],"laeq":68.3,"maxweek":["2023-09-18",0.1],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"AirPods Pro|0x200e","name":"AirPods Pro","maker":"Apple","kind":"buds","first":"2024-01-05","last":"2024-03-28","records":38,"years":{"2024":0.5},"ranges":{"all":{"from":"2024-01-05","to":"2024-03-28","unit":"month","total":29.6,"days":84,"active":3,"share":0.0,"series":[["2024-01",28.7,55.4],["2024-02",0.0,null],["2024-03",0.8,56.0]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8,0.0,0.0,0.0,0.0,0.2,0.0,9.4,18.9,0.1,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":12,"longest":["2024-01-12T16:56","2024-01-12T17:19",23.0],"maxday":["2024-01-12",22.9],"laeq":55.4,"maxweek":["2024-01-08",0.0],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}},"sub":"另一副"},{"id":"AirPods Max|0x201f","name":"AirPods Max","maker":"Apple","kind":"over","first":"2025-01-19","last":"2025-01-19","records":2,"years":{"2025":0.0},"ranges":{"all":{"from":"2025-01-19","to":"2025-01-19","unit":"hour","total":1.3,"days":1,"active":1,"share":0.0,"series":[["2025-01-19T00",0.0,null],["2025-01-19T01",0.0,null],["2025-01-19T02",0.0,null],["2025-01-19T03",0.0,null],["2025-01-19T04",0.0,null],["2025-01-19T05",0.0,null],["2025-01-19T06",0.0,null],["2025-01-19T07",0.0,null],["2025-01-19T08",0.0,null],["2025-01-19T09",0.0,null],["2025-01-19T10",0.0,null],["2025-01-19T11",0.0,null],["2025-01-19T12",0.0,null],["2025-01-19T13",0.0,null],["2025-01-19T14",0.0,null],["2025-01-19T15",1.3,62.4],["2025-01-19T16",0.0,null],["2025-01-19T17",0.0,null],["2025-01-19T18",0.0,null],["2025-01-19T19",0.0,null],["2025-01-19T20",0.0,null],["2025-01-19T21",0.0,null],["2025-01-19T22",0.0,null],["2025-01-19T23",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":1,"longest":["2025-01-19T15:02","2025-01-19T15:03",1.5],"maxday":["2025-01-19",1.3],"laeq":62.4,"maxweek":["2025-01-13",0.0],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}},{"id":"WH-1000XM5|0xdf0","name":"WH-1000XM5","maker":"Sony","kind":"over","first":"2025-02-03","last":"2025-02-03","records":1,"years":{"2025":0.0},"ranges":{"all":{"from":"2025-02-03","to":"2025-02-03","unit":"hour","total":0.6,"days":1,"active":0,"share":0.0,"series":[["2025-02-03T00",0.0,null],["2025-02-03T01",0.0,null],["2025-02-03T02",0.0,null],["2025-02-03T03",0.0,null],["2025-02-03T04",0.0,null],["2025-02-03T05",0.0,null],["2025-02-03T06",0.0,null],["2025-02-03T07",0.0,null],["2025-02-03T08",0.0,null],["2025-02-03T09",0.0,null],["2025-02-03T10",0.0,null],["2025-02-03T11",0.0,null],["2025-02-03T12",0.0,null],["2025-02-03T13",0.0,null],["2025-02-03T14",0.0,null],["2025-02-03T15",0.6,65.9],["2025-02-03T16",0.0,null],["2025-02-03T17",0.0,null],["2025-02-03T18",0.0,null],["2025-02-03T19",0.0,null],["2025-02-03T20",0.0,null],["2025-02-03T21",0.0,null],["2025-02-03T22",0.0,null],["2025-02-03T23",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":1,"longest":["2025-02-03T15:23","2025-02-03T15:23",0.6],"maxday":["2025-02-03",0.6],"laeq":65.9,"maxweek":["2025-02-03",0.0],"weeks_over":0},"y1":{"from":"2025-11-22","to":"2026-11-21","unit":"month","total":0.0,"days":365,"active":0,"share":0.0,"series":[["2025-11",0.0,null],["2025-12",0.0,null],["2026-01",0.0,null],["2026-02",0.0,null],["2026-03",0.0,null],["2026-04",0.0,null],["2026-05",0.0,null],["2026-06",0.0,null],["2026-07",0.0,null],["2026-08",0.0,null],["2026-09",0.0,null],["2026-10",0.0,null],["2026-11",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d90":{"from":"2026-08-24","to":"2026-11-21","unit":"week","total":0.0,"days":90,"active":0,"share":0.0,"series":[["2026-08-24",0.0,null],["2026-08-31",0.0,null],["2026-09-07",0.0,null],["2026-09-14",0.0,null],["2026-09-21",0.0,null],["2026-09-28",0.0,null],["2026-10-05",0.0,null],["2026-10-12",0.0,null],["2026-10-19",0.0,null],["2026-10-26",0.0,null],["2026-11-02",0.0,null],["2026-11-09",0.0,null],["2026-11-16",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d30":{"from":"2026-10-23","to":"2026-11-21","unit":"day","total":0.0,"days":30,"active":0,"share":0.0,"series":[["2026-10-23",0.0,null],["2026-10-24",0.0,null],["2026-10-25",0.0,null],["2026-10-26",0.0,null],["2026-10-27",0.0,null],["2026-10-28",0.0,null],["2026-10-29",0.0,null],["2026-10-30",0.0,null],["2026-10-31",0.0,null],["2026-11-01",0.0,null],["2026-11-02",0.0,null],["2026-11-03",0.0,null],["2026-11-04",0.0,null],["2026-11-05",0.0,null],["2026-11-06",0.0,null],["2026-11-07",0.0,null],["2026-11-08",0.0,null],["2026-11-09",0.0,null],["2026-11-10",0.0,null],["2026-11-11",0.0,null],["2026-11-12",0.0,null],["2026-11-13",0.0,null],["2026-11-14",0.0,null],["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0},"d7":{"from":"2026-11-15","to":"2026-11-21","unit":"day","total":0.0,"days":7,"active":0,"share":0.0,"series":[["2026-11-15",0.0,null],["2026-11-16",0.0,null],["2026-11-17",0.0,null],["2026-11-18",0.0,null],["2026-11-19",0.0,null],["2026-11-20",0.0,null],["2026-11-21",0.0,null]],"hours":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"night":0.0,"sessions":0,"longest":null,"maxday":null,"laeq":null,"maxweek":null,"weeks_over":0}}}]};
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const R_LABEL = {all:"全部", y1:"近 1 年", d90:"近 90 天", d30:"近 30 天", d7:"近 7 天"};
+const UNIT_LBL = {month:"每月", week:"每周", day:"每日", hour:"每小时"};
+
+const hm = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? `${h} 小时 ${r} 分` : `${r} 分`; };
+const hmBig = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? `${h}<em>小时</em>${r}<em>分</em>` : `${r}<em>分</em>`; };
+const hoursShort = m => m >= 60 ? `${Math.round(m/60).toLocaleString("en-US")} 小时` : `${Math.round(m)} 分`;
+const ymd = d => d.split("-").map(Number);
+const cnDate = d => { const [y,mo,da] = ymd(d); return `${y}年${mo}月${da}日`; };
+const md = d => { const [,mo,da] = ymd(d); return `${mo}月${da}日`; };
+const dot = d => d.replaceAll("-", ".");
+const END_Y = ymd(DATA.end)[0];
+const smartDate = d => ymd(d)[0] === END_Y ? md(d) : cnDate(d);
+
+function bucketTip(k, unit){
+  if (unit === "month"){ const [y,m] = ymd(k); return `${y}年${m}月`; }
+  if (unit === "week") return `${smartDate(k)}起一周`;
+  if (unit === "day") return smartDate(k);
+  return `${+k.slice(11)}:00`;
+}
+function bucketAxis(k, unit){
+  if (unit === "month") return k.replace("-", ".");
+  if (unit === "hour") return `${+k.slice(11)}:00`;
+  const [,m,d] = ymd(k); return `${m}/${d}`;
+}
+
+function smooth(pts){
+  if (pts.length === 1) return `M${pts[0][0]-2},${pts[0][1]} L${pts[0][0]+2},${pts[0][1]}`;
+  const n = pts.length, dx = [], m = [], t = [];
+  for (let i=0;i<n-1;i++){ dx[i]=pts[i+1][0]-pts[i][0]; m[i]=(pts[i+1][1]-pts[i][1])/dx[i]; }
+  t[0]=m[0]; t[n-1]=m[n-2];
+  for (let i=1;i<n-1;i++) t[i] = m[i-1]*m[i] <= 0 ? 0 : (m[i-1]+m[i])/2;
+  for (let i=0;i<n-1;i++){ if (m[i]===0){t[i]=t[i+1]=0;continue;} const a=t[i]/m[i], b=t[i+1]/m[i], s=a*a+b*b; if (s>9){const k=3/Math.sqrt(s); t[i]=k*a*m[i]; t[i+1]=k*b*m[i];} }
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i=0;i<n-1;i++){ const h=dx[i]/3; d += ` C${pts[i][0]+h},${pts[i][1]+t[i]*h} ${pts[i+1][0]-h},${pts[i+1][1]-t[i+1]*h} ${pts[i+1][0]},${pts[i+1][1]}`; }
+  return d;
+}
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+// Glowing line chart; null values break the line
+function lineChart(host, tipEl, series, opts){
+  host.querySelectorAll("svg,.empty").forEach(s => s.remove());
+  const vals = series.map(s => s.v).filter(v => v != null);
+  if (!vals.length || (opts.needPositive && !vals.some(v => v > 0))){
+    const e = document.createElement("div"); e.className = "empty"; e.textContent = opts.emptyText; host.appendChild(e); return;
+  }
+  const W = 400, H = opts.h || 170, P = {l:4, r:opts.gridLabel ? 30 : 6, t:16, b:26};
+  const lo = opts.min, hi = opts.max;
+  const x = i => P.l + (series.length === 1 ? (W-P.l-P.r)/2 : i * (W-P.l-P.r)/(series.length-1));
+  const y = v => P.t + (1 - (Math.min(hi, Math.max(lo, v))-lo)/(hi-lo)) * (H-P.t-P.b);
+  const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":opts.aria});
+  const defs = el("defs", {}, svg);
+  const lg = el("linearGradient", {id:opts.id+"L", x1:0, y1:0, x2:1, y2:0}, defs);
+  el("stop", {offset:0, "stop-color":"#8fb3ff"}, lg); el("stop", {offset:1, "stop-color":"#c3a6ff"}, lg);
+  const ag = el("linearGradient", {id:opts.id+"A", x1:0, y1:0, x2:0, y2:1}, defs);
+  el("stop", {offset:0, "stop-color":"#8fb3ff", "stop-opacity":.32}, ag); el("stop", {offset:1, "stop-color":"#8fb3ff", "stop-opacity":0}, ag);
+  const fl = el("filter", {id:opts.id+"G", x:"-10%", y:"-30%", width:"120%", height:"160%"}, defs);
+  el("feGaussianBlur", {stdDeviation:4, result:"b"}, fl);
+  const mg = el("feMerge", {}, fl); el("feMergeNode", {in:"b"}, mg); el("feMergeNode", {in:"SourceGraphic"}, mg);
+
+  (opts.grid || []).forEach(g => {
+    el("line", {x1:P.l, x2:W-P.r, y1:y(g), y2:y(g), stroke:"rgba(255,255,255,.07)"}, svg);
+    const tx = el("text", {x:W-2, y:y(g)+4, "text-anchor":"end", fill:"rgba(236,238,250,.5)", "font-size":11}, svg); tx.textContent = opts.gridLabel(g);
+  });
+  const pts = series.map((s,i) => s.v == null ? null : [x(i), y(s.v)]);
+  const segs = []; let cur = [];
+  pts.forEach(p => { if (p) cur.push(p); else if (cur.length){ segs.push(cur); cur = []; } });
+  if (cur.length) segs.push(cur);
+  segs.forEach(sg => {
+    const d = smooth(sg);
+    if (sg.length > 1) el("path", {d: d + ` L${sg.at(-1)[0]},${H-P.b} L${sg[0][0]},${H-P.b} Z`, fill:`url(#${opts.id}A)`}, svg);
+    el("path", {d, fill:"none", stroke:`url(#${opts.id}L)`, "stroke-width":2.6, "stroke-linecap":"round", filter:`url(#${opts.id}G)`}, svg);
+    if (sg.length === 1) el("circle", {cx:sg[0][0], cy:sg[0][1], r:3, fill:"#c3a6ff"}, svg);
+  });
+  let pk = 0; series.forEach((s,i) => { if (s.v != null && (series[pk].v == null || s.v > series[pk].v)) pk = i; });
+  el("circle", {cx:pts[pk][0], cy:pts[pk][1], r:4.5, fill:"#f4f5fb", stroke:"rgba(195,166,255,.6)", "stroke-width":4}, svg);
+
+  (opts.xLabels || []).forEach(([i, txt, anchor]) => {
+    const tx = el("text", {x:x(i), y:H-6, "text-anchor":anchor, fill:"rgba(236,238,250,.45)", "font-size":11}, svg); tx.textContent = txt;
+  });
+  const cursor = el("line", {y1:P.t, y2:H-P.b, stroke:"rgba(255,255,255,.25)", "stroke-dasharray":"3 4", opacity:0}, svg);
+  const dotc = el("circle", {r:5, fill:"#f4f5fb", opacity:0}, svg);
+  const hit = el("rect", {x:0, y:0, width:W, height:H, fill:"transparent"}, svg);
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
+    let i = series.length === 1 ? 0 : Math.round((px - P.l) / ((W-P.l-P.r)/(series.length-1)));
+    i = Math.max(0, Math.min(series.length-1, i));
+    const yy = series[i].v == null ? H-P.b : y(series[i].v);
+    cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.setAttribute("opacity", 1);
+    dotc.setAttribute("cx", x(i)); dotc.setAttribute("cy", yy); dotc.setAttribute("opacity", series[i].v == null ? 0 : 1);
+    tipEl.textContent = opts.tip(series[i]);
+    tipEl.style.left = Math.max(14, Math.min(86, x(i)/W*100)) + "%";
+    tipEl.classList.add("show");
+  };
+  const leave = () => { cursor.setAttribute("opacity", 0); dotc.setAttribute("opacity", 0); tipEl.classList.remove("show"); };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("touchmove", move, {passive:true});
+  hit.addEventListener("pointerleave", leave);
+  host.appendChild(svg);
+}
+
+function clock(hours){
+  const host = $("clock"); host.innerHTML = "";
+  const S = 300, C = S/2, R0 = 58, R1 = 136;
+  const svg = el("svg", {viewBox:`0 0 ${S} ${S}`, role:"img", "aria-label":"24 小时聆听分布"}, host);
+  const mx = Math.max(...hours);
+  el("circle", {cx:C, cy:C, r:R0-6, fill:"rgba(255,255,255,.04)", stroke:"rgba(255,255,255,.08)"}, svg);
+  [0.5, 1].forEach(f => el("circle", {cx:C, cy:C, r:R0 + (R1-R0)*f, fill:"none", stroke:"rgba(255,255,255,.06)"}, svg));
+  hours.forEach((v, h) => {
+    const a0 = (h/24)*2*Math.PI - Math.PI/2 + 0.025, a1 = ((h+1)/24)*2*Math.PI - Math.PI/2 - 0.025;
+    const r = R0 + Math.max(3, (R1-R0) * Math.sqrt(mx ? v/mx : 0));
+    const p = (rad, a) => `${C + rad*Math.cos(a)},${C + rad*Math.sin(a)}`;
+    const d = `M${p(R0,a0)} L${p(r,a0)} A${r},${r} 0 0 1 ${p(r,a1)} L${p(R0,a1)} A${R0},${R0} 0 0 0 ${p(R0,a0)} Z`;
+    const seg = el("path", {d, fill: h < 6 ? "#ffb978" : "#8fb3ff", opacity: v && mx ? (0.35 + 0.65*v/mx) : 0.12}, svg);
+    el("title", {}, seg).textContent = `${h}:00–${h+1}:00 · ${hm(v)}`;
+  });
+  [[0,"0"],[6,"6"],[12,"12"],[18,"18"]].forEach(([h,t]) => {
+    const a = (h/24)*2*Math.PI - Math.PI/2, rr = R1 + 10;
+    el("text", {x:C + rr*Math.cos(a), y:C + rr*Math.sin(a) + 4, "text-anchor":"middle", fill:"rgba(236,238,250,.5)", "font-size":12, "font-weight":600}, svg).textContent = t;
+  });
+  const pk = hours.indexOf(mx);
+  el("text", {x:C, y:C-4, "text-anchor":"middle", fill:"#f4f5fb", "font-size":24, "font-weight":800, "font-family":"Manrope, sans-serif"}, svg).textContent = mx ? `${pk}:00` : "—";
+  el("text", {x:C, y:C+18, "text-anchor":"middle", fill:"rgba(236,238,250,.55)", "font-size":12}, svg).textContent = "最常听的时段";
+  return mx ? pk : null;
+}
+
+const ICON = {
+  buds: c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/></svg>`,
+  over: c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg>`,
+  speaker: c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="12" cy="12" r="2"/></svg>`,
+  all: c => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg>`
+};
+
+let state = {dev: DATA.devices[0].id, r: "all"};
+try { const s = JSON.parse(localStorage.getItem("hp2") || "null"); if (s && DATA.devices.some(d => d.id === s.dev) && R_LABEL[s.r]) state = s; } catch(e) {}
+
+function chips(){
+  const host = $("chips"); host.innerHTML = "";
+  DATA.devices.forEach(d => {
+    const on = d.id === state.dev;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (on ? " on" : ""); b.setAttribute("aria-pressed", on);
+    const tot = d.ranges.all.total;
+    const sub = d.id === "all" ? `累计 ${hoursShort(tot)}` : `最近 ${smartDate(d.last)} · ${hoursShort(tot)}`;
+    b.innerHTML = `<span class="dot" aria-hidden="true">${ICON[d.id === "all" ? "all" : d.kind](on ? "#141628" : "#f4f5fb")}</span><span><b>${d.name}${d.sub ? `（${d.sub}）` : ""}</b><small>${sub}</small></span>`;
+    b.addEventListener("click", () => { state.dev = d.id; render(); });
+    host.appendChild(b);
+    if (on) requestAnimationFrame(() => b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}));
+  });
+}
+
+function render(){
+  try { localStorage.setItem("hp2", JSON.stringify(state)); } catch(e) {}
+  const dev = DATA.devices.find(d => d.id === state.dev);
+  const R = dev.ranges[state.r];
+  chips();
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === state.r)));
+
+  $("hero").dataset.kind = dev.kind;
+  $("devName").textContent = dev.name + (dev.sub ? `（${dev.sub}）` : "");
+  $("devMeta").textContent = `${dev.maker} · 首次 ${dot(dev.first)}`;
+  $("lastPill").textContent = `最近 ${dot(dev.last)}`;
+
+  $("from").textContent = cnDate(R.from); $("to").textContent = cnDate(R.to);
+  const T = Math.round(R.total);
+  $("bigH").textContent = Math.floor(T/60); $("bigM").textContent = T % 60;
+  const share = dev.id === "all" ? `${R.days} 天里有 ${R.active} 天在听` : `占全部耳机 ${R.share}%`;
+  $("avg").textContent = T ? `日均 ${hm(R.total / R.days)} · ${share}` : `${R_LABEL[state.r]}没有用过${dev.name}`;
+
+  const ser = R.series;
+  const top = ser.reduce((a,b) => b[1] > a[1] ? b : a, ser[0]);
+  $("unitLbl").textContent = UNIT_LBL[R.unit];
+  $("peak").textContent = T ? `最高 ${hm(top[1])}` : "";
+  const mx = Math.max(...ser.map(s => s[1]));
+  const n = ser.length;
+  const xl = n <= 8 ? ser.map((s,i) => [i, bucketAxis(s[0], R.unit), i === 0 ? "start" : i === n-1 ? "end" : "middle"])
+                    : [[0, bucketAxis(ser[0][0], R.unit), "start"], [n-1, bucketAxis(ser[n-1][0], R.unit), "end"]];
+  const step = mx > 6000 ? 3000 : mx > 2400 ? 1200 : mx > 900 ? 300 : mx > 360 ? 120 : 60;
+  const grid = []; for (let g = step; g < mx*1.1; g += step) grid.push(g);
+  lineChart($("chart"), $("tip"), ser.map(s => ({v:s[1], k:s[0]})), {
+    id:"t", h:170, min:0, max:Math.max(1, mx*1.1), needPositive:true, emptyText:"这段时间没有聆听记录",
+    aria:`${dev.name}${R_LABEL[state.r]}${UNIT_LBL[R.unit]}聆听时长`,
+    grid, gridLabel: g => `${g/60}h`, xLabels: xl,
+    tip: s => `${bucketTip(s.k, R.unit)} · ${hm(s.v)}`
+  });
+
+  // stats
+  if (R.longest && R.maxday && R.total > 0){
+    $("sLong").innerHTML = hmBig(R.longest[2]);
+    const [a, b] = R.longest; const sameDay = a.slice(0,10) === b.slice(0,10);
+    $("sLongD").textContent = `${smartDate(a.slice(0,10))} ${a.slice(11)}–${sameDay ? "" : "次日 "}${b.slice(11)}`;
+    $("sMax").innerHTML = hmBig(R.maxday[1]); $("sMaxD").textContent = cnDate(R.maxday[0]);
+    $("sCnt").innerHTML = `${R.sessions.toLocaleString("en-US")}<em>次</em>`;
+    $("sNight").innerHTML = `${Math.round(R.night / R.total * 100)}<em>%</em>`;
+    $("sNightD").textContent = `共 ${hm(R.night)}`;
+  } else {
+    ["sLong","sMax","sCnt","sNight"].forEach(id => $(id).textContent = "—");
+    ["sLongD","sMaxD","sNightD"].forEach(id => $(id).textContent = "");
+  }
+
+  // hours
+  const pk = clock(R.hours);
+  const all = R.hours.reduce((a,b)=>a+b,0);
+  if (all){
+    const blocks = [["凌晨 0–6 点",0],["上午 6–12 点",6],["下午 12–18 点",12],["晚上 18–24 点",18]]
+      .map(([name,h]) => [name, R.hours.slice(h,h+6).reduce((a,b)=>a+b,0)]).sort((a,b) => b[1]-a[1]);
+    $("hoursSub").textContent = `${R_LABEL[state.r]}，${blocks[0][0]}听得最多（${Math.round(blocks[0][1]/all*100)}%），其次是${blocks[1][0]}（${Math.round(blocks[1][1]/all*100)}%）。每一格是一小时，越长听得越久。`;
+  } else $("hoursSub").textContent = "这段时间没有聆听记录。";
+
+  // volume + safety
+  $("vAvg").innerHTML = R.laeq ? `${R.laeq.toFixed(1)}<em>dB</em>` : "—";
+  if (R.maxweek){
+    $("vWeekK").textContent = `最响的一周（${smartDate(R.maxweek[0])}起）`;
+    $("vWeek").innerHTML = `${R.maxweek[1] < 0.1 ? "<0.1" : R.maxweek[1]}<em>% 额度</em>`;
+    $("vGauge").style.width = Math.max(1.5, Math.min(100, R.maxweek[1])) + "%";
+  } else { $("vWeekK").textContent = "最响的一周"; $("vWeek").textContent = "—"; $("vGauge").style.width = "0"; }
+  const vs = ser.map(s => ({v:s[2], k:s[0]}));
+  const vv = vs.map(s => s.v).filter(v => v != null);
+  const vmax = vs.reduce((a,b) => (b.v ?? -1) > (a.v ?? -1) ? b : a, vs[0]);
+  $("vUnit").textContent = `${UNIT_LBL[R.unit]}平均（dB）`;
+  $("volPeak").textContent = vv.length ? `最高 ${bucketTip(vmax.k, R.unit)} · ${vmax.v.toFixed(1)} dB` : "";
+  const vlo = vv.length ? Math.floor((Math.min(...vv) - 2) / 5) * 5 : 40, vhi = vv.length ? Math.ceil((Math.max(...vv) + 2) / 5) * 5 : 80;
+  const vgrid = []; for (let g = vlo + 5; g < vhi; g += 5) vgrid.push(g);
+  lineChart($("vchart"), $("vtip"), vs, {
+    id:"v", h:150, min:vlo, max:vhi, emptyText:"这段时间没有音量记录",
+    aria:`${dev.name}${R_LABEL[state.r]}平均音量`, grid:vgrid, gridLabel: g => `${g}`, xLabels: xl,
+    tip: s => s.v == null ? `${bucketTip(s.k, R.unit)} · 没听` : `${bucketTip(s.k, R.unit)} · ${s.v.toFixed(1)} dB`
+  });
+
+  // years
+  const yrs = Object.entries(dev.years);
+  const ymx = Math.max(...yrs.map(y => y[1]), 0.0001);
+  $("years").innerHTML = yrs.map(([y, h]) => {
+    const firstY = +dev.first.slice(0,4) === +y && dev.first.slice(5,7) !== "01" ? `${+dev.first.slice(5,7)}月起` : (+y === END_Y ? `到${md(DATA.end)}` : "");
+    const txt = h >= 1 ? `${Math.round(h).toLocaleString("en-US")} 小时` : `${Math.round(h*60)} 分`;
+    return `<div class="yr"><span class="y">${y}<small>${firstY}</small></span><span class="bar"><i style="width:${Math.max(1.5, h/ymx*100)}%"></i></span><span class="h">${txt}</span></div>`;
+  }).join("");
+  const best = yrs.reduce((a,b) => b[1] > a[1] ? b : a);
+  $("yearsSub").textContent = yrs.length > 1 ? `${best[0]} 年听得最多，一共 ${Math.round(best[1]).toLocaleString("en-US")} 小时。` : `只在 ${best[0]} 年用过。`;
+}
+
+document.querySelectorAll("#seg button").forEach(b => b.addEventListener("click", () => { state.r = b.dataset.r; render(); }));
+$("srcPill").textContent = `健康导出 · ${dot(DATA.end)}`;
+$("note").textContent = `数据来自 iPhone 健康 App 导出的「耳机音频音量」记录，共 ${DATA.records.toLocaleString("en-US")} 条，从 ${cnDate(DATA.devices[0].first)} 到 ${cnDate(DATA.end)}。时长按每条记录的起止时间合并计算，几台设备同时记到的部分只算一次。平均音量按声能平均；每周额度按 80 分贝 40 小时、每高 3 分贝时间减半折算。“近 N 天”都算到 ${cnDate(DATA.end)}。`;
+render();
+
+</script>
+</body>
+</html>
