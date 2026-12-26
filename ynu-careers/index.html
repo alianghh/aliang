@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- Chosen Palette: 温润矿石青与暖砂中性色（Warm Stone Neutrals & Mineral Teal）——主背景 #F7F5F0 暖米白营造沉静学术阅读氛围，卡片采用纯白 #FFFFFF 配浅砂边框 #E6E1D8；核心数据色为矿石青 #1F4E5F（呼应材料与半导体工艺），辅色采用鼠尾草绿 #4E7D6A（高景气/正收益）、暖陶琥珀 #C47D4E（关键锚点/警示高亮）、灰蓝 #5A7084（对比基准）与暗玫灰 #A85C5C（下行周期警示），整体克制和谐且具备高对比可读性。 -->
+<!-- Application Structure Plan: 应用未按原报告线性章节堆砌，而是重构为以决策任务为导向的五视图单页架构（Tab SPA）：1.「全景速览」提炼核心结论、春季落实率横评与三层证据口径；2.「材料院全体」整合学科沿革、统考专硕结构、生源地域流向、+40%硕士溢价测算与四大雇主筛选库；3.「陈秀华课题组」作为核心焦点，以HTML/CSS交互生态图拆解云大—昆工联合大团队、以图表联动卡片展示五大科研赛道与2024—2026顶刊产出、并提供可按证据等级筛选的毕业去向实证库；4.「薪资与试算」通过硕博切换、月/年双口径雇主基准、云能硅材学历双面镜剖析及交互式区域净结余试算沙盒，揭示周期分化与性价比逻辑；5.「报考与尽调」将建议转化为可勾选尽调清单与按方向生成的套磁信模板。此结构避免超长滚动，让用户可在“宏观基本盘—导师赛道—真实回报—行动决策”间高效跳转。 -->
+<!-- Visualization & Content Choices: 所有图表均采用 Chart.js（Canvas渲染，禁用SVG与Mermaid）。1. 春季初次落实率 -> 比较 -> 横向柱状图 -> 悬停口径提示 -> 清晰凸显材料院40.48%校内优势并校准时点 -> Chart.js；2. 统考硕士专业结构 -> 构成 -> 环形图 -> 悬停明细 -> 直观呈现87.3%专硕主体特征 -> Chart.js；3. 2023届生源地域流向 -> 对比构成 -> 百分比堆叠柱状图 -> 悬停核验 -> 揭示省内外生源留滇分化 -> Chart.js；4. 课题组五大方向映射薪资 -> 关联比较 -> 浮动区间柱状图 -> 硕博切换与点击联动赛道详情卡片 -> 建立“课题决定薪资上限”的直观映射 -> Chart.js；5. 四大薪资梯队区间 -> 对比 -> 浮动区间柱状图 -> 全部/硕士/博士动态筛选 -> 突出半导体与传统产线倍差 -> Chart.js；6. 代表雇主公开基准 -> 对比 -> 月薪(K/月)/年薪(万元/年)双口径切换水平浮动图 + 行业筛选 -> 严防不同口径强行换算失真 -> Chart.js；7. 云能硅材学历构成 -> 占比警示 -> 环形图 -> 悬停详注 -> 揭示560人仅2名硕士的错配风险 -> Chart.js；8. 区域净结余试算 -> 交互模拟 -> 分组柱状图 -> 滑块与补贴勾选实时重算 -> 量化对比沿海高薪与昆明安家费净结余 -> Chart.js。联合大团队生态图、历史时间轴、双院系矩阵、尽调清单均由纯HTML/CSS与Tailwind构建。 -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云南大学材料院及陈秀华课题组就业与薪资调研看板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        sand: {
+          50: '#FAF8F5',
+          100: '#F7F5F0',
+          200: '#E6E1D8',
+          300: '#D4CEC2',
+          400: '#ADA597',
+          600: '#6B655B',
+          800: '#3D3A34',
+          900: '#262420'
+        },
+        mineral: {
+          50: '#F0F5F7',
+          100: '#DCE7EB',
+          500: '#2E6B80',
+          700: '#1F4E5F',
+          800: '#183C4A'
+        },
+        amberwarm: {
+          50: '#FBF4EE',
+          100: '#F3E3D5',
+          500: '#C47D4E',
+          700: '#9A5B32'
+        },
+        sage: {
+          50: '#F1F6F3',
+          100: '#DFEAE4',
+          600: '#4E7D6A',
+          700: '#3B6152'
+        },
+        rosemuted: {
+          50: '#FAF2F2',
+          100: '#F0DEDE',
+          600: '#A85C5C',
+          700: '#854444'
+        },
+        slateinfo: {
+          50: '#F2F5F8',
+          600: '#5A7084'
+        }
+      },
+      fontFamily: {
+        sans: ['"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 290px;
+  max-height: 360px;
+  overflow: hidden;
+}
+.chart-container-sm {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 245px;
+  max-height: 290px;
+  overflow: hidden;
+}
+.chart-container-tall {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 360px;
+  max-height: 440px;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 320px;
+  }
+  .chart-container-sm {
+    height: 265px;
+  }
+  .chart-container-tall {
+    height: 400px;
+  }
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.range-mineral {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E6E1D8;
+  outline: none;
+}
+.range-mineral::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #1F4E5F;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.range-mineral::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #1F4E5F;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.view-pane {
+  animation: fadePanel 0.22s ease-out;
+}
+@keyframes fadePanel {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body class="bg-sand-100 text-sand-900 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sand-200 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-mineral-700 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">材</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-sand-900 truncate tracking-tight">云南大学材料院与陈秀华课题组就业薪资调研</h1>
+          <p class="text-xs text-sand-600 truncate">基准口径：官方文件 · 论文/专利/公告核实 · 2025—2026市场薪酬推演</p>
+        </div>
+      </div>
+      <nav aria-label="主导航" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+        <button type="button" data-tab="overview" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-mineral-700 text-white shadow-sm">全景速览</button>
+        <button type="button" data-tab="school" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-sand-800 hover:bg-sand-100">材料院全体</button>
+        <button type="button" data-tab="chen-group" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-sand-800 hover:bg-sand-100">陈秀华课题组</button>
+        <button type="button" data-tab="salary" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-sand-800 hover:bg-sand-100">薪资与试算</button>
+        <button type="button" data-tab="guide" class="nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-sand-800 hover:bg-sand-100">报考与尽调</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+  <section id="view-overview" class="view-pane space-y-6">
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mineral-50 border border-mineral-100 text-mineral-700 text-xs font-medium">
+            <span>◈</span>
+            <span>核心研究综述与导航入口</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-sand-900 leading-snug">
+            工科就业第一梯队，校长联合团队托底，但组内赛道决定倍差起薪
+          </h2>
+          <p class="text-sm sm:text-base text-sand-600 leading-relaxed">
+            本板块作为全报告的驾驶舱，凝练云南大学材料与能源学院全体研究生的就业基本盘与陈秀华课题组最关键的结构性发现，并清晰划分三类信息证据口径。您可以先通过下方核心指标与春季初次落实率对比建立直观判断，再点击板块卡片逐层下钻至培养结构、导师联合团队、市场薪酬分层与报考行动清单。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:flex-col lg:w-52 shrink-0">
+          <button type="button" data-goto="chen-group" class="flex-1 lg:flex-none px-4 py-2.5 rounded-xl bg-mineral-700 hover:bg-mineral-800 text-white text-sm font-medium transition-colors text-center">直达陈秀华课题组 ▸</button>
+          <button type="button" data-goto="salary" class="flex-1 lg:flex-none px-4 py-2.5 rounded-xl bg-amberwarm-50 hover:bg-amberwarm-100 text-amberwarm-700 border border-amberwarm-100 text-sm font-medium transition-colors text-center">进入薪资与净结余试算</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-4">
+          <div class="flex items-center justify-between text-xs text-sand-600 mb-1">
+            <span>2025届春季初次落实率</span>
+            <span class="px-2 py-0.5 rounded bg-mineral-100 text-mineral-700 font-medium">3月24日快照</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-mineral-700 tabular-nums">40.48%</div>
+          <p class="text-xs text-sand-600 mt-1.5">168名毕业硕博 · 全校29单位第4 / 理工第3 · 高出均值19.27个百分点</p>
+        </div>
+
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-4">
+          <div class="flex items-center justify-between text-xs text-sand-600 mb-1">
+            <span>全校年终落实率基准</span>
+            <span class="px-2 py-0.5 rounded bg-sage-100 text-sage-700 font-medium">官方口径</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-sage-700 tabular-nums">&gt;90%</div>
+          <p class="text-xs text-sand-600 mt-1.5">央视网2025年6月披露近三年稳定超90%；2024届毕业生满意度91.78%</p>
+        </div>
+
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-4">
+          <div class="flex items-center justify-between text-xs text-sand-600 mb-1">
+            <span>官方披露硕士薪资溢价</span>
+            <span class="px-2 py-0.5 rounded bg-amberwarm-100 text-amberwarm-700 font-medium">2026.7院发</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-amberwarm-700 tabular-nums">+40%</div>
+          <p class="text-xs text-sand-600 mt-1.5">研究生平均薪资较本科高出40%；核心研发岗普遍硬性要求硕士及以上</p>
+        </div>
+
+        <div class="rounded-xl bg-sand-50 border border-sand-200 p-4">
+          <div class="flex items-center justify-between text-xs text-sand-600 mb-1">
+            <span>陈秀华组合作学者网络</span>
+            <span class="px-2 py-0.5 rounded bg-slateinfo-50 text-slateinfo-600 font-medium">Scilit统计</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold text-sand-900 tabular-nums">103人</div>
+          <p class="text-xs text-sand-600 mt-1.5">深度融入现任校长马文会教授及昆工国家重点实验室硅材料联合大团队</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-sand-900">云南大学2025届研究生春季初次去向落实率对比</h3>
+            <p class="text-xs text-sand-600 mt-0.5">统计截至2025年3月24日9:00（多家媒体转载）· 仅列示报告披露样本学院</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-100 text-xs font-medium">悬停查看明细</span>
+        </div>
+        <div class="chart-container my-auto">
+          <canvas id="chartOverviewRate"></canvas>
+        </div>
+        <p class="text-xs text-sand-600 leading-relaxed mt-3 pt-3 border-t border-sand-200">
+          核心解读：材料院（40.48%）约为化学院（20.82%）近2倍、物理与天文学院（7.07%）近6倍，反映工程专硕在秋招阶段提前对接实体产业的抗压优势。但需校准：3月下旬省考、事业单位及博士“申请-考核”尚未落地，近六成未签约学生主要集中在4—6月完成签约或升学。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">双极薪资锚点与数据口径分层</h3>
+          <p class="text-xs text-sand-600 mt-0.5">学院未公布官方分专业薪资台账，点击下方按钮切换查看三层证据说明</p>
+          <div class="flex flex-wrap gap-1.5 mt-4" id="evidenceTabs">
+            <button type="button" data-ev="official" class="ev-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white transition-colors">1. 官方公开数据</button>
+            <button type="button" data-ev="verified" class="ev-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200 transition-colors">2. 核实案例与线索</button>
+            <button type="button" data-ev="market" class="ev-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200 transition-colors">3. 市场薪酬推演</button>
+          </div>
+          <div id="evidenceBox" class="mt-3 p-4 rounded-xl bg-sand-50 border border-sand-200 text-sm text-sand-800 leading-relaxed min-h-[120px]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-mineral-50 border border-mineral-100">
+            <span class="text-xs font-medium text-mineral-800">留滇省属重点国企研发（硕）</span>
+            <span class="text-sm font-bold text-mineral-700 tabular-nums">12万—15万/年</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-sage-50 border border-sage-100">
+            <span class="text-xs font-medium text-sage-700">长/珠三角半导体及硅负极（硕）</span>
+            <span class="text-sm font-bold text-sage-700 tabular-nums">16万—30万/年</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-amberwarm-50 border border-amberwarm-100">
+            <span class="text-xs font-medium text-amberwarm-700">对口博士研发岗主流总包</span>
+            <span class="text-sm font-bold text-amberwarm-700 tabular-nums">25万—40万+/年</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" data-goto="school" class="text-left bg-white hover:border-mineral-500 rounded-2xl border border-sand-200 p-5 shadow-sm transition-all group">
+        <div class="w-9 h-9 rounded-lg bg-mineral-50 text-mineral-700 flex items-center justify-center text-lg mb-3">◎</div>
+        <h4 class="font-bold text-sand-900 group-hover:text-mineral-700 transition-colors">材料院培养与去向 ▸</h4>
+        <p class="text-xs text-sand-600 mt-1.5 leading-relaxed">84名师资、87.3%专硕占比、省内外留滇流向、+40%溢价测算与四大代表雇主库。</p>
+      </button>
+      <button type="button" data-goto="chen-group" class="text-left bg-white hover:border-mineral-500 rounded-2xl border border-sand-200 p-5 shadow-sm transition-all group">
+        <div class="w-9 h-9 rounded-lg bg-sage-50 text-sage-700 flex items-center justify-center text-lg mb-3">◈</div>
+        <h4 class="font-bold text-sand-900 group-hover:text-mineral-700 transition-colors">陈秀华联合大团队 ▸</h4>
+        <p class="text-xs text-sand-600 mt-1.5 leading-relaxed">校长马文会团队协同图谱、2024—2026五大子方向顶刊映射与已核实去向案例。</p>
+      </button>
+      <button type="button" data-goto="salary" class="text-left bg-white hover:border-mineral-500 rounded-2xl border border-sand-200 p-5 shadow-sm transition-all group">
+        <div class="w-9 h-9 rounded-lg bg-amberwarm-50 text-amberwarm-700 flex items-center justify-center text-lg mb-3">◆</div>
+        <h4 class="font-bold text-sand-900 group-hover:text-mineral-700 transition-colors">薪资分层与净结余 ▸</h4>
+        <p class="text-xs text-sand-600 mt-1.5 leading-relaxed">四大梯队对比、月/年双口径雇主基准、云能硅材学历警示与生活净结余沙盒。</p>
+      </button>
+      <button type="button" data-goto="guide" class="text-left bg-white hover:border-mineral-500 rounded-2xl border border-sand-200 p-5 shadow-sm transition-all group">
+        <div class="w-9 h-9 rounded-lg bg-slateinfo-50 text-slateinfo-600 flex items-center justify-center text-lg mb-3">✓</div>
+        <h4 class="font-bold text-sand-900 group-hover:text-mineral-700 transition-colors">报考策略与套磁模板 ▸</h4>
+        <p class="text-xs text-sand-600 mt-1.5 leading-relaxed">可勾选进组尽调清单、定向服务期核查与直引最新顶刊的套磁邮件模板生成。</p>
+      </button>
+    </div>
+
+    <div class="rounded-xl bg-amberwarm-50/70 border border-amberwarm-100 px-4 py-3 text-xs text-sand-800 leading-relaxed">
+      <span class="font-bold text-amberwarm-700">数据透明度与噪声剔除说明：</span>
+      云南大学近年未公开发布详尽分学院研究生就业质量年度报告与分专业官方薪酬台账，材料院官网“升学就业率”栏目仅以图片展示无检索文字数据。陈秀华课题组并无对外公开的历届毕业生完整去向清单，知乎/牛客等社区缺乏针对云南大学陈秀华教授的专门评价——网络上高频出现的广州中医药大学、上海交通大学同名学者信息已在本调研中全部剔除。
+    </div>
+  </section>
+
+  <section id="view-school" class="view-pane hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mineral-50 border border-mineral-100 text-mineral-700 text-xs font-medium mb-2">
+        <span>◎</span>
+        <span>学院基本盘与宏观就业全景</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-sand-900">材料与能源学院：学科平台、培养结构与去向生态</h2>
+      <p class="text-sm text-sand-600 mt-2 leading-relaxed max-w-4xl">
+        本板块汇总学院的学科发展脉络、2024年硕士统考专业倾斜结构、全校生源地域流向以及可核实的四大类雇主去向。理解“专硕为主体、留滇与东进双极分化、官方+40%硕士溢价”三大特征，有助于为后续评估陈秀华课题组在院内的相对位置建立清晰坐标系。
+      </p>
+
+      <div class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+          <div class="text-xs text-sand-600">专任教师（2026.9细则）</div>
+          <div class="text-xl font-bold text-sand-900 tabular-nums mt-0.5">84名</div>
+          <div class="text-xs text-sand-600 mt-1">教授24.5% · 博士90% · 外缘86.4%</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+          <div class="text-xs text-sand-600">实验场地与设备总值</div>
+          <div class="text-xl font-bold text-sand-900 tabular-nums mt-0.5">1.5万㎡ / 2亿</div>
+          <div class="text-xs text-sand-600 mt-1">早年简介口径在校本研近700人</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+          <div class="text-xs text-sand-600">2025届毕业研究生</div>
+          <div class="text-xl font-bold text-mineral-700 tabular-nums mt-0.5">168人</div>
+          <div class="text-xs text-sand-600 mt-1">占全校5,600毕业研究生 3.0%</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+          <div class="text-xs text-sand-600">ESI全球学科排位</div>
+          <div class="text-xl font-bold text-sage-700 tabular-nums mt-0.5">前 1%</div>
+          <div class="text-xs text-sand-600 mt-1">自2021年1月起持续保持</div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-5 border-t border-sand-200">
+        <div class="text-xs font-bold text-sand-800 mb-3">学科演进与“校长团队”资源协同节点</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-sand-50 border border-sand-200">
+            <div class="font-bold text-mineral-700 tabular-nums">1940s</div>
+            <div class="text-sand-600 mt-1">半导体与固体物理教研室起步</div>
+          </div>
+          <div class="p-3 rounded-lg bg-sand-50 border border-sand-200">
+            <div class="font-bold text-mineral-700 tabular-nums">2006 / 2009</div>
+            <div class="text-sand-600 mt-1">获批一级硕士点及材料工程专硕点</div>
+          </div>
+          <div class="p-3 rounded-lg bg-sand-50 border border-sand-200">
+            <div class="font-bold text-mineral-700 tabular-nums">2015 / 2018</div>
+            <div class="text-sand-600 mt-1">建材料学院；获一级博士点及博后站</div>
+          </div>
+          <div class="p-3 rounded-lg bg-sand-50 border border-sand-200">
+            <div class="font-bold text-mineral-700 tabular-nums">2019</div>
+            <div class="text-sand-600 mt-1">整合能源院更名材料与能源学院</div>
+          </div>
+          <div class="p-3 rounded-lg bg-amberwarm-50 border border-amberwarm-100">
+            <div class="font-bold text-amberwarm-700 tabular-nums">2024.09—10</div>
+            <div class="text-sand-800 mt-1">马文会任校长；签约能投集团与能投新材</div>
+          </div>
+          <div class="p-3 rounded-lg bg-sage-50 border border-sage-100">
+            <div class="font-bold text-sage-700 tabular-nums">2026</div>
+            <div class="text-sand-800 mt-1">承担教育部云南高研院专项校企博士培养</div>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">国家光电能源材料国际联合研究中心</span>
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">云南省微纳材料与技术重点实验室</span>
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">碳中和绿色低碳技术重点实验室</span>
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">电磁材料与器件重点实验室</span>
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">材料基因工程（计算）中心</span>
+          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-sand-800">云南大学电镜中心</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="mb-3">
+          <h3 class="text-base font-bold text-sand-900">2024年硕士统考更新拟招生结构（合计110人）</h3>
+          <p class="text-xs text-sand-600 mt-0.5">扣除推免后统考计划；各专业另一般预留不超过50%计划接收推免生</p>
+        </div>
+        <div class="chart-container-sm relative my-auto">
+          <canvas id="chartAdmissionMix"></canvas>
+          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-8">
+            <span class="text-2xl font-bold text-mineral-700 tabular-nums">87.3%</span>
+            <span class="text-xs text-sand-600">专硕占比</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-sand-200 text-xs text-sand-600 leading-relaxed">
+          085601 材料工程（专硕）覆盖光伏、红外光电、稀贵金属、储能储氢等12个应用方向，使毕业生更早进入秋招制造与研发渠道；080500 学术博士则覆盖普招“申请-考核”、硕博连读、直博（≤20%）、西南联研院及高研院专项。
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="mb-3">
+          <h3 class="text-base font-bold text-sand-900">云南大学2023届全校毕业生生源地域流向</h3>
+          <p class="text-xs text-sand-600 mt-0.5">援引《2023届就业质量年度报告》第三方转载 · 2020届留滇比例为53.73%</p>
+        </div>
+        <div class="chart-container my-auto">
+          <canvas id="chartRegionFlow"></canvas>
+        </div>
+        <div class="mt-3 pt-3 border-t border-sand-200 text-xs text-sand-600 leading-relaxed">
+          全校留滇意愿受生源影响极大（省内生源84.55%留滇 vs 省外生源仅22.23%）。全国研究显示东部吸纳超60%工科硕士，材料院毕业生东进长三角/珠三角比例预计显著高于全校均值，且2026年院官方指导文件指出东南亚新能源正成为新兴海外增量方向。
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-sand-200">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">全体研究生薪资锚点与“网络噪声”剥离器</h3>
+          <p class="text-xs text-sand-600 mt-0.5">利用官方披露“+40%溢价”对照2026全国材料本科均薪（7,304元/月）进行说明性线性测算，非校方实测调查值</p>
+        </div>
+        <div class="flex items-center gap-2 bg-sand-50 px-3 py-2 rounded-xl border border-sand-200">
+          <span class="text-xs text-sand-600 shrink-0">折算月数：</span>
+          <div class="flex gap-1" id="monthMultBtns">
+            <button type="button" data-m="12" class="mult-btn px-2.5 py-1 rounded text-xs font-medium bg-white border border-sand-200 text-sand-800">12薪</button>
+            <button type="button" data-m="13" class="mult-btn px-2.5 py-1 rounded text-xs font-medium bg-mineral-700 text-white">13薪</button>
+            <button type="button" data-m="14" class="mult-btn px-2.5 py-1 rounded text-xs font-medium bg-white border border-sand-200 text-sand-800">14薪</button>
+            <button type="button" data-m="15" class="mult-btn px-2.5 py-1 rounded text-xs font-medium bg-white border border-sand-200 text-sand-800">15薪</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 items-stretch">
+        <div class="lg:col-span-5 p-4 rounded-xl bg-mineral-50 border border-mineral-100 flex flex-col justify-center">
+          <div class="text-xs font-bold text-mineral-700 mb-2">官方+40%学历溢价 · 线性估算中枢</div>
+          <div class="flex items-baseline gap-2 flex-wrap">
+            <span class="text-xs text-sand-600">本科基准 7,304 元/月 × 1.4 =</span>
+            <span class="text-2xl font-bold text-mineral-700 tabular-nums">10,226 元/月</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-mineral-100 flex items-center justify-between">
+            <span class="text-xs text-sand-800">当前按 <strong id="selectedMultLabel">13</strong> 薪估算年薪</span>
+            <span id="estimatedAnnual" class="text-xl font-bold text-sand-900 tabular-nums">13.29 万元/年</span>
+          </div>
+          <p class="text-xs text-sand-600 mt-2 leading-relaxed">
+            注：职友集2026年半导体/新材料本科均薪为7,577元/月（线性×1.4约10,608元/月）。报告指出实际起薪呈“省内10万—15万”与“省外核心研发16万—28万”双极分化。
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-rosemuted-50/70 border border-rosemuted-100">
+            <div class="text-xs font-bold text-rosemuted-700 mb-1">干扰噪声 · 偏高</div>
+            <div class="text-lg font-bold text-sand-900 tabular-nums">30,000 元/月</div>
+            <p class="text-xs text-sand-600 mt-1">脉脉“云大技术岗中位数”，样本高度偏向工作多年的互联网/计算机校友。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rosemuted-50/70 border border-rosemuted-100">
+            <div class="text-xs font-bold text-rosemuted-700 mb-1">干扰噪声 · 混合均值</div>
+            <div class="text-lg font-bold text-sand-900 tabular-nums">8,211.81 元/月</div>
+            <p class="text-xs text-sand-600 mt-1">薪酬网2024高校指数（云南第1），受全校文科本科与基层公职起薪拉低。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rosemuted-50/70 border border-rosemuted-100">
+            <div class="text-xs font-bold text-rosemuted-700 mb-1">干扰噪声 · 过时口径</div>
+            <div class="text-lg font-bold text-sand-900 tabular-nums">5,300 元/月</div>
+            <p class="text-xs text-sand-600 mt-1">高考聚合站引用2021届全校应届（毕业5年9,700元），不代表材料院研究生。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">四大毕业去向与可核实雇主生态库</h3>
+          <p class="text-xs text-sand-600 mt-0.5">按去向类别筛选或检索关键词，查看典型岗位与证据核实级别</p>
+        </div>
+        <div class="w-full md:w-64">
+          <input id="employerSearch" type="text" placeholder="搜索单位，如：贵研、隆基、贝特瑞..." class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-sand-200 bg-sand-50 focus:bg-white focus:outline-none focus:border-mineral-500">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 mb-4" id="destFilterBtns">
+        <button type="button" data-cat="all" class="dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">全部类别</button>
+        <button type="button" data-cat="soe" class="dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">在滇重点国企/院所</button>
+        <button type="button" data-cat="leader" class="dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">新能源/半导体龙头</button>
+        <button type="button" data-cat="academic" class="dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">读博深造/高校科研</button>
+        <button type="button" data-cat="public" class="dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">体制内/校内过渡岗</button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-sand-200">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead class="bg-sand-50 text-xs text-sand-600 font-semibold border-b border-sand-200">
+            <tr>
+              <th class="py-3 px-4 w-40">去向类别</th>
+              <th class="py-3 px-4 w-56">代表用人单位</th>
+              <th class="py-3 px-4">典型岗位与去向特征</th>
+              <th class="py-3 px-4 w-64">证据层级与核实情况</th>
+            </tr>
+          </thead>
+          <tbody id="destTableBody" class="divide-y divide-sand-200 text-xs sm:text-sm text-sand-800 bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center pt-1">
+      <button type="button" data-goto="overview" class="text-xs sm:text-sm font-medium text-sand-600 hover:text-mineral-700">← 返回全景速览</button>
+      <button type="button" data-goto="chen-group" class="px-4 py-2 rounded-xl bg-mineral-700 hover:bg-mineral-800 text-white text-xs sm:text-sm font-medium transition-colors">下一板块：陈秀华课题组深度解析 →</button>
+    </div>
+  </section>
+
+  <section id="view-chen-group" class="view-pane hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-50 border border-sage-100 text-sage-700 text-xs font-medium mb-2">
+        <span>◈</span>
+        <span>核心聚焦 · 导师资源纵深与毕业去向追踪</span>
+      </div>
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div class="max-w-3xl">
+          <h2 class="text-xl sm:text-2xl font-bold text-sand-900">陈秀华教授课题组：跨校联合大团队与五大高分化赛道</h2>
+          <p class="text-sm text-sand-600 mt-2 leading-relaxed">
+            本板块聚焦您的核心调研对象。最关键的结构性发现是：陈秀华课题组并非孤立运转的小实验室，而是深度融入现任云南大学校长马文会教授核心的“云大—昆工”跨校硅材料与新能源联合大团队。您可以点击下方生态图节点检视平台与项目资源，点击五大子方向柱条查看2024—2026最新顶刊映射，并按证据性质筛选公开核实的毕业去向与跨源线索。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-mineral-50 border border-mineral-100 text-mineral-800 font-medium">正高级教授 / 博士生导师</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sand-50 border border-sand-200 text-sand-800">2001 昆工矿物加工工程博士</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sand-50 border border-sand-200 text-sand-800">2002—2004 日本东京大学ULSI博后</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amberwarm-50 border border-amberwarm-100 text-amberwarm-700">邮箱：chenxh@ynu.edu.cn</span>
+          </div>
+        </div>
+        <div class="lg:w-72 shrink-0 rounded-xl bg-sand-50 border border-sand-200 p-4 text-xs space-y-2.5">
+          <div class="font-bold text-sand-900">双院系并行招生通道</div>
+          <div class="p-2.5 rounded-lg bg-white border border-sand-200">
+            <div class="font-bold text-mineral-700">(035) 材料与能源学院</div>
+            <div class="text-sand-600 mt-0.5">080500 材料科学与工程（学硕/博）<br>085601 材料工程（专硕）</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-sand-200">
+            <div class="font-bold text-sage-700">(027) 国际河流与生态安全研究院</div>
+            <div class="text-sand-600 mt-0.5">085700 资源与环境专博（普招1人）<br>2026高研院专项校企博士（2人）</div>
+          </div>
+          <div class="text-rosemuted-700 leading-relaxed pt-1 border-t border-sand-200">
+            职称纠偏：个别博客曾误标“昆工副教授”，云大官网名录及招生目录均明确其为云大教授、博导。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">“云大—昆工”跨校联合科研生态图（点击节点查看详情）</h3>
+          <p class="text-xs text-sand-600 mt-0.5">纯HTML/CSS交互架构图 · 揭示课题组背后的资源护城河与产学研出口</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-mineral-50 text-mineral-700 text-xs font-medium">Scilit累计合作学者 103人</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 flex flex-col gap-3 justify-center bg-sand-50 rounded-xl border border-sand-200 p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+            <button type="button" data-node="ma" class="eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all">
+              <div class="text-xs font-bold text-amberwarm-700">核心引领</div>
+              <div class="text-sm font-bold text-sand-900 mt-0.5">马文会教授团队</div>
+              <div class="text-xs text-sand-600 mt-0.5">现任云南大学校长</div>
+            </button>
+            <button type="button" data-node="chen" class="eco-node p-3.5 rounded-xl border-2 border-mineral-700 bg-mineral-700 text-white text-left shadow-sm transition-all">
+              <div class="text-xs opacity-90">核心枢纽</div>
+              <div class="text-sm font-bold mt-0.5">陈秀华教授课题组</div>
+              <div class="text-xs opacity-85 mt-0.5">云大材料院 · 双院招生</div>
+            </button>
+            <button type="button" data-node="kmust" class="eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all">
+              <div class="text-xs font-bold text-slateinfo-600">跨校协同</div>
+              <div class="text-sm font-bold text-sand-900 mt-0.5">昆工硅冶金团队</div>
+              <div class="text-xs text-sand-600 mt-0.5">李绍元/席风硕/吕国强</div>
+            </button>
+          </div>
+
+          <div class="text-center text-sand-400 text-xs tracking-widest select-none">⇅ 共同通讯 · 共建项目 · 成果共享 ⇅</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-node="platforms" class="eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all">
+              <div class="text-xs font-bold text-mineral-700">科研硬件平台</div>
+              <div class="text-sm font-bold text-sand-900 mt-0.5">云大 + 昆工双重点基地</div>
+              <div class="text-xs text-sand-600 mt-0.5">国家光电中心 · 复杂有色金属国重</div>
+            </button>
+            <button type="button" data-node="grants" class="eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all">
+              <div class="text-xs font-bold text-sage-700">经费与获奖</div>
+              <div class="text-sm font-bold text-sand-900 mt-0.5">多项国自科 / 重点研发</div>
+              <div class="text-xs text-sand-600 mt-0.5">2024.12 自然科学奖二等奖</div>
+            </button>
+          </div>
+
+          <div class="text-center text-sand-400 text-xs tracking-widest select-none">↓ 校企联合博士 · 论文合作 · 研发输出 ↓</div>
+
+          <button type="button" data-node="industry" class="eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-amberwarm-700">产业龙头绑定圈</div>
+                <div class="text-sm font-bold text-sand-900 mt-0.5">贵研资源 · 曲靖隆基 · 云能硅材 · 北方奥雷德 · 贝特瑞线索</div>
+              </div>
+              <span class="text-xs text-mineral-700 font-medium">查看合作详情 ▸</span>
+            </div>
+          </button>
+        </div>
+
+        <div id="ecoDetailCard" class="lg:col-span-5 rounded-xl bg-mineral-50/60 border border-mineral-100 p-5 flex flex-col justify-between"></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">五大细分科研子方向 × 映射市场薪资区间</h3>
+          <p class="text-xs text-sand-600 mt-0.5">“跟导师决定资源下限，做什么课题决定起薪上限” · 点击柱条或下方标签切换最新代表成果</p>
+        </div>
+        <div class="flex gap-1.5" id="trackDegToggle">
+          <button type="button" data-deg="master" class="tdeg-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">硕士推演区间</button>
+          <button type="button" data-deg="phd" class="tdeg-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">博士推演区间</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-6">
+          <div class="chart-container">
+            <canvas id="chartGroupTracksSalary"></canvas>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-3 justify-center" id="trackQuickBtns"></div>
+        </div>
+        <div class="lg:col-span-6 rounded-xl bg-sand-50 border border-sand-200 p-5" id="trackDetailPanel"></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">陈秀华组及联合大团队毕业去向公开核实与线索库</h3>
+          <p class="text-xs text-sand-600 mt-0.5">严格区分“官方文件直接核实”与“跨源关联线索”，避免过度推断</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="alumniFilterBtns">
+          <button type="button" data-af="all" class="af-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">全部案例 (4类)</button>
+          <button type="button" data-af="direct" class="af-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">官方直接核实</button>
+          <button type="button" data-af="clue" class="af-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">跨源关联线索</button>
+        </div>
+      </div>
+
+      <div id="alumniCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="mt-4 pt-4 border-t border-sand-200 text-xs text-sand-600 leading-relaxed">
+        <span class="font-bold text-sand-800">早期及近期论文/专利硕士作者训练观察：</span>
+        公开论文与专利中可见硕士生刘家森（2018年重庆交通大学本科考入，石墨烯/硅太阳电池方向），以及参与专利或SCI一作的罗智庭、雷正涛、胡焕然、刘龙思、孙慧珍、付开心等。硕士阶段普遍能接触完整实验表征并获得核心期刊/SCI论文或发明专利署名，有利应对一线材料与半导体研发简历筛选。
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center pt-1">
+      <button type="button" data-goto="school" class="text-xs sm:text-sm font-medium text-sand-600 hover:text-mineral-700">← 上一板块：材料院全体就业</button>
+      <button type="button" data-goto="salary" class="px-4 py-2 rounded-xl bg-mineral-700 hover:bg-mineral-800 text-white text-xs sm:text-sm font-medium transition-colors">下一板块：薪资分层与净结余试算 →</button>
+    </div>
+  </section>
+
+  <section id="view-salary" class="view-pane hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberwarm-50 border border-amberwarm-100 text-amberwarm-700 text-xs font-medium mb-2">
+        <span>◆</span>
+        <span>行业周期剪刀差 · 薪酬基准与性价比模拟</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-sand-900">薪资分层推演：半导体与硅负极景气溢价 vs 传统光伏下行警示</h2>
+      <p class="text-sm text-sand-600 mt-2 leading-relaxed max-w-4xl">
+        2025—2026年新材料领域内部正经历剧烈分化：国产替代半导体、SiC与锂电硅基负极扩产维持高景气，而传统晶硅光伏制造端处于深度产能出清周期。本板块将陈秀华组细分方向锚定至四大薪资梯队，提供月薪/年薪双口径雇主基准，解剖“云能硅材”双重面貌，并配备互动式区域生活净结余试算沙盒。
+      </p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">四大薪资梯队年总包推演区间（万元/年）</h3>
+          <p class="text-xs text-sand-600 mt-0.5">第三梯队（云南省属国企）为基本年薪口径，不含安家费与高比例六险两金/七险二金；第四梯队博士极少流向基层产线</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="tierDegBtns">
+          <button type="button" data-td="both" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">硕博并排对比</button>
+          <button type="button" data-td="master" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">仅看硕士</button>
+          <button type="button" data-td="phd" class="tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">仅看博士</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="chartSalaryTiers"></canvas>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4 text-xs">
+        <div class="p-3 rounded-xl bg-mineral-50 border border-mineral-100">
+          <div class="font-bold text-mineral-700">T1 半导体/三代半研发</div>
+          <div class="text-sand-600 mt-1">SiC/FZ硅单晶、Mo₂C互连薄膜。中芯、长存、天岳先进等。高景气/高壁垒。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sage-50 border border-sage-100">
+          <div class="font-bold text-sage-700">T2 硅基负极/前沿叠层</div>
+          <div class="text-sand-600 mt-1">SiO/Si-C负极、钙钛矿叠层、TOPCon。贝特瑞、宁德、比亚迪、协鑫光电。结构性景气。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slateinfo-50 border border-sand-200">
+          <div class="font-bold text-slateinfo-600">T3 云南省属国企/院所</div>
+          <div class="text-sand-600 mt-1">贵研、云铝、云锡、北方奥雷德。低生活成本叠加安家费，净结余稳健。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rosemuted-50 border border-rosemuted-100">
+          <div class="font-bold text-rosemuted-700">T4 传统产线/地州化工</div>
+          <div class="text-sand-600 mt-1">常规切片工艺、基地倒班与一线储备。2025—2026光伏控费承压，需谨慎避开。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-sand-900">对口代表雇主公开/第三方薪酬基准</h3>
+            <p class="text-xs text-sand-600 mt-0.5">保持报告原始口径不强行折算 · 可切换月薪/年薪视图及行业筛选</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0" id="unitToggleBtns">
+            <button type="button" data-unit="monthly" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">月薪口径 (K/月)</button>
+            <button type="button" data-unit="annual" class="unit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">年薪口径 (万元/年)</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-3" id="empSectorBtns">
+          <button type="button" data-sec="all" class="sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-800 text-white">全部行业</button>
+          <button type="button" data-sec="semi" class="sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">半导体</button>
+          <button type="button" data-sec="battery" class="sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">锂电与光伏</button>
+          <button type="button" data-sec="yunnan" class="sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">云南国企/基地</button>
+        </div>
+        <div class="chart-container-tall my-auto">
+          <canvas id="chartEmployers"></canvas>
+        </div>
+        <p class="text-xs text-sand-600 mt-3 pt-3 border-t border-sand-200">
+          注：单一点数值在图中以短点条或均值展示（悬停查看完整来源与备注）。如云南铝业2027公告全员均收17.38万元另含硕士12万/博士20万安家费；贝特瑞2026校招明确博士配房配车。
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-rosemuted-50 text-rosemuted-700 text-xs font-bold mb-2">双面镜警示案例</div>
+          <h3 class="text-base font-bold text-sand-900">云南能投硅材（曲靖沾益）</h3>
+          <p class="text-xs text-sand-600 mt-1 leading-relaxed">
+            既是陈秀华2026年高研院博士专项合作企业（云南唯一有机硅新材料企业），但其2027校招披露的学历构成揭示了基层岗位的错配风险：
+          </p>
+          <div class="grid grid-cols-2 gap-2.5 my-3 text-xs">
+            <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+              <div class="text-sand-600">2025年营收</div>
+              <div class="text-base font-bold text-sand-900 tabular-nums">17.18 亿元</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+              <div class="text-sand-600">2026年1—9月</div>
+              <div class="text-base font-bold text-sage-700 tabular-nums">盈 2.59 亿元</div>
+              <div class="text-sand-600">营收 15.98 亿</div>
+            </div>
+          </div>
+          <div class="chart-container-sm relative">
+            <canvas id="chartYunnengEdu"></canvas>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-8">
+              <span class="text-xl font-bold text-rosemuted-700 tabular-nums">仅 2 人</span>
+              <span class="text-xs text-sand-600">全公司560人硕士</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 p-3 rounded-xl bg-rosemuted-50 border border-rosemuted-100 text-xs text-sand-800 leading-relaxed">
+          <span class="font-bold text-rosemuted-700">核心结论：</span>公开招聘的“一类操作工（研发、工艺预备）”月薪仅 <strong>4—8K</strong>。通过博士联合专项做高端有机硅攻关可作履历跳板，但普通硕士切勿盲目流向地州工厂基层产线。
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-sand-200">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-sand-900">交互式“名义年薪 vs 年度生活净结余”试算沙盒</h3>
+          <p class="text-xs text-sand-600 mt-0.5">薪资默认锚点引自报告基准；税费五险与生活开销为可自由调节的试算假设参数，用于对比实际性价比</p>
+        </div>
+        <div class="flex gap-1.5 shrink-0" id="simDegBtns">
+          <button type="button" data-sd="master" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white">硕士预设</button>
+          <button type="button" data-sd="phd" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">博士预设</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+        <div class="lg:col-span-5 space-y-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-2.5">
+            <div class="font-bold text-sand-900 flex justify-between">
+              <span>方案A：沿海核心研发（如长/珠三角）</span>
+              <span id="lblCoastGross" class="text-mineral-700 tabular-nums">22.0 万/年</span>
+            </div>
+            <label class="block text-sand-600">税前名义年包：<span id="valCoastGross" class="font-semibold text-sand-900 tabular-nums">22</span> 万元</label>
+            <input id="inpCoastGross" type="range" min="15" max="50" step="0.5" value="22" class="range-mineral">
+            <label class="block text-sand-600">假设月均房租+日常开销：<span id="valCoastCost" class="font-semibold text-sand-900 tabular-nums">5500</span> 元/月</label>
+            <input id="inpCoastCost" type="range" min="2500" max="10000" step="250" value="5500" class="range-mineral">
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-2.5">
+            <div class="font-bold text-sand-900 flex justify-between">
+              <span>方案B：昆明省属重点国企</span>
+              <span id="lblKmGross" class="text-sage-700 tabular-nums">13.5 万/年</span>
+            </div>
+            <label class="block text-sand-600">税前基本年薪：<span id="valKmGross" class="font-semibold text-sand-900 tabular-nums">13.5</span> 万元</label>
+            <input id="inpKmGross" type="range" min="10" max="42" step="0.5" value="13.5" class="range-mineral">
+            <label class="block text-sand-600">假设月均房租+日常开销：<span id="valKmCost" class="font-semibold text-sand-900 tabular-nums">2800</span> 元/月</label>
+            <input id="inpKmCost" type="range" min="1500" max="6000" step="100" value="2800" class="range-mineral">
+            <div class="pt-1 space-y-1.5">
+              <label class="flex items-center gap-2 cursor-pointer text-sand-800">
+                <input id="chkSettle" type="checkbox" checked class="accent-mineral-700 w-4 h-4">
+                <span id="lblSettleText">叠加云铝安家费（硕士12万元，按3年均摊）</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sand-800">
+                <input id="chkRentSub" type="checkbox" checked class="accent-mineral-700 w-4 h-4">
+                <span id="lblRentSubText">计入昆明一次性租房补贴（硕士5,000元）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+            <label class="block text-sand-600">统一假设综合扣减率（个税及社保个人部分）：<span id="valTaxRate" class="font-semibold text-sand-900 tabular-nums">18%</span></label>
+            <input id="inpTaxRate" type="range" min="10" max="28" step="1" value="18" class="range-mineral">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="chart-container my-auto">
+            <canvas id="chartNetSavings"></canvas>
+          </div>
+          <div id="simTakeaway" class="mt-4 p-4 rounded-xl bg-mineral-50 border border-mineral-100 text-xs sm:text-sm text-sand-800 leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center pt-1">
+      <button type="button" data-goto="chen-group" class="text-xs sm:text-sm font-medium text-sand-600 hover:text-mineral-700">← 上一板块：陈秀华课题组</button>
+      <button type="button" data-goto="guide" class="px-4 py-2 rounded-xl bg-mineral-700 hover:bg-mineral-800 text-white text-xs sm:text-sm font-medium transition-colors">下一板块：报考决策与尽调清单 →</button>
+    </div>
+  </section>
+
+  <section id="view-guide" class="view-pane hidden space-y-6">
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateinfo-50 border border-sand-200 text-slateinfo-600 text-xs font-medium mb-2">
+        <span>✓</span>
+        <span>行动转化 · 决策路径与闭环尽调工具</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-sand-900">报考、选导与职业规划决策建议</h2>
+      <p class="text-sm text-sand-600 mt-2 leading-relaxed max-w-4xl">
+        针对拟报考云南大学材料院或套磁陈秀华课题组的同学，本板块将研究结论转化为四条核心策略、一套可实时勾选跟踪的进组前尽调清单，以及可直接切换方向并一键复制的套磁邮件参考框架，帮助您在双选前补齐公开信息盲区。
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        <div class="p-4 rounded-xl bg-mineral-50/60 border border-mineral-100">
+          <div class="flex items-center gap-2 font-bold text-mineral-800 text-sm">
+            <span class="w-6 h-6 rounded-full bg-mineral-700 text-white flex items-center justify-center text-xs">1</span>
+            <span>谈课题锚定“高溢价技术栈”，避开周期下行区</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-700 mt-2 leading-relaxed">
+            以硕士高薪研发为首要目标者，优先争取切入 <strong>SiC/大尺寸硅单晶仿真、IC互连薄膜（Mo₂C/阻挡层）、SiO/Si-C锂电负极、钙钛矿-晶硅叠层</strong> 四大方向；若无留滇化工/环保系统规划，应谨慎选择纯废水吸附或常规多晶硅切片工艺。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sage-50/60 border border-sage-100">
+          <div class="flex items-center gap-2 font-bold text-sage-700 text-sm">
+            <span class="w-6 h-6 rounded-full bg-sage-600 text-white flex items-center justify-center text-xs">2</span>
+            <span>区分院系与学位类型，提前锁定深造或校招节奏</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-700 mt-2 leading-relaxed">
+            冲刺半导体与新能源大厂的硕士生优先报考 <strong>(035)材料与能源学院</strong>，确保毕业证专业与网申匹配；若以读博/进高校为目标，可充分利用课题组 <em>AFM / AEM / Green Chem / JHM / CEJ</em> 高产出与本院“硕博连读/申请-考核”通畅优势。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amberwarm-50/60 border border-amberwarm-100">
+          <div class="flex items-center gap-2 font-bold text-amberwarm-700 text-sm">
+            <span class="w-6 h-6 rounded-full bg-amberwarm-500 text-white flex items-center justify-center text-xs">3</span>
+            <span>理性测算“名义薪资”与“区域净结余”平衡</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-700 mt-2 leading-relaxed">
+            长/珠三角研发岗（硕16万—30万）适合看重技术壁垒与长期职业天花板的同学；西南生源若倾向稳健，贵研、云铝、云锡及昆明物理所/北方奥雷德虽名义薪资（12万—15万）较低，叠加12万安家费与低居住成本同样具备强性价比。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slateinfo-50/80 border border-sand-200">
+          <div class="flex items-center gap-2 font-bold text-sand-900 text-sm">
+            <span class="w-6 h-6 rounded-full bg-slateinfo-600 text-white flex items-center justify-center text-xs">4</span>
+            <span>复试双选前完成“公开信息盲区”闭环尽调</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-700 mt-2 leading-relaxed">
+            公开网络缺失课题组考勤制度、组会频率、助研津贴、研二暑期是否允许离校实习及2024—2026届同门硕士精确签约清单。务必通过论文一作师兄师姐、套磁沟通及材料院研招办（<strong>0871-65037399</strong>）核实。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-sand-900">进组前必做尽调清单</h3>
+            <p class="text-xs text-sand-600 mt-0.5">勾选跟踪您的核实进度（本地状态即时更新）</p>
+          </div>
+          <button type="button" id="resetChecklistBtn" class="text-xs text-sand-600 hover:text-mineral-700 underline">重置清单</button>
+        </div>
+
+        <div class="mb-4">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="font-medium text-sand-800">尽调完成进度</span>
+            <span id="checklistProgressText" class="font-bold text-mineral-700 tabular-nums">0 / 7</span>
+          </div>
+          <div class="w-full h-2.5 bg-sand-100 rounded-full overflow-hidden border border-sand-200">
+            <div id="checklistProgressBar" class="h-full bg-mineral-700 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="checklistContainer" class="space-y-2.5 text-xs sm:text-sm"></div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-sand-900">套磁信参考框架生成器</h3>
+            <p class="text-xs text-sand-600 mt-0.5">收件邮箱：chenxh@ynu.edu.cn · 按目标赛道引用2025—2026代表论文</p>
+          </div>
+          <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-mineral-700 hover:bg-mineral-800 text-white text-xs font-medium transition-colors">复制模板</button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3" id="emailTrackBtns">
+          <button type="button" data-et="sic" class="et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-mineral-700 text-white">SiC单晶仿真</button>
+          <button type="button" data-et="ic" class="et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">Mo₂C互连薄膜</button>
+          <button type="button" data-et="sio" class="et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">SiO硅负极</button>
+          <button type="button" data-et="pero" class="et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200">钙钛矿叠层</button>
+        </div>
+
+        <textarea id="emailTemplateBox" readonly rows="11" class="w-full p-3.5 rounded-xl bg-sand-50 border border-sand-200 text-xs sm:text-sm text-sand-800 leading-relaxed focus:outline-none resize-none font-sans"></textarea>
+        <div id="copyFeedback" class="text-xs text-sage-700 font-medium mt-2 h-4"></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-sand-200 p-5 sm:p-6 shadow-sm">
+      <h3 class="text-base font-bold text-sand-900 mb-3">核心数据信源级别与已剔除干扰汇总</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-sand-700 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-mineral-50/50 border border-mineral-100">
+          <div class="font-bold text-mineral-700 mb-1">高置信官方 / 公示实证</div>
+          <p>云南大学硕博招生目录、2027推免实施细则、2026.7官方考研指导文件、央视网年终就业报道、博士综合考核及拟录取公示、云锡/贵金属集团拟录公示、教育部高研院专项目录。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amberwarm-50/50 border border-amberwarm-100">
+          <div class="font-bold text-amberwarm-700 mb-1">跨源推演 / 需审慎界定</div>
+          <p>贝特瑞核心员工“向富维”关联线索（公告未载毕业院校，旧文截断未明学籍）；第三方转载2025届春季初次落实表与2023届全校报告；职友集/牛客/市场薪酬解析之代表企业区间。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-rosemuted-50/50 border border-rosemuted-100">
+          <div class="font-bold text-rosemuted-700 mb-1">已核查并剔除干扰</div>
+          <p>广州中医药大学、上海交通大学“陈秀华”教授相关评价；个别博客误将陈秀华标注为“昆明理工大学副教授”；薪酬网全校均值、2021届旧数据及脉脉互联网高薪中位数。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center pt-1">
+      <button type="button" data-goto="salary" class="text-xs sm:text-sm font-medium text-sand-600 hover:text-mineral-700">← 上一板块：薪资与试算</button>
+      <button type="button" data-goto="overview" class="px-4 py-2 rounded-xl bg-sand-800 hover:bg-sand-900 text-white text-xs sm:text-sm font-medium transition-colors">回到全景速览 ↑</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-sand-200 bg-white mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sand-600">
+    <span>基于《云南大学材料与能源学院研究生及陈秀华课题组毕业去向与薪资调研报告》构建</span>
+    <span>仅作学术与报考参考 · 市场薪酬区间非高校官方承诺 · 图表均由 Canvas 渲染</span>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = '"PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif';
+Chart.defaults.color = '#4A463F';
+
+function wrapLabel(label, maxLen) {
+  const limit = maxLen || 16;
+  if (typeof label !== 'string' || label.length <= limit) return label;
+  const lines = [];
+  let cursor = 0;
+  while (cursor < label.length) {
+    lines.push(label.slice(cursor, cursor + limit));
+    cursor += limit;
+  }
+  return lines;
+}
+
+const PALETTE = {
+  mineral: '#1F4E5F',
+  mineralSoft: 'rgba(31, 78, 95, 0.78)',
+  mineralLight: '#85A7B3',
+  sage: '#4E7D6A',
+  sageSoft: 'rgba(78, 125, 106, 0.80)',
+  amber: '#C47D4E',
+  amberSoft: 'rgba(196, 125, 78, 0.85)',
+  slate: '#5A7084',
+  slateSoft: 'rgba(90, 112, 132, 0.72)',
+  rose: '#A85C5C',
+  roseSoft: 'rgba(168, 92, 92, 0.78)',
+  sand: '#C8C0B2',
+  grid: '#ECE7DF'
+};
+
+const EVIDENCE_TEXT = {
+  official: '<strong class="text-mineral-700">官方公开与权威报道口径：</strong>涵盖云南大学2024硕士招生目录、2026博士招生与高研院专项、2027推免细则、材料院2026年7月官方就业指导文件（“硕士平均薪资较本科高40%”）、央视网披露近三年全校年终落实率＞90%、以及云锡/贵金属集团拟录公示与博士综合考核名单。',
+  verified: '<strong class="text-amberwarm-700">核实个体与跨源关联线索：</strong>论文、专利与官方公示直接证实李雪艳/陈孝位本院申博接力、王丽琼（北方奥雷德光电）攻博、以及曲靖隆基/贵研资源/云能硅材校企通道；另将贝特瑞核心员工“向富维”明确标注为“跨源关联线索”，审慎提示需向组内进一步求证。',
+  market: '<strong class="text-sage-700">对口赛道市场薪酬推演：</strong>鉴于学院未公布分专业官方薪资台账，采用中芯国际、长江存储、天岳先进、贝特瑞、比亚迪、隆基、云铝、贵金属集团、云能硅材等2025—2026年公开校招公告与第三方调研数据，按原始月薪/年薪口径客观呈现行业分化。'
+};
+
+const DEST_DATA = [
+  {
+    cat: 'soe',
+    catLabel: '在滇省属国企与院所',
+    badgeClass: 'bg-mineral-50 text-mineral-700 border-mineral-100',
+    employers: '贵金属集团（贵研铂业/贵研所/贵研资源）、云锡（锡化工）、云铝（中铝系含云铜/驰宏锌锗）、云南能投集团（能投新材/云能硅材）、昆明物理所及北方奥雷德光电',
+    roles: '产品研发、工艺工程师、分析检测、材料制备技术岗。工作稳健、福利完善，是留滇硕博首选阵地。',
+    evidence: '高置信实证：2026届云锡锡化工4名拟录硕含1名云大材料工程硕；贵金属集团公示可见云大硕士；贵研、能投硅材、北方奥雷德均有联合培养或合作。'
+  },
+  {
+    cat: 'leader',
+    catLabel: '全国新能源/半导体龙头',
+    badgeClass: 'bg-sage-50 text-sage-700 border-sage-100',
+    employers: '锂电：宁德时代及头部负极供应商、比亚迪、贝特瑞、德方纳米、云南裕能；光伏：隆基（含曲靖隆基）、通威、晶澳、云南宇泽、华彩光能；半导体：鑫耀、中芯、北方华创、京东方、天岳先进',
+    roles: '电池材料/电芯研发、光伏晶体与组件研发、半导体工艺整合/器件失效分析、设备与质量工艺岗。',
+    evidence: '强关联实证：曲靖隆基、华彩光能、鑫耀半导体有博士专项或合作论文；宁德时代/比亚迪背书企业及头部负极供应商均赴云大开展宣讲。'
+  },
+  {
+    cat: 'academic',
+    catLabel: '读博深造/高校科研',
+    badgeClass: 'bg-amberwarm-50 text-amberwarm-700 border-amberwarm-100',
+    employers: '校内硕博连读/申请-考核、西南联合研究生院专项；外校中科院各所、上海交通大学、复旦大学等；博后出站入高校/院所',
+    roles: '学硕及高产出专硕可申请国内外博士；博士毕业后以高校教学科研岗为主力出路。',
+    evidence: '高置信实证：官网师资简介证实多人赴中科院/上交/复旦读博；2018届42所双一流统计显示云大博士入高校达78.0%；2026中科院福建物构所公示录用出站博后。'
+  },
+  {
+    cat: 'public',
+    catLabel: '体制内/校内过渡岗',
+    badgeClass: 'bg-slateinfo-50 text-slateinfo-600 border-sand-200',
+    employers: '云南及各省定向选调生、公务员、质检/环保/能源事业单位、重点中学教师、云大科研助理/电镜中心技术岗/行政助理',
+    roles: '依托云南唯一“211/双一流”高校认可度入体制；部分毕业生先任校内科研助理或电镜技术岗过渡。',
+    evidence: '官方政策实证：历史报告（2018年报道）显示云大硕士入党政机关占10.96%；2026年云大招84名行政助理及电镜中心岗均覆盖材料硕。'
+  }
+];
+
+const ECO_NODES = {
+  chen: {
+    tag: '核心枢纽',
+    title: '陈秀华教授课题组',
+    accent: 'text-mineral-700',
+    bullets: [
+      '云南大学材料与能源学院正高级教授、博导，邮箱 chenxh@ynu.edu.cn。',
+      '2001年昆工矿物加工工程博士，2002—2004年日本东京大学ULSI布线互连层材料博士后，兼备硅冶金根基与微电子前沿视野。',
+      '在 (035)材料与能源学院 与 (027)国际河流与生态安全研究院 双院系并行招生。',
+      'Scilit数据库显示其累计合作学者达103人，马文会、李绍元位列合著频次最前列。'
+    ]
+  },
+  ma: {
+    tag: '核心引领',
+    title: '马文会教授团队（云大校长）',
+    accent: 'text-amberwarm-700',
+    bullets: [
+      '长期深耕有色金属冶金、工业硅、晶硅及新能源材料制备，2024年9月出任云南大学校长。',
+      '2024年10月代表学校与云南能投集团、能投新材签署战略合作协议，聚焦绿色硅材精深加工人才对接。',
+      '与陈秀华在 Advanced Functional Materials (2026.09) 等顶刊担任共同通讯，共享2026高研院专项校企博士资源。'
+    ]
+  },
+  kmust: {
+    tag: '跨校协同',
+    title: '昆明理工大学硅冶金联合团队',
+    accent: 'text-slateinfo-600',
+    bullets: [
+      '主要协同导师包括昆工冶金与能源工程学院 李绍元教授、席风硕教授、吕国强教授等。',
+      '共享昆工在工业硅、多晶硅提纯及硅废料高值化利用领域的工程中试经验与产业人脉。',
+      '支持硕士/博士跨校联合攻关与论文共著（如原昆工马文会大团队硕士陈孝位衔接至云大陈秀华方向读博）。'
+    ]
+  },
+  platforms: {
+    tag: '硬件平台',
+    title: '两校国家级与省部级平台叠加',
+    accent: 'text-mineral-700',
+    bullets: [
+      '云南大学依托：国家光电能源材料及应用示范国际联合研究中心、云南省微纳材料与技术重点实验室、材料基因工程中心与电镜中心。',
+      '昆明理工大学依托：复杂有色金属资源清洁利用国家重点实验室、云南省高校硅冶金与硅材料工程研究中心。',
+      '实验表征与多物理场仿真硬件条件完备，降低研究生开展顶刊研究与工业中试的门槛。'
+    ]
+  },
+  grants: {
+    tag: '经费与成果',
+    title: '国家级科研项目与科技奖励',
+    accent: 'text-sage-700',
+    bullets: [
+      '先后获批多项国家自然科学基金（61764009、51762043、51974143等）。',
+      '承担国家重点研发计划课题（2018YFC1901801、2018YFC1901805）、云南省重大科技专项（2019ZE007）及省基金重点项目。',
+      '2024年12月联合成果获评自然科学奖二等奖（完成人：李绍元、陈秀华、周阳、席风硕、杨子恒、于洁）。'
+    ]
+  },
+  industry: {
+    tag: '产学研出口',
+    title: '直接绑定的龙头企业合作圈',
+    accent: 'text-amberwarm-700',
+    bullets: [
+      '云南能投硅材（曲靖沾益）：2026高研院博士专项2人，合作特种硅油与光伏高端有机硅。',
+      '贵研资源（易门）：2026高研院博士专项1人（马文会），合作退役光伏贵金属循环利用。',
+      '曲靖隆基硅材料：2022年联合署名硅片化学刻蚀论文；另有云南北方奥雷德光电骨干在职攻博联动。',
+      '贝特瑞新材料（920185.BJ）：存在核心员工“向富维”同名跨源关联线索（待向组内求证）。'
+    ]
+  }
+};
+
+const GROUP_TRACKS = [
+  {
+    id: 'sic',
+    short: 'SiC/FZ硅单晶',
+    name: '半导体单晶生长（SiC / 200mm区熔硅）',
+    tier: '第一梯队 · 高景气',
+    tierClass: 'bg-mineral-50 text-mineral-700 border-mineral-100',
+    masterRange: [18, 30],
+    phdRange: [35, 50],
+    papers: [
+      '2026.10 · Crystal Research and Technology：200 mm工业级区熔（FZ）单晶硅生长热应力数值模拟与实验验证。',
+      '2025.12 · Crystal Growth & Design：液相法（TSSG）低温生长高质量碳化硅（SiC）单晶多物理场仿真与实验。',
+      '2026 · 《材料导报》：SiC单晶制备及缺陷控制综述。'
+    ],
+    skills: '晶体生长数值仿真 + 热应力优化 + 缺陷表征',
+    targets: '天岳先进、天科合达、沪硅产业、有研半导体等第三代半导体衬底及大硅片企业。',
+    advice: '组内最具高薪潜力的核心赛道之一，建议优先争取数值仿真与实测结合课题。'
+  },
+  {
+    id: 'ic',
+    short: 'ULSI互连薄膜',
+    name: '集成电路互连薄膜（Mo₂C / 扩散阻挡层）',
+    tier: '第一梯队 · 高景气',
+    tierClass: 'bg-mineral-50 text-mineral-700 border-mineral-100',
+    masterRange: [18, 30],
+    phdRange: [35, 50],
+    papers: [
+      '2026.09 · Advanced Functional Materials（顶刊，陈秀华/马文会共同通讯）：微型化集成电路互连 Mo₂C 导电薄膜。',
+      '授权发明专利：磁控溅射制备铜互连 Zr/Hf-N 扩散阻挡层。'
+    ],
+    skills: '磁控溅射薄膜工艺 + 界面微纳表征 + 器件电学性能',
+    targets: '中芯国际、长江存储、北方华创等晶圆厂与半导体设备材料龙头。',
+    advice: '直接契合导师东京大学博后背景，兼具顶尖论文产出与晶圆厂研发敲门砖属性。'
+  },
+  {
+    id: 'sio',
+    short: '锂电SiO/Si-C负极',
+    name: '光伏废硅高值化与锂电硅基负极',
+    tier: '第二梯队 · 需求坚挺',
+    tierClass: 'bg-sage-50 text-sage-700 border-sage-100',
+    masterRange: [16, 28],
+    phdRange: [30, 45],
+    papers: [
+      '2026.01 · Green Chemistry：高温真空固相合成氧化亚硅（SiO）负极绿色工艺（转化率+15%，反应速率+20%）。',
+      '2025.04 · ACS Sustainable Chemistry & Engineering：光伏金刚线废硅粉可控表面氧化制硅碳（Si-C）负极。',
+      '2025.04 · Chemical Engineering Journal：退役光伏组件闪蒸分离与各组分回收。'
+    ],
+    skills: '硅基负极材料合成 + 真空固相工艺 + 电化学组装测试',
+    targets: '贝特瑞、杉杉股份、宁德时代、比亚迪等硅负极万吨级产线龙头。',
+    advice: '产业转化匹配度极高，且兼顾资源循环绿色政策风口，适合奔向一线新能源研发岗。'
+  },
+  {
+    id: 'pero',
+    short: '钙钛矿/TOPCon叠层',
+    name: '新型高效太阳能电池（叠层与钝化）',
+    tier: '第二梯队 · 前沿/申博双优',
+    tierClass: 'bg-sage-50 text-sage-700 border-sage-100',
+    masterRange: [16, 28],
+    phdRange: [30, 45],
+    papers: [
+      '2026.09 · Advanced Energy Materials：刚性对称芳香族二硫脲钝化的 21.72% 效率 SnO₂ 基全无机钙钛矿太阳电池。',
+      'Energy Materials and Devices 综述：全无机钙钛矿及其与晶体硅叠层太阳电池。',
+      '2026.12 公开专利：界面熵调控 TOPCon 太阳能电池钝化叠层。'
+    ],
+    skills: '钙钛矿器件制备 + 界面钝化调控 + 效率衰减表征',
+    targets: '协鑫光电、极电光能、隆基/晶科/通威/仁烁光能钙钛矿叠层研发体系。',
+    advice: 'GW级叠层产线急需博士与高产出硕士，若规划读博或进前沿光电研究院极为合适。'
+  },
+  {
+    id: 'silicone',
+    short: '有机硅/环境/深空',
+    name: '有机硅新材料、环境重金属传感与深空交叉',
+    tier: '第三/四梯队 · 方向分化大',
+    tierClass: 'bg-amberwarm-50 text-amberwarm-700 border-amberwarm-100',
+    masterRange: [8, 15],
+    phdRange: [25, 40],
+    papers: [
+      '2026 高研院专项：与云能硅材联合研发特种硅油及光伏用高端有机硅材料。',
+      '2024—2025 · JHM / ACS SCE：计算机辅助设计 Cd/Pb/As 印迹传感器、钴提取与OER催化。',
+      '2026.09 · npj Space Exploration：月海玄武岩模拟物氢还原相变；指导嫦娥六号月壤竞赛获国一。'
+    ],
+    skills: '印迹吸附/催化表征、有机硅合成或模拟月壤相变交叉实验',
+    targets: '云南能投硅材、贵研资源、环保/质检系统或深空/材料学交叉申博。',
+    advice: '提示分化：深空交叉利好申博、专项博士利好履历；普通硕士若无留滇化工/环保意愿，须谨慎避免一般废水吸附或基层化工厂岗。'
+  }
+];
+
+const ALUMNI_CASES = [
+  {
+    type: 'direct',
+    typeLabel: '官方公示直接核实',
+    badgeClass: 'bg-mineral-50 text-mineral-700 border-mineral-100',
+    names: '李雪艳、陈孝位、吴洪军、杨子恒 等',
+    role: '李雪艳（云大硕）、陈孝位（原昆工马文会大团队硕）、杨子恒（多孔硅吸附一作）、吴洪军（叠层电池核心作者）',
+    destination: '本院硕博接力与学术体系：2025年李雪艳、陈孝位双双拟录取至陈秀华对应博士方向；杨子恒以云大身份获2024自然科学奖二等奖；吴洪军持续代表云大参加全国学术交流。',
+    value: '证实组内“硕士转博/申博”通道非常通畅，适合希望依靠高水平论文继续读博或进入高校体系的同学。'
+  },
+  {
+    type: 'direct',
+    typeLabel: '官方名单与期刊直接核实',
+    badgeClass: 'bg-mineral-50 text-mineral-700 border-mineral-100',
+    names: '王丽琼',
+    role: '2024年云南大学“申请-考核”制博士（第一批）报考陈秀华教授，综合考核成绩 87.8 分。',
+    destination: '任职于云南北方奥雷德光电科技股份有限公司（依托昆明物理研究所体系），2024年10月联合云大材料院发表氮化镓基 Micro-LED 微型显示器论文。',
+    value: '印证课题组在光电薄膜领域与在滇军工科研院所体系存在紧密人才纽带与技术骨干联动。'
+  },
+  {
+    type: 'direct',
+    typeLabel: '官方目录与期刊直接核实',
+    badgeClass: 'bg-sage-50 text-sage-700 border-sage-100',
+    names: '校企联合专项与合作论文通道',
+    role: '陈秀华（2026高研院专项博士2人）、马文会（2026高研院专项博士1人）、2022年硅片刻蚀联合论文。',
+    destination: '直接绑定云南能投硅材科技发展有限公司（有机硅）、贵研资源（易门）有限公司（退役光伏贵金属回收）、曲靖隆基硅材料有限公司。',
+    value: '为倾向留在云南能源与贵金属国企或省内大型光伏制造基地的硕博提供了直接产学研背书。'
+  },
+  {
+    type: 'clue',
+    typeLabel: '跨源关联线索 · 需审慎界定',
+    badgeClass: 'bg-amberwarm-50 text-amberwarm-700 border-amberwarm-100',
+    names: '向富维',
+    role: '曾与陈秀华、李绍元、马文会团队合著《材料导报》(2017)硅基太阳电池论文及马文会团队《电源技术》(2018)电池论文。',
+    destination: '同名研发人员任职全球负极龙头贝特瑞新材料集团（920185.BJ），2021年10月获股东大会认定为上市公司“核心员工”（80人第34位），2025—2026持续产出负极专利。',
+    value: '注意边界：贝特瑞公告未披露毕业院校，旧文截断未明当年学籍属云大或昆工；但姓名稀有且赛道高度吻合，建议向组内进一步求证。'
+  }
+];
+
+const EMPLOYER_BENCHMARKS = {
+  monthly: [
+    { label: '中芯国际（博·市场解析）', range: [35.5, 38.7], sector: 'semi', note: '市场解析：博士35.5—38.7K/月，另211硕年包16—30万' },
+    { label: '天岳先进（博均·职友集）', range: [35.0, 35.0], sector: 'semi', note: '职友集统计：博士平均35.0K/月（SiC衬底龙头）' },
+    { label: '贝特瑞（博均·职友集）', range: [29.4, 29.4], sector: 'battery', note: '职友集统计：博均29.4K/月；2026校招明确博士配房配车' },
+    { label: '长江存储研究院（博·论坛）', range: [25.0, 25.0], sector: 'semi', note: '招聘论坛披露：25K×15=37.5万元/年' },
+    { label: '贝特瑞（硕均·职友集）', range: [23.6, 23.6], sector: 'battery', note: '职友集统计：硕士平均23.6K/月（全球负极龙头）' },
+    { label: '半导体材料行业（硕均）', range: [21.7, 21.7], sector: 'semi', note: '职友集2026统计：半导体材料硕士平均21.7K/月' },
+    { label: '比亚迪研发（牛客15薪）', range: [13.0, 30.0], sector: 'battery', note: '牛客网反馈：13—30K×15，区间跨度大视部门评级' },
+    { label: '上海宝山重点企业（硕博）', range: [15.0, 21.0], sector: 'battery', note: '公开重点企业硕博研发岗15—21K/月' },
+    { label: '贝特瑞（应届均·职友集）', range: [16.8, 16.8], sector: 'battery', note: '职友集统计：应届生平均16.8K/月' },
+    { label: '天岳先进（硕均·职友集）', range: [16.4, 16.4], sector: 'semi', note: '职友集统计：硕士平均16.4K/月' },
+    { label: '云南宇泽（42.7%岗·职友集）', range: [8.0, 15.0], sector: 'yunnan', note: '职友集统计：42.7%岗位8—15K/月，且2026年降7%' },
+    { label: '隆基基地设备岗（社区反馈）', range: [8.5, 9.0], sector: 'battery', note: '社区反馈基地倒班设备岗约8.5—9K/月，强度较大' },
+    { label: '云能硅材一线预备（宣讲）', range: [4.0, 8.0], sector: 'yunnan', note: '2027校招宣讲：一类操作工（研发工艺预备）4—8K/月' }
+  ],
+  annual: [
+    { label: '长江存储研究院（博·25K×15）', range: [37.5, 37.5], sector: 'semi', note: '招聘论坛披露：25K×15折合37.5万元/年' },
+    { label: '贵金属集团（博/博后基本年薪）', range: [25.0, 40.0], sector: 'yunnan', note: '科研人才网公告：基本年薪25—40万+福利' },
+    { label: '中芯国际（211硕年包）', range: [16.0, 30.0], sector: 'semi', note: '市场薪酬解析：211硕士年总包16—30万元' },
+    { label: '隆基2026校招整体范围', range: [8.0, 30.0], sector: 'battery', note: '涵盖研发高阶岗至制造基地基层岗，分化剧烈' },
+    { label: '云南铝业（全员均收参考）', range: [17.38, 17.38], sector: 'yunnan', note: '2027公告全员均收17.38万+七险二金+硕12万/博20万安家费' },
+    { label: '材料院官方溢价线性锚点（硕）', range: [13.3, 15.3], sector: 'yunnan', note: '说明性估算：7304×1.4=10,226元/月×(13~15薪)' },
+    { label: '贵金属集团（硕士基本年薪）', range: [12.0, 15.0], sector: 'yunnan', note: '科研人才网公告：基本年薪12—15万+六险两金' }
+  ]
+};
+
+const CHECKLIST_ITEMS = [
+  { id: 'c1', title: '在CNKI/WOS检索2024—2026通讯为 chenxh@ynu.edu.cn 的云大在读硕博一作论文', group: '直联师兄师姐' },
+  { id: 'c2', title: '礼貌询问组内日常管理风格（考勤制度、组会频率、助研津贴与放假安排）', group: '直联师兄师姐' },
+  { id: 'c3', title: '核实硕士毕业学术门槛（是否硬性要求SCI论文）及研二暑期是否允许离校实习', group: '直联师兄师姐' },
+  { id: 'c4', title: '核实2024—2026届同门硕士的具体签约名单、城市与真实起薪区间', group: '直联师兄师姐' },
+  { id: 'c5', title: '结合最新代表作向导师发送套磁信，确认今年开放的具体子课题方向', group: '探测当年派题' },
+  { id: 'c6', title: '提前了解日常带教模式（陈教授亲自指导还是大团队青年教师联合带教）', group: '探测当年派题' },
+  { id: 'c7', title: '若申请高研院专项，致电研招办 0871-65037399 确认是否非定向及有无服务期绑定', group: '专项约束核查' }
+];
+
+const EMAIL_TEMPLATES = {
+  sic: `主题：2027级研究生报考咨询-【本科院校+专业+姓名】-关注SiC/硅单晶生长仿真方向
+
+尊敬的陈秀华教授：
+您好！我是【本科院校】【专业】本科生【姓名】，拟报考云南大学材料与能源学院【专业名称】。近期拜读了您团队在 Crystal Growth & Design (2025) 报道的液相法（TSSG）SiC单晶多物理场仿真研究，以及2026年在 Crystal Research and Technology 发表的200 mm区熔单晶硅热应力模拟工作，对您在晶体生长数值仿真与缺陷控制上的积累十分向往。
+
+我在本科阶段具备【填写软件/实验基础，如COMSOL/ANSYS有限元、晶体材料测试或相关项目经历】，成绩排名【如前15%】，已附简历与成绩单。想冒昧请教您课题组今年面向硕士/博士新生是否有半导体单晶方向招生名额，以及日常指导模式。感谢您在百忙中审阅，期待您的回复！
+
+此致
+敬礼！
+【姓名】 | 【手机/微信】`,
+  ic: `主题：2027级研究生报考咨询-【本科院校+专业+姓名】-关注IC互连Mo₂C薄膜方向
+
+尊敬的陈秀华教授：
+您好！我是【本科院校】【专业】本科生【姓名】，拟报考云南大学材料与能源学院【专业名称】。拜读了您与马文会校长2026年9月在 Advanced Functional Materials 发表的用于微型化集成电路互连的 Mo₂C 导电薄膜论文，结合您在东京大学开展ULSI互连材料研究的经历与磁控溅射阻挡层专利，深感该方向兼具学术高度与产业壁垒。
+
+我本科期间重点参与了【填写薄膜制备、磁控溅射、XRD/SEM表征或微电子课程设计经历】，随信附上个人简历与成绩单。恳请教您今年是否招收集成电路互连薄膜方向的硕士/博士生，如有机会非常期待能向您及团队师兄师姐进一步学习。
+
+此致
+敬礼！
+【姓名】 | 【手机/微信】`,
+  sio: `主题：2027级研究生报考咨询-【本科院校+专业+姓名】-关注光伏废硅与SiO负极方向
+
+尊敬的陈秀华教授：
+您好！我是【本科院校】【专业】本科生【姓名】，拟报考云南大学材料与能源学院【专业名称】。近期研读了您课题组在 Green Chemistry (2026) 发表的高温真空固相合成 SiO 负极（转化率提升15%、速率提升20%）及 ACS Sustainable Chemistry & Engineering (2025) 硅碳负极工作，认为光伏废硅高值化制备锂电负极兼具工程价值与环保意义。
+
+本科期间我掌握【填写电化学测试、扣式电池组装、碳/硅材料热处理或材料表征经验】，已附简历与成绩单。想请教老师今年面向新生是否开放锂电硅基负极子方向，非常期待能加入团队参与相关攻关。
+
+此致
+敬礼！
+【姓名】 | 【手机/微信】`,
+  pero: `主题：2027级研究生报考咨询-【本科院校+专业+姓名】-关注钙钛矿-晶硅叠层方向
+
+尊敬的陈秀华教授：
+您好！我是【本科院校】【专业】本科生【姓名】，拟报考云南大学材料与能源学院【专业名称】。仔细学习了您团队2026年9月在 Advanced Energy Materials 发表的 21.72% 效率 SnO₂ 基全无机钙钛矿太阳电池研究以及界面熵调控 TOPCon 钝化专利，对叠层电池钝化机制非常感兴趣。
+
+我在本科阶段参与了【填写光伏器件、旋涂薄膜、光学/电学测试或文献综述经历】，已随信附上简历及成绩单。想向老师咨询今年课题组在钙钛矿与晶硅叠层方向是否有招生与培养计划，期待您的指导与回复！
+
+此致
+敬礼！
+【姓名】 | 【手机/微信】`
+};
+
+const state = {
+  activeTab: 'overview',
+  mult: 13,
+  destCat: 'all',
+  destQuery: '',
+  ecoNode: 'chen',
+  trackDeg: 'master',
+  selectedTrackId: 'sic',
+  alumniFilter: 'all',
+  tierDeg: 'both',
+  empUnit: 'monthly',
+  empSector: 'all',
+  simDeg: 'master',
+  checkedIds: {},
+  emailTrack: 'sic'
+};
+
+const charts = {};
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll('.view-pane').forEach(pane => {
+    pane.classList.toggle('hidden', pane.id !== 'view-' + tabId);
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tabId;
+    btn.className = active
+      ? 'nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-mineral-700 text-white shadow-sm'
+      : 'nav-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-sand-800 hover:bg-sand-100';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => {
+    initTabCharts(tabId);
+    Object.values(charts).forEach(ch => {
+      if (ch && ch.canvas && ch.canvas.offsetParent !== null) {
+        ch.resize();
+      }
+    });
+  });
+}
+
+function initTabCharts(tabId) {
+  if (tabId === 'overview' && !charts.overviewRate) {
+    renderOverviewRateChart();
+  } else if (tabId === 'school') {
+    if (!charts.admissionMix) renderAdmissionMixChart();
+    if (!charts.regionFlow) renderRegionFlowChart();
+  } else if (tabId === 'chen-group') {
+    if (!charts.groupTracks) renderGroupTracksChart();
+  } else if (tabId === 'salary') {
+    if (!charts.salaryTiers) renderSalaryTiersChart();
+    if (!charts.employers) renderEmployersChart();
+    if (!charts.yunnengEdu) renderYunnengEduChart();
+    if (!charts.netSavings) renderNetSavingsChart();
+  }
+}
+
+function renderOverviewRateChart() {
+  const ctx = document.getElementById('chartOverviewRate').getContext('2d');
+  const labels = [
+    '材料与能源学院（168人）',
+    '全校均值（5,600人）',
+    '化学科学与工程学院',
+    '物理与天文学院',
+    '生命科学学院',
+    '生态与环境学院'
+  ];
+  const values = [40.48, 21.21, 20.82, 7.07, 4.63, 3.83];
+  const colors = [
+    PALETTE.mineral,
+    PALETTE.amber,
+    PALETTE.slateSoft,
+    PALETTE.sand,
+    PALETTE.sand,
+    PALETTE.sand
+  ];
+  charts.overviewRate = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels.map(l => wrapLabel(l, 16)),
+      datasets: [{
+        label: '春季初次去向落实率 (%)',
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 6,
+        barPercentage: 0.65
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: items => labels[items[0].dataIndex],
+            label: item => {
+              const notes = [
+                '40.48%（全校29单位第4名 / 理工第3名）',
+                '21.21%（全校2025届硕士博士总均值）',
+                '20.82%（材料院约为其近2倍）',
+                '7.07%（材料院约为其近6倍）',
+                '4.63%（基础理科偏体制与申博，早期较低）',
+                '3.83%（生态农林类早期签约节奏较慢）'
+              ];
+              return ' 春季初次落实率：' + notes[item.dataIndex];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 48,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + '%' }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 12 } }
+        }
+      }
+    }
+  });
+}
+
+function renderAdmissionMixChart() {
+  const ctx = document.getElementById('chartAdmissionMix').getContext('2d');
+  const labels = [
+    '085601 材料工程（专硕）',
+    '0805Z1 新能源科学（学硕）',
+    '0805Z2 新能源材料（学硕）',
+    '080503 材料加工（学硕）'
+  ];
+  const counts = [96, 5, 5, 4];
+  charts.admissionMix = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: labels.map(l => wrapLabel(l, 16)),
+      datasets: [{
+        data: counts,
+        backgroundColor: [PALETTE.mineral, PALETTE.sage, PALETTE.amber, PALETTE.slate],
+        borderColor: '#FFFFFF',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 12, padding: 10, font: { size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            title: items => labels[items[0].dataIndex],
+            label: item => {
+              const pct = ((counts[item.dataIndex] / 110) * 100).toFixed(1);
+              return ' 统考更新拟招：' + counts[item.dataIndex] + ' 人（占 ' + pct + '%）';
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderRegionFlowChart() {
+  const ctx = document.getElementById('chartRegionFlow').getContext('2d');
+  charts.regionFlow = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['全校整体样本', '省内生源', '省外生源'],
+      datasets: [
+        {
+          label: '留滇就业',
+          data: [53.46, 84.55, 22.23],
+          backgroundColor: PALETTE.mineral,
+          borderRadius: 4
+        },
+        {
+          label: '返回生源所在省',
+          data: [0, 0, 41.23],
+          backgroundColor: PALETTE.amber,
+          borderRadius: 4
+        },
+        {
+          label: '流向其他省（省外）',
+          data: [46.54, 15.45, 36.54],
+          backgroundColor: PALETTE.slateSoft,
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: item => {
+              if (item.raw === 0) return null;
+              return ' ' + item.dataset.label + '：' + item.raw.toFixed(2) + '%';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: {
+          stacked: true,
+          max: 100,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+}
+
+function renderGroupTracksChart() {
+  const ctx = document.getElementById('chartGroupTracksSalary').getContext('2d');
+  const deg = state.trackDeg;
+  const labels = GROUP_TRACKS.map(t => wrapLabel(t.short, 16));
+  const data = GROUP_TRACKS.map(t => deg === 'master' ? t.masterRange : t.phdRange);
+  const bg = GROUP_TRACKS.map(t => {
+    const isSel = t.id === state.selectedTrackId;
+    if (deg === 'master') {
+      return isSel ? PALETTE.mineral : 'rgba(31, 78, 95, 0.35)';
+    }
+    return isSel ? PALETTE.amber : 'rgba(196, 125, 78, 0.38)';
+  });
+
+  if (charts.groupTracks) {
+    charts.groupTracks.data.datasets[0].label = deg === 'master' ? '硕士推演年薪区间 (万元/年)' : '博士推演年薪区间 (万元/年)';
+    charts.groupTracks.data.datasets[0].data = data;
+    charts.groupTracks.data.datasets[0].backgroundColor = bg;
+    charts.groupTracks.options.scales.y.max = deg === 'master' ? 36 : 56;
+    charts.groupTracks.update();
+    return;
+  }
+
+  charts.groupTracks = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: deg === 'master' ? '硕士推演年薪区间 (万元/年)' : '博士推演年薪区间 (万元/年)',
+        data: data,
+        backgroundColor: bg,
+        borderRadius: 6,
+        borderSkipped: false,
+        barPercentage: 0.56
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      onClick: (evt, elems) => {
+        if (elems.length > 0) {
+          state.selectedTrackId = GROUP_TRACKS[elems[0].index].id;
+          renderGroupTracksChart();
+          renderTrackDetail();
+        }
+      },
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            title: items => GROUP_TRACKS[items[0].dataIndex].name,
+            label: item => {
+              const arr = item.raw;
+              return ' 映射年总包区间：' + arr[0] + ' — ' + arr[1] + ' 万元/年（点击固定详情）';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          beginAtZero: true,
+          max: 36,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + '万' }
+        }
+      }
+    }
+  });
+}
+
+function renderSalaryTiersChart() {
+  const ctx = document.getElementById('chartSalaryTiers').getContext('2d');
+  const labels = [
+    'T1 半导体与三代半核心研发',
+    'T2 锂电硅负极与前沿叠层',
+    'T3 云南省属国企与院所*',
+    'T4 传统光伏产线与地州化工'
+  ];
+  const datasets = [];
+  if (state.tierDeg === 'both' || state.tierDeg === 'master') {
+    datasets.push({
+      label: '硕士推演区间 (万元/年)',
+      data: [[18, 30], [16, 28], [12, 15], [8, 15]],
+      backgroundColor: [PALETTE.mineral, PALETTE.sage, PALETTE.slate, PALETTE.rose],
+      borderRadius: 6,
+      borderSkipped: false
+    });
+  }
+  if (state.tierDeg === 'both' || state.tierDeg === 'phd') {
+    datasets.push({
+      label: '博士推演区间 (万元/年)',
+      data: [[35, 50], [30, 45], [25, 40], null],
+      backgroundColor: PALETTE.amberSoft,
+      borderRadius: 6,
+      borderSkipped: false
+    });
+  }
+
+  if (charts.salaryTiers) {
+    charts.salaryTiers.data.datasets = datasets;
+    charts.salaryTiers.update();
+    return;
+  }
+
+  charts.salaryTiers = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels.map(l => wrapLabel(l, 16)),
+      datasets: datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 12 } } },
+        tooltip: {
+          callbacks: {
+            title: items => labels[items[0].dataIndex],
+            label: item => {
+              if (!item.raw) return ' ' + item.dataset.label + '：极少流向基础产线';
+              const suffix = item.dataIndex === 2 ? '（基本年薪，另附安家费与六险两金/七险二金）' : '';
+              return ' ' + item.dataset.label + '：' + item.raw[0] + ' — ' + item.raw[1] + ' 万元/年' + suffix;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          beginAtZero: true,
+          max: 55,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + '万' }
+        }
+      }
+    }
+  });
+}
+
+function renderEmployersChart() {
+  const ctx = document.getElementById('chartEmployers').getContext('2d');
+  const rawList = EMPLOYER_BENCHMARKS[state.empUnit].filter(d => state.empSector === 'all' || d.sector === state.empSector);
+  const unitTxt = state.empUnit === 'monthly' ? ' K/月' : ' 万元/年';
+  const colorMap = {
+    semi: PALETTE.mineral,
+    battery: PALETTE.sage,
+    yunnan: PALETTE.amber
+  };
+  const labels = rawList.map(d => wrapLabel(d.label, 16));
+  const data = rawList.map(d => {
+    if (d.range[0] === d.range[1]) {
+      return [Math.max(0, d.range[0] - (state.empUnit === 'monthly' ? 0.55 : 0.45)), d.range[1] + (state.empUnit === 'monthly' ? 0.55 : 0.45)];
+    }
+    return d.range;
+  });
+  const bg = rawList.map(d => colorMap[d.sector]);
+  const maxVal = state.empUnit === 'monthly' ? 43 : 45;
+
+  if (charts.employers) {
+    charts.employers.data.labels = labels;
+    charts.employers.data.datasets[0].label = '薪酬基准 (' + unitTxt.trim() + ')';
+    charts.employers.data.datasets[0].data = data;
+    charts.employers.data.datasets[0].backgroundColor = bg;
+    charts.employers.options.scales.x.max = maxVal;
+    charts.employers.options.scales.x.ticks.callback = v => v + (state.empUnit === 'monthly' ? 'K' : '万');
+    charts.employers.$rawList = rawList;
+    charts.employers.update();
+    return;
+  }
+
+  charts.employers = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '薪酬基准 (' + unitTxt.trim() + ')',
+        data: data,
+        backgroundColor: bg,
+        borderRadius: 5,
+        borderSkipped: false,
+        barPercentage: 0.68
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: items => {
+              const list = charts.employers.$rawList || rawList;
+              return list[items[0].dataIndex].label;
+            },
+            label: item => {
+              const list = charts.employers.$rawList || rawList;
+              const obj = list[item.dataIndex];
+              const u = state.empUnit === 'monthly' ? ' K/月' : ' 万元/年';
+              const valStr = obj.range[0] === obj.range[1]
+                ? obj.range[0] + u + '（单点均值/参考）'
+                : obj.range[0] + ' — ' + obj.range[1] + u;
+              return [' 数值：' + valStr, ' 口径：' + obj.note];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: maxVal,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + (state.empUnit === 'monthly' ? 'K' : '万') }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+  charts.employers.$rawList = rawList;
+}
+
+function renderYunnengEduChart() {
+  const ctx = document.getElementById('chartYunnengEdu').getContext('2d');
+  charts.yunnengEdu = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['大专与本科 (≥87%)', '其他未细分类 (≤12.64%)', '硕士研究生 (2人/0.36%)'],
+      datasets: [{
+        data: [87.0, 12.64, 0.36],
+        backgroundColor: [PALETTE.slateSoft, PALETTE.sand, PALETTE.rose],
+        borderColor: '#FFFFFF',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '64%',
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: item => {
+              const txt = [
+                ' 2027宣讲披露：大专与本科合计占比达87%以上',
+                ' 扣除大专本科与硕士后的其余在职职工比例上限',
+                ' 全公司560名在职职工中仅2名硕士研究生（约0.36%）'
+              ];
+              return txt[item.dataIndex];
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function computeSimulation() {
+  const coastGross = parseFloat(document.getElementById('inpCoastGross').value);
+  const coastCostMonth = parseFloat(document.getElementById('inpCoastCost').value);
+  const kmGross = parseFloat(document.getElementById('inpKmGross').value);
+  const kmCostMonth = parseFloat(document.getElementById('inpKmCost').value);
+  const taxRate = parseFloat(document.getElementById('inpTaxRate').value) / 100;
+  const includeSettle = document.getElementById('chkSettle').checked;
+  const includeRentSub = document.getElementById('chkRentSub').checked;
+
+  const isPhd = state.simDeg === 'phd';
+  const settleAnnual = includeSettle ? (isPhd ? 20 / 3 : 12 / 3) : 0;
+  const rentSub = includeRentSub ? (isPhd ? 0.8 : 0.5) : 0;
+
+  const coastNetAnnual = coastGross * (1 - taxRate) - (coastCostMonth * 12) / 10000;
+  const kmTotalGross = kmGross + settleAnnual + rentSub;
+  const kmNetAnnual = kmGross * (1 - taxRate) + settleAnnual + rentSub - (kmCostMonth * 12) / 10000;
+
+  const ruralGross = isPhd ? 18.0 : 10.0;
+  const ruralCost = isPhd ? 2000 : 1800;
+  const ruralNetAnnual = ruralGross * (1 - taxRate) - (ruralCost * 12) / 10000;
+
+  document.getElementById('lblCoastGross').textContent = coastGross.toFixed(1) + ' 万/年';
+  document.getElementById('valCoastGross').textContent = coastGross.toFixed(1);
+  document.getElementById('valCoastCost').textContent = coastCostMonth.toFixed(0);
+  document.getElementById('lblKmGross').textContent = kmGross.toFixed(1) + ' 万/年';
+  document.getElementById('valKmGross').textContent = kmGross.toFixed(1);
+  document.getElementById('valKmCost').textContent = kmCostMonth.toFixed(0);
+  document.getElementById('valTaxRate').textContent = Math.round(taxRate * 100) + '%';
+  document.getElementById('lblSettleText').textContent = isPhd
+    ? '叠加云铝安家费（博士20万元，按3年均摊）'
+    : '叠加云铝安家费（硕士12万元，按3年均摊）';
+  document.getElementById('lblRentSubText').textContent = isPhd
+    ? '计入昆明一次性租房补贴（博士8,000元）'
+    : '计入昆明一次性租房补贴（硕士5,000元）';
+
+  const gap = coastNetAnnual - kmNetAnnual;
+  const gapTxt = gap >= 0
+    ? '当前参数下，沿海核心研发年净结余比昆明国企高出 <strong>' + gap.toFixed(2) + ' 万元</strong>，具备更高的绝对积累速度与技术跃迁弹性。'
+    : '当前参数下，昆明省属国企叠加补贴与低生活成本后，年净结余反而领先沿海研发 <strong>' + Math.abs(gap).toFixed(2) + ' 万元</strong>，印证报告所述“名义年薪较低但实际性价比强”的判断。';
+
+  document.getElementById('simTakeaway').innerHTML =
+    '<div>试算结果（假设综合扣减' + Math.round(taxRate * 100) + '%）：沿海净结余 <strong>' + coastNetAnnual.toFixed(2) + ' 万/年</strong> vs 昆明国企含补贴净结余 <strong>' + kmNetAnnual.toFixed(2) + ' 万/年</strong>。' + gapTxt + '</div>' +
+    '<div class="text-xs text-sand-600 mt-1.5">提示：地州基层岗对照值为参考基准（硕士10万/年，月生活费1,800元），不计安家费。本模块仅作决策敏感度直观演示，真实税负与补贴以录用协议及当地政策为准。</div>';
+
+  return {
+    grossArr: [Number(coastGross.toFixed(2)), Number(kmTotalGross.toFixed(2)), Number(ruralGross.toFixed(2))],
+    netArr: [Number(coastNetAnnual.toFixed(2)), Number(kmNetAnnual.toFixed(2)), Number(ruralNetAnnual.toFixed(2))]
+  };
+}
+
+function renderNetSavingsChart() {
+  const ctx = document.getElementById('chartNetSavings').getContext('2d');
+  const res = computeSimulation();
+  if (charts.netSavings) {
+    charts.netSavings.data.datasets[0].data = res.grossArr;
+    charts.netSavings.data.datasets[1].data = res.netArr;
+    charts.netSavings.update();
+    return;
+  }
+  charts.netSavings = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['沿海核心研发', '昆明省属国企（含勾选补贴）', '地州基层产线参考'],
+      datasets: [
+        {
+          label: '年名义总收入 (万元)',
+          data: res.grossArr,
+          backgroundColor: PALETTE.slateSoft,
+          borderRadius: 6
+        },
+        {
+          label: '扣除假设税费生活费净结余 (万元)',
+          data: res.netArr,
+          backgroundColor: PALETTE.mineral,
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: item => ' ' + item.dataset.label + '：' + item.raw.toFixed(2) + ' 万元/年'
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          beginAtZero: true,
+          grid: { color: PALETTE.grid },
+          ticks: { callback: v => v + '万' }
+        }
+      }
+    }
+  });
+}
+
+function renderEvidence(key) {
+  document.getElementById('evidenceBox').innerHTML = EVIDENCE_TEXT[key];
+  document.querySelectorAll('.ev-btn').forEach(btn => {
+    const active = btn.dataset.ev === key;
+    btn.className = active
+      ? 'ev-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white transition-colors'
+      : 'ev-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200 transition-colors';
+  });
+}
+
+function renderDestTable() {
+  const q = state.destQuery.trim().toLowerCase();
+  const rows = DEST_DATA.filter(item => {
+    const catOk = state.destCat === 'all' || item.cat === state.destCat;
+    const textAll = (item.catLabel + item.employers + item.roles + item.evidence).toLowerCase();
+    return catOk && (!q || textAll.includes(q));
+  });
+  const tbody = document.getElementById('destTableBody');
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-sand-600 text-sm">未找到匹配用人单位或去向描述，请调整关键词。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r => (
+    '<tr class="hover:bg-sand-50/70 transition-colors align-top">' +
+      '<td class="py-3.5 px-4"><span class="inline-block px-2.5 py-1 rounded-lg border text-xs font-semibold ' + r.badgeClass + '">' + r.catLabel + '</span></td>' +
+      '<td class="py-3.5 px-4 text-sand-900 font-medium leading-relaxed">' + r.employers + '</td>' +
+      '<td class="py-3.5 px-4 text-sand-700 leading-relaxed">' + r.roles + '</td>' +
+      '<td class="py-3.5 px-4 text-sand-600 leading-relaxed text-xs">' + r.evidence + '</td>' +
+    '</tr>'
+  )).join('');
+}
+
+function renderEcoDetail() {
+  const node = ECO_NODES[state.ecoNode];
+  document.querySelectorAll('.eco-node').forEach(btn => {
+    const active = btn.dataset.node === state.ecoNode;
+    if (btn.dataset.node === 'chen') {
+      btn.className = active
+        ? 'eco-node p-3.5 rounded-xl border-2 border-mineral-700 bg-mineral-700 text-white text-left shadow-sm transition-all'
+        : 'eco-node p-3.5 rounded-xl border-2 border-sand-200 bg-white text-sand-900 hover:border-mineral-500 text-left transition-all';
+    } else {
+      btn.className = active
+        ? 'eco-node p-3 rounded-xl border-2 border-mineral-700 bg-mineral-50 text-left shadow-sm transition-all'
+        : 'eco-node p-3 rounded-xl border-2 border-sand-200 bg-white hover:border-mineral-500 text-left transition-all';
+    }
+  });
+  document.getElementById('ecoDetailCard').innerHTML =
+    '<div>' +
+      '<div class="text-xs font-bold ' + node.accent + ' mb-1">' + node.tag + '</div>' +
+      '<h4 class="text-lg font-bold text-sand-900 mb-3">' + node.title + '</h4>' +
+      '<ul class="space-y-2.5 text-xs sm:text-sm text-sand-800 leading-relaxed">' +
+        node.bullets.map(b => '<li class="flex gap-2"><span class="text-mineral-700 shrink-0 font-bold">▸</span><span>' + b + '</span></li>').join('') +
+      '</ul>' +
+    '</div>' +
+    '<div class="mt-4 pt-3 border-t border-mineral-100 text-xs text-sand-600">点击左侧任一节点，查看云大—昆工协同关系中的角色定位与资源支撑。</div>';
+}
+
+function renderTrackQuickBtns() {
+  const wrap = document.getElementById('trackQuickBtns');
+  wrap.innerHTML = GROUP_TRACKS.map(t => {
+    const active = t.id === state.selectedTrackId;
+    return '<button type="button" data-tid="' + t.id + '" class="tk-btn px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ' +
+      (active ? 'bg-mineral-700 text-white' : 'bg-sand-100 text-sand-800 hover:bg-sand-200') + '">' + t.short + '</button>';
+  }).join('');
+  wrap.querySelectorAll('.tk-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedTrackId = btn.dataset.tid;
+      renderTrackQuickBtns();
+      renderTrackDetail();
+      if (charts.groupTracks) renderGroupTracksChart();
+    });
+  });
+}
+
+function renderTrackDetail() {
+  const t = GROUP_TRACKS.find(x => x.id === state.selectedTrackId) || GROUP_TRACKS[0];
+  renderTrackQuickBtns();
+  document.getElementById('trackDetailPanel').innerHTML =
+    '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+      '<span class="px-2.5 py-0.5 rounded-full border text-xs font-semibold ' + t.tierClass + '">' + t.tier + '</span>' +
+      '<span class="text-xs text-sand-600 tabular-nums">硕 ' + t.masterRange[0] + '–' + t.masterRange[1] + '万 / 博 ' + t.phdRange[0] + '–' + t.phdRange[1] + '万</span>' +
+    '</div>' +
+    '<h4 class="text-base font-bold text-sand-900 mb-3">' + t.name + '</h4>' +
+    '<div class="space-y-3 text-xs sm:text-sm">' +
+      '<div>' +
+        '<div class="font-bold text-sand-800 mb-1">2024—2026代表论文与专利</div>' +
+        '<ul class="space-y-1.5 text-sand-700 leading-relaxed">' +
+          t.papers.map(p => '<li class="flex gap-1.5"><span class="text-mineral-700 shrink-0">•</span><span>' + p + '</span></li>').join('') +
+        '</ul>' +
+      '</div>' +
+      '<div class="p-3 rounded-lg bg-white border border-sand-200">' +
+        '<div class="text-xs font-bold text-sand-600">核心技能树</div>' +
+        '<div class="text-xs sm:text-sm text-sand-900 mt-0.5">' + t.skills + '</div>' +
+      '</div>' +
+      '<div class="p-3 rounded-lg bg-white border border-sand-200">' +
+        '<div class="text-xs font-bold text-sand-600">代表对口单位</div>' +
+        '<div class="text-xs sm:text-sm text-sand-900 mt-0.5">' + t.targets + '</div>' +
+      '</div>' +
+      '<div class="text-xs text-mineral-800 bg-mineral-50 border border-mineral-100 rounded-lg p-3 leading-relaxed"><strong>选向提示：</strong>' + t.advice + '</div>' +
+    '</div>';
+}
+
+function renderAlumniCards() {
+  const list = ALUMNI_CASES.filter(c => state.alumniFilter === 'all' || c.type === state.alumniFilter);
+  document.getElementById('alumniCards').innerHTML = list.map(c => (
+    '<div class="p-4 rounded-xl bg-sand-50 border border-sand-200 flex flex-col justify-between gap-2.5">' +
+      '<div>' +
+        '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+          '<span class="font-bold text-sm sm:text-base text-sand-900">' + c.names + '</span>' +
+          '<span class="shrink-0 px-2 py-0.5 rounded border text-xs font-medium ' + c.badgeClass + '">' + c.typeLabel + '</span>' +
+        '</div>' +
+        '<p class="text-xs text-sand-600 leading-relaxed mb-2"><strong class="text-sand-800">组内身份：</strong>' + c.role + '</p>' +
+        '<p class="text-xs sm:text-sm text-sand-800 leading-relaxed"><strong class="text-mineral-700">公开去向/合作：</strong>' + c.destination + '</p>' +
+      '</div>' +
+      '<div class="text-xs text-sand-600 pt-2 border-t border-sand-200 leading-relaxed">' + c.value + '</div>' +
+    '</div>'
+  )).join('');
+}
+
+function renderChecklist() {
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = CHECKLIST_ITEMS.map(item => {
+    const done = !!state.checkedIds[item.id];
+    return '<label class="flex items-start gap-3 p-3 rounded-xl border transition-colors cursor-pointer ' +
+      (done ? 'bg-sage-50 border-sage-100' : 'bg-sand-50 border-sand-200 hover:border-mineral-500') + '">' +
+      '<input type="checkbox" data-cid="' + item.id + '" ' + (done ? 'checked' : '') + ' class="ck-input mt-0.5 accent-mineral-700 w-4 h-4 shrink-0">' +
+      '<div class="min-w-0">' +
+        '<div class="text-xs font-bold text-mineral-700">' + item.group + '</div>' +
+        '<div class="' + (done ? 'line-through text-sand-600' : 'text-sand-900') + ' mt-0.5 leading-relaxed">' + item.title + '</div>' +
+      '</div>' +
+    '</label>';
+  }).join('');
+
+  container.querySelectorAll('.ck-input').forEach(inp => {
+    inp.addEventListener('change', e => {
+      state.checkedIds[e.target.dataset.cid] = e.target.checked;
+      renderChecklist();
+    });
+  });
+
+  const doneCount = CHECKLIST_ITEMS.filter(i => state.checkedIds[i.id]).length;
+  const total = CHECKLIST_ITEMS.length;
+  document.getElementById('checklistProgressText').textContent = doneCount + ' / ' + total;
+  document.getElementById('checklistProgressBar').style.width = Math.round((doneCount / total) * 100) + '%';
+}
+
+function renderEmailTemplate() {
+  document.getElementById('emailTemplateBox').value = EMAIL_TEMPLATES[state.emailTrack];
+  document.querySelectorAll('.et-btn').forEach(btn => {
+    const active = btn.dataset.et === state.emailTrack;
+    btn.className = active
+      ? 'et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+      : 'et-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+  });
+}
+
+function bindEvents() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+  });
+
+  document.querySelectorAll('.ev-btn').forEach(btn => {
+    btn.addEventListener('click', () => renderEvidence(btn.dataset.ev));
+  });
+
+  document.querySelectorAll('.mult-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mult = parseInt(btn.dataset.m, 10);
+      document.querySelectorAll('.mult-btn').forEach(b => {
+        b.className = parseInt(b.dataset.m, 10) === state.mult
+          ? 'mult-btn px-2.5 py-1 rounded text-xs font-medium bg-mineral-700 text-white'
+          : 'mult-btn px-2.5 py-1 rounded text-xs font-medium bg-white border border-sand-200 text-sand-800';
+      });
+      document.getElementById('selectedMultLabel').textContent = state.mult;
+      document.getElementById('estimatedAnnual').textContent = ((10226 * state.mult) / 10000).toFixed(2) + ' 万元/年';
+    });
+  });
+
+  document.querySelectorAll('.dest-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.destCat = btn.dataset.cat;
+      document.querySelectorAll('.dest-btn').forEach(b => {
+        b.className = b.dataset.cat === state.destCat
+          ? 'dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'dest-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderDestTable();
+    });
+  });
+  document.getElementById('employerSearch').addEventListener('input', e => {
+    state.destQuery = e.target.value;
+    renderDestTable();
+  });
+
+  document.querySelectorAll('.eco-node').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.ecoNode = btn.dataset.node;
+      renderEcoDetail();
+    });
+  });
+
+  document.querySelectorAll('.tdeg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.trackDeg = btn.dataset.deg;
+      document.querySelectorAll('.tdeg-btn').forEach(b => {
+        b.className = b.dataset.deg === state.trackDeg
+          ? 'tdeg-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'tdeg-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderGroupTracksChart();
+    });
+  });
+
+  document.querySelectorAll('.af-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.alumniFilter = btn.dataset.af;
+      document.querySelectorAll('.af-btn').forEach(b => {
+        b.className = b.dataset.af === state.alumniFilter
+          ? 'af-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'af-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderAlumniCards();
+    });
+  });
+
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tierDeg = btn.dataset.td;
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.className = b.dataset.td === state.tierDeg
+          ? 'tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'tier-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderSalaryTiersChart();
+    });
+  });
+
+  document.querySelectorAll('.unit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.empUnit = btn.dataset.unit;
+      document.querySelectorAll('.unit-btn').forEach(b => {
+        b.className = b.dataset.unit === state.empUnit
+          ? 'unit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'unit-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderEmployersChart();
+    });
+  });
+
+  document.querySelectorAll('.sec-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.empSector = btn.dataset.sec;
+      document.querySelectorAll('.sec-btn').forEach(b => {
+        b.className = b.dataset.sec === state.empSector
+          ? 'sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-800 text-white'
+          : 'sec-btn px-2.5 py-1 rounded text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      renderEmployersChart();
+    });
+  });
+
+  document.querySelectorAll('.sim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.simDeg = btn.dataset.sd;
+      document.querySelectorAll('.sim-btn').forEach(b => {
+        b.className = b.dataset.sd === state.simDeg
+          ? 'sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-mineral-700 text-white'
+          : 'sim-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-sand-800 hover:bg-sand-200';
+      });
+      if (state.simDeg === 'phd') {
+        document.getElementById('inpCoastGross').value = 38;
+        document.getElementById('inpCoastCost').value = 6000;
+        document.getElementById('inpKmGross').value = 32;
+        document.getElementById('inpKmCost').value = 3200;
+      } else {
+        document.getElementById('inpCoastGross').value = 22;
+        document.getElementById('inpCoastCost').value = 5500;
+        document.getElementById('inpKmGross').value = 13.5;
+        document.getElementById('inpKmCost').value = 2800;
+      }
+      renderNetSavingsChart();
+    });
+  });
+
+  ['inpCoastGross', 'inpCoastCost', 'inpKmGross', 'inpKmCost', 'inpTaxRate', 'chkSettle', 'chkRentSub'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => renderNetSavingsChart());
+    document.getElementById(id).addEventListener('change', () => renderNetSavingsChart());
+  });
+
+  document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+    state.checkedIds = {};
+    renderChecklist();
+  });
+
+  document.querySelectorAll('.et-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.emailTrack = btn.dataset.et;
+      renderEmailTemplate();
+    });
+  });
+
+  document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+    const box = document.getElementById('emailTemplateBox');
+    const fb = document.getElementById('copyFeedback');
+    try {
+      await navigator.clipboard.writeText(box.value);
+      fb.textContent = '✓ 已复制到剪贴板，替换括号内个人经历即可发送至 chenxh@ynu.edu.cn';
+    } catch (err) {
+      box.select();
+      document.execCommand('copy');
+      fb.textContent = '✓ 已尝试复制模板内容，如未成功请手动 Ctrl+C / Cmd+C 复制。';
+    }
+    setTimeout(() => { fb.textContent = ''; }, 3500);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderEvidence('official');
+  renderDestTable();
+  renderEcoDetail();
+  renderTrackDetail();
+  renderAlumniCards();
+  renderChecklist();
+  renderEmailTemplate();
+  bindEvents();
+  initTabCharts('overview');
+});
+</script>
+</body>
+</html>
